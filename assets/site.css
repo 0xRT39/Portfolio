@@ -2212,7 +2212,7 @@ a.result-title {
 
 .detail-title {
     max-width: 18em;
-    font-size: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+    font-size: clamp(2.25rem, calc(var(--text-h2) * 1.3), 4.25rem);   /* in step with the section titles */
     line-height: 1.05;
 }
 
@@ -2240,12 +2240,17 @@ a.result-title {
 
 .detail-figure {
     margin-top: 2.5rem;
+    font-size: clamp(1.0625rem, calc(var(--text-read) * 1.12), 1.375rem);   /* --wide measured as in the text */
 }
 
-/* Never stretched beyond its own size, so small images stay sharp. */
+/* Never stretched beyond its own size, so small images stay sharp, and
+   never taller than the window (less the header and a caption), so a
+   picture can always be seen whole; nor wider than --wide. */
 .detail-image {
     display: block;
-    max-width: 100%;
+    max-width: min(100%, var(--wide));
+    max-height: calc(100vh - var(--header-h) - 7rem);
+    width: auto;
     height: auto;
     border: 1px solid var(--rule);
 }
@@ -2254,12 +2259,21 @@ a.result-title {
    comfortable line length; pictures, tables and code may use the full
    width of the column. */
 .prose {
+    /* Long reading is set a step larger than the rest of the page (17px
+       to 22px). Text stops at --measure; pictures and tables at --wide,
+       about 1.8 text lines across, so they sit with the text instead of
+       filling a very wide screen. */
+    --wide: calc(var(--measure) * 1.8);
     margin-top: 2rem;
     color: var(--graphite);
     font-family: var(--serif);
-    font-size: var(--text-read);
+    font-size: clamp(1.0625rem, calc(var(--text-read) * 1.12), 1.375rem);
     line-height: 1.6;
     overflow-wrap: break-word;
+}
+
+.detail-main {
+    --wide: calc(var(--measure) * 1.8);
 }
 
 .prose > :is(p, ul, ol, h2, h3, h4, blockquote, dl, hr) {
@@ -2313,9 +2327,120 @@ a.result-title {
 }
 
 .prose img {
-    max-width: 100%;
+    display: block;
+    max-width: min(100%, var(--wide));
+    max-height: calc(100vh - var(--header-h) - 7rem);   /* always seen whole */
+    width: auto;
     height: auto;
     border: 1px solid var(--rule);
+}
+
+/* A picture that opens in the viewer: a zoom cursor, and the same hover
+   edge as other controls. */
+.prose a:has(> img) {
+    display: inline-block;
+    max-width: 100%;
+    cursor: zoom-in;
+}
+
+.prose a:has(> img):hover img {
+    border-color: var(--ink);
+}
+
+.prose a:has(> img):focus-visible {
+    outline-offset: 4px;
+}
+
+/* A picture sits closer to the text after it than before it. */
+.prose > p:has(> img, > a > img) {
+    margin-top: 2rem;
+}
+
+/* The line in italics right under a picture is its caption: smaller, in
+   the secondary colour, close to the picture. */
+.prose > p:has(> img, > a > img) + p:has(> em:only-child) {
+    max-width: min(100%, calc(var(--wide) / 0.85));   /* as wide as the picture, in its own smaller type */
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+    color: var(--graphite);
+    font-size: 0.85em;
+    line-height: 1.5;
+}
+
+/* ---------- The picture viewer ---------- */
+
+.viewer {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.96);
+    color: #ececec;
+}
+
+.viewer::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.viewer[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.viewer-bar {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1;
+}
+
+.viewer-close {
+    border-color: #ececec;
+    background: #000;
+    color: #ececec;
+}
+
+.viewer-close:hover {
+    box-shadow: inset 0 0 0 1px #ececec;
+}
+
+.viewer-figure {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    margin: 0;
+    padding: 4rem 1.25rem 1.25rem;
+    gap: 0.75rem;
+    cursor: zoom-out;
+}
+
+.viewer-image {
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    background: #fff;
+    cursor: default;
+}
+
+.viewer-caption {
+    max-width: 60rem;
+    color: #b3b3b3;
+    font-family: var(--serif);
+    font-size: var(--text-read);
+    font-style: italic;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.has-viewer {
+    overflow: hidden;
 }
 
 .prose pre {
@@ -2356,6 +2481,7 @@ a.result-title {
 }
 
 .table-scroll {
+    max-width: min(100%, var(--wide));
     overflow-x: auto;
 }
 

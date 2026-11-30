@@ -407,6 +407,7 @@
 
         // Rendered from this repository's own Markdown by scripts/build.js.
         detail.body.innerHTML = item.html || '';
+        for (const image of detail.body.querySelectorAll('a > img')) image.parentElement.setAttribute('aria-haspopup', 'dialog');   // opens the picture viewer
 
         const previous = list[index - 1];
         const next = list[index + 1];
@@ -1213,6 +1214,59 @@
         if (year) year.textContent = String(new Date().getFullYear());
     }
 
+    // ---------- Pictures in projects and posts open in a viewer ----------
+
+    // Case-study pictures link to their full-size file. A plain click opens
+    // that file in a dialog over the page instead of leaving the site; the
+    // picture's caption goes with it. Escape, the Close button or a click
+    // outside the picture closes it, and focus returns to the picture.
+    // Opening the link in a new tab (Ctrl, Cmd, Shift or middle click) works
+    // as before.
+    function setupImageViewer() {
+        const body = byId('detail-body');
+        if (!body || typeof HTMLDialogElement !== 'function') return;
+
+        const picture = el('img', { class: 'viewer-image', alt: '' });
+        const caption = el('p', { class: 'viewer-caption' });
+        const close = el('button', { type: 'button', class: 'btn viewer-close' }, icon('close'), 'Close');
+        const dialog = el('dialog', { class: 'viewer', 'aria-label': 'Picture' },
+            el('div', { class: 'viewer-bar' }, close),
+            el('figure', { class: 'viewer-figure' }, picture, caption));
+        document.body.append(dialog);
+        let opener = null;
+
+        close.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog || event.target.classList.contains('viewer-figure')) dialog.close();
+        });
+        dialog.addEventListener('close', () => {
+            document.documentElement.classList.remove('has-viewer');
+            picture.removeAttribute('src');
+            if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+        });
+
+        body.addEventListener('click', event => {
+            const link = event.target.closest('a');
+            if (!link || !body.contains(link)) return;
+            const image = link.querySelector('img');
+            if (!image || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            opener = link;
+            picture.src = link.getAttribute('href');
+            picture.alt = image.alt;
+            const paragraph = link.closest('p');
+            const next = paragraph && paragraph.nextElementSibling;
+            const text = next && next.matches('p') && next.children.length === 1 && next.firstElementChild.matches('em') && next.textContent.trim() === next.firstElementChild.textContent.trim()
+                ? next.textContent.trim() : '';
+            caption.textContent = text;
+            caption.hidden = !text;
+            dialog.setAttribute('aria-label', text || image.alt || 'Picture');
+            document.documentElement.classList.add('has-viewer');
+            dialog.showModal();
+            close.focus();
+        });
+    }
+
     // ---------- Start ----------
 
     start('the display choices', setupPrefs);
@@ -1225,6 +1279,7 @@
     start('the blog list', setupPosts);
     start('the sideways rows', setupRows);
     start('the skills', setupSkills);
+    start('the picture viewer', setupImageViewer);
     start('the internships track', setupInternships);   // before routing, so links into it can open it first
     start('page navigation', setupRouting);
     start('the section links in the header', setupSectionNav);
