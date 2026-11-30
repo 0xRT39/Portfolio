@@ -138,6 +138,46 @@ function postDate(value) {
     };
 }
 
+// ---------- Image sizes ----------
+
+// Width and height of a WebP, PNG or JPEG inside the site, read from the
+// file's header. Written onto each picture so the page keeps its space
+// before it loads, and the text never jumps. Null if it cannot be read.
+function imageSize(src) {
+    if (!src || /^[a-z][a-z0-9+.-]*:/i.test(src) || src.startsWith('//')) return null;
+    let buf;
+    try {
+        buf = fs.readFileSync(path.join(ROOT, decodeURI(src.split(/[?#]/)[0])));
+    } catch (error) {
+        return null;
+    }
+    if (buf.length > 24 && buf.readUInt32BE(0) === 0x89504e47) {   // PNG
+        return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    }
+    if (buf.length > 30 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
+        const chunk = buf.toString('ascii', 12, 16);
+        if (chunk === 'VP8X') return { width: 1 + buf.readUIntLE(24, 3), height: 1 + buf.readUIntLE(27, 3) };
+        if (chunk === 'VP8 ') return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+        if (chunk === 'VP8L') {
+            const bits = buf.readUInt32LE(21);
+            return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+        }
+        return null;
+    }
+    if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) {   // JPEG: find the frame header
+        let i = 2;
+        while (i + 9 < buf.length) {
+            if (buf[i] !== 0xff) { i += 1; continue; }
+            const marker = buf[i + 1];
+            if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+                return { width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
+            }
+            i += 2 + buf.readUInt16BE(i + 2);
+        }
+    }
+    return null;
+}
+
 // ---------- Markdown ----------
 
 // Plain-text preview of a post, used when it has no "summary" field:
@@ -160,7 +200,11 @@ function renderMarkdown(markdown) {
     }
     return html
         .replace(/<a href="(https?:\/\/[^"]*)"/g, '<a href="$1" rel="noopener noreferrer"')
-        .replace(/<img /g, '<img loading="lazy" decoding="async" ')
+        .replace(/<img src="([^"]*)"/g, (whole, src) => {
+            const size = imageSize(src.replace(/&amp;/g, '&'));
+            const box = size ? ` width="${size.width}" height="${size.height}"` : '';
+            return `<img loading="lazy" decoding="async"${box} src="${src}"`;
+        })
         .replace(/<table>/g, '<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>')
         .replace(/<\/table>/g, '</table></div>');
 }

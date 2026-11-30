@@ -229,7 +229,9 @@
     let homeHash = '';        // the address the visitor left the main page from
     let homeScrollY = 0;      // ...and how far down they were
     let homeRows = [];        // ...and how far along each sideways row
-    let lastTrigger = null;   // ...and the link they used
+    let lastTrigger = null;   // ...and the link they used, if they clicked one
+    let homeSaved = false;    // whether the four above describe the latest visit to a page
+    let routedHash = '';      // the address the page was showing before the latest change
     let shown = null;         // { type, slug } of the item on screen, if any
 
     function parseHash(hash) {
@@ -326,7 +328,20 @@
         });
     }
 
+    // Remembers where the visitor is on the main page as they leave it.
+    function saveHome(trigger, hash) {
+        lastTrigger = trigger;
+        homeHash = hash;
+        homeScrollY = window.scrollY;
+        homeRows = [...document.querySelectorAll('.hscroll-view')].map(row => [row, row.scrollLeft]);
+        homeSaved = true;
+    }
+
     function openDetail(target, isFirstLoad) {
+        // Opened without a click (a typed address, Forward, a script): the
+        // page has not moved yet, so the position is still the visitor's.
+        // The address has already changed by now, so use the one the page showed.
+        if (view === 'home' && !isFirstLoad && !homeSaved) saveHome(null, routedHash);
         shown = target;
         renderDetail(target.type, target.slug);
         homeView.hidden = true;
@@ -369,9 +384,15 @@
                 focusQuietly(lastTrigger);
             } else if (reachable) {
                 scrollToSection(section);
+            } else if (homeSaved && hash === homeHash) {
+                // Back to where they left the page, even if they did not get
+                // there through a link on it.
+                for (const [row, left] of homeRows) row.scrollLeft = left;
+                jumpTo(homeScrollY);
             } else {
                 jumpTo(0);
             }
+            homeSaved = false;
         } else if (isFirstLoad && reachable) {
             settleAnchor(section, hash);
         }
@@ -395,6 +416,7 @@
         const target = parseHash(hash);
         if (target) openDetail(target, isFirstLoad);
         else openHome(hash, isFirstLoad);
+        routedHash = hash;
     }
 
     function setupRouting() {
@@ -405,12 +427,7 @@
         // may already have moved the page.
         document.addEventListener('click', event => {
             const link = event.target.closest && event.target.closest('a[href^="#project-"], a[href^="#post-"]');
-            if (link && view === 'home') {
-                lastTrigger = link;
-                homeHash = location.hash;
-                homeScrollY = window.scrollY;
-                homeRows = [...document.querySelectorAll('.hscroll-view')].map(row => [row, row.scrollLeft]);
-            }
+            if (link && view === 'home') saveHome(link, location.hash);
         });
         window.addEventListener('hashchange', () => route(false));
         route(true);
@@ -554,7 +571,7 @@
         });
 
         // Leaving the small-screen layout closes the menu.
-        const wide = window.matchMedia('(min-width: 52.0625rem)');
+        const wide = window.matchMedia('(min-width: 56.0625rem)');   // matches the stylesheet's menu breakpoint
         const onChange = event => { if (event.matches) setOpen(false); };
         if (wide.addEventListener) wide.addEventListener('change', onChange);
         else if (wide.addListener) wide.addListener(onChange);
@@ -620,7 +637,12 @@
         const listed = node => (node.getAttribute('data-skills') || '').split('|').map(name => name.trim()).filter(Boolean);
         const text = node => (node ? node.textContent.trim() : '');
 
-        const roles = [...document.querySelectorAll('#experience .role')].map(role => ({
+        // Work roles first, then internships: on the page the internships come
+        // first, in their drawer under the Experience title, but results read
+        // best from the most recent work.
+        const allRoles = [...document.querySelectorAll('#experience .role')];
+        const isInternship = role => Boolean(role.closest('.track-internships'));
+        const roles = [...allRoles.filter(role => !isInternship(role)), ...allRoles.filter(isInternship)].map(role => ({
             id: role.id,
             title: text(role.querySelector('.role-name')),
             org: text(role.querySelector('.role-org')),
@@ -721,9 +743,13 @@
             root.classList.remove('name-in-view');
             return;
         }
+        // The header is 4.25rem tall plus its 1px rule (assets/site.css). Worked
+        // out from the font size rather than measured, so the page is not laid
+        // out early just to read it.
+        const headerHeight = Math.round(parseFloat(getComputedStyle(root).fontSize) * 4.25) + 1;
         const observer = new IntersectionObserver(entries => {
             root.classList.toggle('name-in-view', entries[entries.length - 1].isIntersecting);
-        }, { rootMargin: `-${Math.round(header.getBoundingClientRect().height)}px 0px 0px 0px` });
+        }, { rootMargin: `-${headerHeight}px 0px 0px 0px` });
         observer.observe(name);
     }
 
@@ -735,11 +761,11 @@
     function setupRows() {
         const lessMotion = Boolean(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        document.querySelectorAll('[data-hscroll]').forEach(box => {
-            const view = box.querySelector('.hscroll-view');
-            const steps = box.querySelector('.hscroll-steps');
-            if (!view || !steps) return;
+        // Each pair of arrow buttons names the row it moves (aria-controls).
+        document.querySelectorAll('.hscroll-steps').forEach(steps => {
             const buttons = [...steps.querySelectorAll('[data-step]')];
+            const view = buttons.length ? byId(buttons[0].getAttribute('aria-controls')) : null;
+            if (!view) return;
 
             // Moves by as many whole cards as fit between the row's side insets
             // (its snap padding, which is the same on both sides).
@@ -787,9 +813,15 @@
                 cancelAnimationFrame(frame);
                 frame = requestAnimationFrame(update);
             }, { passive: true });
-            if ('ResizeObserver' in window) new ResizeObserver(update).observe(view);
-            else window.addEventListener('resize', update);
-            update();
+            // The observer also runs once the row is first laid out, so the
+            // arrows are set before the first paint without forcing a layout
+            // while the page is still being built.
+            if ('ResizeObserver' in window) {
+                new ResizeObserver(update).observe(view);
+            } else {
+                window.addEventListener('resize', update);
+                update();
+            }
         });
     }
 
@@ -805,7 +837,7 @@
         const title = byId('internships-title');
         const row = byId('internships-row');
         if (!track || !title || !row) return;
-        const bar = track.querySelector('.section-body');
+        const bar = track.querySelector('.hscroll-bar');
         const count = row.querySelectorAll('.role').length;
 
         const chevron = el('span', { class: 'track-toggle-icon', 'aria-hidden': 'true' });
@@ -889,7 +921,7 @@
         window.addEventListener('scroll', schedule, { passive: true });
         window.addEventListener('resize', schedule);
         window.addEventListener('hashchange', schedule);   // runs after the page has switched views
-        update();
+        schedule();
     }
 
     // ---------- Skip link ----------

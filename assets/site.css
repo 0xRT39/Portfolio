@@ -2,8 +2,10 @@
    Portfolio styles
 
    Two typefaces, both served from assets/fonts:
-     Crimson Text   headings, statements, one-line summaries
-     IBM Plex Mono  everything else
+     Crimson Text   headings and everything meant to be read: statements,
+                    summaries, role points, project subtitles, case studies
+     IBM Plex Mono  the working parts: navigation, dates, labels, tags,
+                    skills, buttons, forms and figures
 
    Contents: fonts, tokens, base, header, intro, sections, about,
    experience, project and post lists, skills, education, contact,
@@ -80,48 +82,60 @@
 /* ---------- Tokens ---------- */
 
 :root {
-    /* Colour. Graphite on paper is 7.4:1; field on paper is 4.5:1. */
+    /* Colour. Ink on paper is 18.4:1, graphite 8.5:1, field 4.5:1: a near
+       black rather than pure black, which is easier on the eyes. */
     color-scheme: light;
     --paper: #ffffff;
-    --wash: #f7f7f7;
-    --ink: #000000;
-    --graphite: #555555;
+    --wash: #f6f6f6;
+    --ink: #141414;
+    --graphite: #4d4d4d;
     --rule: #e0e0e0;
     --field: #767676;
-    --header-bg: rgba(255, 255, 255, 0.94);
+    --header-bg: rgba(255, 255, 255, 0.97);   /* nearly solid: no blur needed behind it, which keeps scrolling smooth */
     --glow: rgba(0, 0, 0, 0.28);          /* halo around the header link of the section being read */
     --count-on-ink: #cfcfcf;
 
-    /* Type */
+    /* Type. Sizes grow with the window: from a phone (390px wide) to a
+       laptop (1440px) and on a little further for wide screens. Comments give
+       the size at those widths. */
     --serif: 'Crimson Text', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
     --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-    --text-small: 0.8125rem;
-    --text-base: 0.9375rem;
-    --text-lede: 1.25rem;
-    --text-h3: 1.5rem;
-    --text-h2: 2.25rem;
-    --text-h1: clamp(3.25rem, 1.75rem + 7vw, 6rem);
+    --text-small: clamp(0.875rem, 0.83rem + 0.12vw, 1rem);        /* mono labels: 14, 15, 16 */
+    --text-base: clamp(0.9375rem, 0.88rem + 0.18vw, 1.125rem);    /* mono text: 15, 16.7, 18 */
+    --text-read: clamp(1.125rem, 1.08rem + 0.19vw, 1.375rem);     /* serif reading text: 18, 20, 22 */
+    --text-lede: clamp(1.375rem, 1.2rem + 0.5vw, 1.875rem);       /* statements: 22, 26.4, 30 */
+    --text-h3: clamp(1.5rem, 1.35rem + 0.42vw, 2rem);             /* 24, 27.6, 32 */
+    --text-h2: clamp(2.25rem, 1.9rem + 1.25vw, 3.5rem);           /* section titles: 36, 48, 56 */
+    --text-h1: clamp(2.75rem, 1.25rem + 6.5vw, 7rem);             /* the name: 45, 112, 112 */
 
-    /* Layout */
+    /* Layout. Everything on the page lines up on one frame: a clear margin
+       at each side of the window (about 4% of the width on a laptop, the
+       gutter on a phone) plus a little more on wide screens, where the
+       sideways rows fade out. Percentages in padding are measured against
+       the window-wide section, so --frame works as padding on any block that
+       spans the window. */
     --gutter: clamp(1.25rem, 5vw, 2rem);
-    --wrap: 66rem;
-    --label-col: 14rem;
+    --frame-edge: max(var(--gutter), min(4%, 4rem));
+    --frame: calc(var(--frame-edge) + clamp(0px, var(--frame-edge) - var(--gutter), 2rem));
+    --measure: 36em;                    /* longest comfortable line for reading text */
+    --label-col: 16rem;
     --header-h: 4.25rem;
-    --section-pad: clamp(3.5rem, 8vw, 5.5rem);
+    --section-pad: clamp(3rem, 6vw, 4.75rem);
 }
 
-/* Dark theme: the default (set on <html> in index.html). Graphite on paper
-   is 8.9:1; field on paper is 5.4:1. Buttons flip on their own because they
+/* Dark theme: the default (set on <html> in index.html). Ink on paper is
+   15.9:1 (an off-white, which glares less than pure white), graphite 8.9:1,
+   field 5.4:1. Buttons flip on their own because they
    are drawn with the ink and paper tokens. */
 :root[data-theme='dark'] {
     color-scheme: dark;
     --paper: #121212;
-    --wash: #1c1c1c;
-    --ink: #f2f2f2;
+    --wash: #1b1b1b;
+    --ink: #ececec;
     --graphite: #b3b3b3;
     --rule: #303030;
     --field: #8a8a8a;
-    --header-bg: rgba(18, 18, 18, 0.94);
+    --header-bg: rgba(18, 18, 18, 0.97);
     --count-on-ink: #4a4a4a;
     --glow: rgba(255, 255, 255, 0.55);
 }
@@ -131,12 +145,13 @@
 :root[data-font='dyslexic'] {
     --serif: 'OpenDyslexic', 'Comic Sans MS', Verdana, sans-serif;
     --mono: 'OpenDyslexic', 'Comic Sans MS', Verdana, sans-serif;
-    --text-small: 0.75rem;
-    --text-base: 0.875rem;
-    --text-lede: 1rem;
-    --text-h3: 1.1875rem;
-    --text-h2: 1.625rem;
-    --text-h1: clamp(2.25rem, 1.25rem + 4.5vw, 4rem);
+    --text-small: 0.8125rem;
+    --text-base: 0.9375rem;
+    --text-read: 1rem;
+    --text-lede: 1.1875rem;
+    --text-h3: 1.3125rem;
+    --text-h2: 1.875rem;
+    --text-h1: clamp(2.25rem, 1rem + 5vw, 4.5rem);
 }
 
 :root[data-font='dyslexic'] body {
@@ -184,8 +199,15 @@ body {
     color: var(--ink);
     font-family: var(--mono);
     font-size: var(--text-base);
-    line-height: 1.7;
+    line-height: 1.65;
     font-synthesis: none;
+}
+
+/* Light text on a dark page looks heavier than dark text on a light one;
+   greyscale smoothing (macOS) keeps it from blooming. */
+:root[data-theme='dark'] body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 h1,
@@ -196,6 +218,20 @@ h4 {
     font-family: var(--serif);
     font-weight: 600;
     line-height: 1.15;
+    text-wrap: balance;
+}
+
+/* The main headings (the name, every section title, a project's title and
+   the headings inside a case study) are set in capitals with a little extra
+   spacing. The page keeps them in normal case, so screen readers and copied
+   text read them as words. */
+.hero-name,
+.brand,
+.section-title,
+.detail-title,
+.prose h2 {
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
 }
 
 p,
@@ -257,9 +293,7 @@ main:focus {
 
 .wrap {
     width: 100%;
-    max-width: var(--wrap);
-    margin-inline: auto;
-    padding-inline: var(--gutter);
+    padding-inline: var(--frame);
 }
 
 .skip-link {
@@ -287,7 +321,7 @@ main:focus {
     background: var(--paper);
     color: var(--ink);
     font: inherit;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     text-decoration: none;
     cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease;
@@ -324,12 +358,6 @@ main:focus {
     border-bottom: 1px solid var(--rule);
 }
 
-@supports ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
-    .site-header {
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
-    }
-}
 
 .site-header-inner {
     display: flex;
@@ -406,22 +434,23 @@ main:focus {
     margin-right: auto;
     padding-block: 0.5rem;
     font-family: var(--serif);
-    font-size: 1.375rem;
+    font-size: 1.5rem;
     font-weight: 600;
+    line-height: 1.2;
     text-decoration: none;
 }
 
 .nav-list {
     display: flex;
     flex-wrap: wrap;
-    column-gap: 1.75rem;
+    column-gap: clamp(1.25rem, 2vw, 2rem);
 }
 
 .nav-list a {
     display: inline-block;
     padding-block: 0.6rem;
     color: var(--graphite);
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     text-decoration: none;
     transition: color 0.25s ease, text-shadow 0.25s ease;
 }
@@ -451,13 +480,25 @@ main:focus {
     background: var(--paper);
     color: var(--ink);
     font: inherit;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     cursor: pointer;
+}
+
+/* Mid-width windows with the dyslexia-friendly font, which runs wide: a
+   smaller name and closer links keep the header on one line. */
+@media (max-width: 68rem) {
+    :root[data-font='dyslexic'] .brand {
+        font-size: 1.0625rem;
+    }
+
+    :root[data-font='dyslexic'] .nav-list {
+        column-gap: 0.9rem;
+    }
 }
 
 /* Small screens: the links fold into a menu (only when scripts are running;
    without them the links simply wrap under the name). */
-@media (max-width: 52rem) {
+@media (max-width: 56rem) {
     .site-header-inner {
         column-gap: 0.5rem;
     }
@@ -512,7 +553,26 @@ main:focus {
     }
 }
 
-@media (max-width: 24rem) {
+/* The smallest phones: a smaller name and buttons keep the header in the
+   window. */
+@media (max-width: 23rem) {
+    .site-header-inner {
+        column-gap: 0.375rem;
+    }
+
+    .brand {
+        font-size: 1rem;
+    }
+
+    .pref-button {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+
+    .js .nav-toggle {
+        padding-inline: 0.6rem;
+    }
+
     :root[data-font='dyslexic'] .brand {
         font-size: 0.75rem;
     }
@@ -525,29 +585,26 @@ main:focus {
 /* ---------- Intro ---------- */
 
 .hero {
-    padding-block: clamp(3.5rem, 10vw, 7rem) clamp(3.5rem, 9vw, 6rem);
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 7vw, 5rem);
 }
 
 .hero-name {
     font-size: var(--text-h1);
     line-height: 1;
-    letter-spacing: -0.02em;
 }
 
 .hero {
     text-align: center;
 }
 
-/* One centred column (it does not use the label column the sections use). */
-.hero .hero-grid {
-    display: block;
+.hero-grid {
     margin-top: clamp(1.25rem, 3vw, 2rem);
 }
 
 /* The four roles run as one centred line under the name. */
 .hero-roles {
     color: var(--graphite);
-    font-size: 1rem;
+    font-size: calc(var(--text-base) * 1.08);
     line-height: 1.7;
 }
 
@@ -561,9 +618,10 @@ main:focus {
 
 .hero-summary {
     margin-inline: auto;
-    max-width: 60ch;
-    font-size: 1.0625rem;
-    line-height: 1.75;
+    max-width: 32em;
+    font-family: var(--serif);
+    font-size: var(--text-lede);
+    line-height: 1.45;
 }
 
 .hero-actions {
@@ -582,7 +640,7 @@ main:focus {
     align-items: baseline;
     gap: 0.25rem 1.75rem;
     margin-top: 0.5rem;
-    margin-bottom: 1.75rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
     font-size: var(--text-base);
 }
 
@@ -596,90 +654,86 @@ main:focus {
     overflow-wrap: anywhere;
 }
 
-/* ---------- Sections: a label column and a content column ---------- */
+/* ---------- Sections ----------
 
-/* A link to a section lands with its title exactly where it sticks
-   (header height + 2rem), so nothing shifts as reading continues. */
+   Every section on the main page has its title at the top left of the
+   frame and its content across the full width below it. Sections whose
+   content scrolls sideways (Experience, Projects) carry their controls on
+   the title's line, at the right. */
+
+/* A link to a section lands with its title just below the header. */
 .section {
     padding-block: var(--section-pad);
     border-top: 1px solid var(--rule);
     scroll-margin-top: calc(1rem - var(--section-pad));
 }
 
-.section-grid {
-    display: grid;
-    grid-template-columns: var(--label-col) minmax(0, 1fr);
-    column-gap: 3.5rem;
-}
-
-/* Section titles: capitals, a step above the second-level size, and set
-   out to the left of the page column, at the same margin where the project
-   cards and skill bands start. Where the window is too narrow for that
-   margin to be further out than the column, they stay in line with it.
-   Every section title gets the same size, style and position. */
+/* Widths below are measured against the window-wide section. */
 #home-view > .section {
-    container-type: inline-size;   /* lets the margin be measured against the window-wide section */
-}
-
-:root {
-    --title-size: calc(var(--text-h2) * 1.12);
-}
-
-:root[data-font='dyslexic'] {
-    --title-size: var(--text-h2);   /* OpenDyslexic capitals already run wide */
-}
-
-.section-title,
-.track-title {
-    --column-start: max(var(--gutter), calc((100cqi - var(--wrap)) / 2 + var(--gutter)));
-    --title-start: min(var(--column-start), calc(max(var(--gutter), min(4cqi, 4rem)) + clamp(0px, max(var(--gutter), min(4cqi, 4rem)) - var(--gutter), 2rem)));
-    margin-left: calc(var(--title-start) - var(--column-start));
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    container-type: inline-size;
 }
 
 .section-title {
-    position: sticky;
-    top: calc(var(--header-h) + 2rem);
-    align-self: start;
-    font-size: var(--title-size);
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-size: var(--text-h2);
 }
 
 .section-body {
     min-width: 0;
 }
 
-@media (max-width: 56rem) {
-    .section-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
+/* Title and controls on one line. */
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 1rem;
+}
 
-    .section-title {
-        position: static;
-        margin-bottom: 2rem;
-    }
+.section-head > .section-title {
+    margin-right: auto;
 }
 
 /* ---------- About ---------- */
 
+/* The statement and the measured results side by side, so the section
+   uses the full width; stacked on narrower screens. The statement keeps a
+   comfortable line length however wide the window. */
+.about-body {
+    display: grid;
+    grid-template-columns: minmax(0, min(43%, calc(var(--text-lede) * 30))) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 5vw, 6rem);
+    align-items: start;
+}
+
 .statement {
+    max-width: 30em;
     font-family: var(--serif);
-    font-size: 1.5rem;
-    line-height: 1.4;
+    font-size: var(--text-lede);
+    line-height: 1.5;
 }
 
 .statement p + p {
-    margin-top: 0.75em;
+    margin-top: 0.85em;
 }
 
 .results {
     width: 100%;
-    margin-top: 3.5rem;
     border-collapse: collapse;
 }
 
+@media (max-width: 64rem) {
+    .about-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .results {
+        margin-top: 3rem;
+    }
+}
+
 .results caption {
-    padding-bottom: 1rem;
+    padding-bottom: 0.9rem;
     font-family: var(--serif);
     font-size: var(--text-h3);
     font-weight: 600;
@@ -689,7 +743,7 @@ main:focus {
 
 .results th,
 .results td {
-    padding: 0.9rem 1.5rem 0.9rem 0;
+    padding: 0.75rem 1.25rem 0.75rem 0;
     border-top: 1px solid var(--rule);
     font-weight: 400;
     text-align: left;
@@ -709,7 +763,7 @@ main:focus {
 
 .results td,
 .results thead th:not(:first-child) {
-    width: 7rem;
+    width: 6rem;
     white-space: nowrap;
 }
 
@@ -742,63 +796,29 @@ main:focus {
     }
 }
 
-/* ---------- Experience ---------- */
+/* ---------- Experience ----------
 
-.roles {
-    margin-left: 5px;
-    padding-left: 2rem;
-    border-left: 1px solid var(--rule);
-}
+   Each role shows its dates on top (the timeline runs along under them, see
+   "Sideways rows" below), then its title, organisation, a one-line summary
+   and its points. */
 
 .role {
     position: relative;
-}
-
-.role + .role {
-    margin-top: 4rem;
-}
-
-/* Timeline dot, centred on the rule */
-.role::before {
-    content: '';
-    position: absolute;
-    top: 0.65rem;
-    left: calc(-2rem - 5.5px);
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--ink);
+    scroll-margin-top: 1rem;
 }
 
 .role-head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-        'title dates'
-        'org org';
-    align-items: baseline;
-    column-gap: 1.5rem;
+        'dates'
+        'title'
+        'org';
 }
 
 .role-title {
     grid-area: title;
     font-size: var(--text-h3);
-}
-
-.role-kind {
-    margin-left: 0.6rem;
-    padding: 0.1rem 0.45rem;
-    border: 1px solid var(--field);
-    color: var(--graphite);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    font-weight: 400;
-    vertical-align: middle;
-    white-space: nowrap;
-}
-
-.role {
-    scroll-margin-top: 1rem;
 }
 
 .role-org {
@@ -808,22 +828,24 @@ main:focus {
 
 .role-dates {
     grid-area: dates;
-    color: var(--graphite);
-    font-size: var(--text-small);
     white-space: nowrap;
 }
 
 .role-summary {
     margin-top: 1rem;
     font-family: var(--serif);
-    font-size: var(--text-lede);
+    font-size: calc(var(--text-read) * 1.12);
     font-style: italic;
     line-height: 1.4;
 }
 
+/* Role points read as text: the serif at reading size, results in ink. */
 .points {
     margin-top: 1.25rem;
     color: var(--graphite);
+    font-family: var(--serif);
+    font-size: var(--text-read);
+    line-height: 1.5;
 }
 
 .points li,
@@ -846,26 +868,6 @@ main:focus {
 }
 
 @media (max-width: 40rem) {
-    .role-head {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-            'title'
-            'org'
-            'dates';
-    }
-
-    .role-dates {
-        margin-top: 0.3rem;
-    }
-
-    .roles {
-        padding-left: 1.25rem;
-    }
-
-    .role::before {
-        left: calc(-1.25rem - 5.5px);
-    }
-
     .points li,
     .prose ul > li {
         padding-left: 1.4rem;
@@ -973,10 +975,10 @@ main:focus {
 .entry-summary {
     display: block;
     margin-top: 0.4rem;
-    font-family: var(--mono);
-    font-size: var(--text-base);
+    font-family: var(--serif);
+    font-size: var(--text-read);
     font-weight: 400;
-    line-height: 1.6;
+    line-height: 1.4;
 }
 
 .entry-summary {
@@ -1168,48 +1170,25 @@ main:focus {
     min-width: 100%;
     margin: 0;
     padding: 0.75rem var(--row-pad) 0 0;
-    border-left: 0;
 }
 
 .hscroll .roles > .role {
     flex: none;
-    width: min(34rem, calc(var(--row-room) * 0.88));
+    width: min(36rem, calc(var(--row-room) * 0.88));
     scroll-snap-align: start;
-}
-
-.hscroll .role + .role {
-    margin-top: 0;
-}
-
-/* The dot moves from the side of the role (the vertical timeline) to under
-   the dates. */
-.hscroll .role::before {
-    content: none;
-}
-
-.hscroll .role-head {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-        'dates'
-        'title'
-        'org';
 }
 
 /* The dates sit above each dot and carry the timeline, so they are the
    largest mono text on the page: bigger, in ink, in the medium weight. */
 .hscroll .role-dates {
     position: relative;
-    margin: 0 0 1.25rem;
-    padding-bottom: 1rem;          /* the line runs along the bottom of this space */
+    margin: 0 0 1.4rem;
+    padding-bottom: 1.25rem;       /* the line runs along the bottom of this space */
     color: var(--ink);
     font-size: calc(var(--text-base) * 1.2);
     font-weight: 500;
     line-height: 1.3;
     font-variant-numeric: tabular-nums;
-}
-
-.hscroll .role-org {
-    margin-top: 0.3rem;
 }
 
 /* The dates read the same way as the timeline, newest on the left: the end
@@ -1329,75 +1308,83 @@ main:focus {
     content: none;
 }
 
-/* Internships: a separate, quieter track under the work timeline. It sits
-   on a faint band across the page under its own heading, and its timeline
-   is drawn more lightly: a dotted line, hollow markers, dates in the
-   secondary text colour, slightly narrower cards and smaller role titles.
-   The arrows between roles point the same way as on the work timeline. */
-/* The band closes the Experience section, so the section adds no space of
-   its own below it. */
-#experience {
-    padding-bottom: 0;
+/* Internships: a drawer right under the Experience title, collapsed by
+   default (assets/site.js). Closed, it is one button in the style of the
+   project filters: "Internships", how many, and a chevron. Open, the button
+   turns ink like a pressed filter and the internships open beneath it on
+   their own, lighter timeline (a dotted line, markers and dates in the
+   secondary colour, narrower cards), closed off from the work timeline by
+   a hairline. The arrows between roles point the same way as on the work
+   timeline. */
+.section-head {
+    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.section-head > .section-title {
+    margin-bottom: 0;
+}
+
+.section-head .hscroll-bar {
+    flex: 1 1 auto;
+}
+
+.section-head .hscroll-bar > :not([hidden]) {
+    margin-bottom: 0;
 }
 
 .track-internships {
-    margin-top: 3.5rem;
-    padding-block: 2.25rem 2.5rem;
-    background: var(--wash);
+    margin-top: calc(-1 * clamp(0.25rem, 1vw, 0.75rem));
+    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
 
+.track-head {
+    min-height: 2.75rem;
+    margin-bottom: 0;
+}
+
+/* Without JavaScript the heading stays a plain, open heading. */
 .track-title {
-    align-self: center;
     font-size: var(--text-h3);
-}
-
-/* Collapsed by default (assets/site.js): the heading is a button with the
-   number of internships and a chevron that turns when the track is open. */
-.track-internships.is-collapsed {
-    padding-block: 1.5rem;
 }
 
 .track-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    margin: -0.35rem -0.5rem;
-    padding: 0.35rem 0.5rem;
-    border: 0;
-    background: none;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--field);
+    border-radius: 0;
+    background: var(--paper);
     color: var(--ink);
-    font: inherit;
-    letter-spacing: inherit;
-    text-transform: inherit;
+    font-family: var(--mono);
+    font-size: var(--text-base);
+    font-weight: 400;
+    line-height: 1.4;
     cursor: pointer;
 }
 
-.track-toggle-label {
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    transition: text-decoration-color 0.2s ease;
+.track-toggle:hover {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
 }
 
-.track-toggle:hover .track-toggle-label {
-    text-decoration-color: currentColor;
+.track-toggle[aria-expanded='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
 }
 
 .track-toggle-count {
-    padding: 0.05rem 0.45rem;
-    border: 1px solid var(--field);
     color: var(--graphite);
-    font-family: var(--mono);
-    font-size: var(--text-small);
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.5;
+}
+
+.track-toggle[aria-expanded='true'] .track-toggle-count {
+    color: var(--count-on-ink);
 }
 
 .track-toggle-icon {
     display: inline-flex;
-    color: var(--graphite);
     transition: transform 0.2s ease;
 }
 
@@ -1405,12 +1392,21 @@ main:focus {
     transform: rotate(180deg);
 }
 
-.track-internships .hscroll-bar > :not([hidden]) {
-    margin-bottom: 0;
+/* Open: the internships, then a hairline across the frame before the work
+   timeline. */
+#internships-row {
+    margin-top: 1.25rem;
+}
+
+.track-internships:not(.is-collapsed)::after {
+    content: '';
+    display: block;
+    margin: clamp(0.5rem, 1.5vw, 1rem) var(--frame) 0;
+    border-top: 1px solid var(--rule);
 }
 
 .track-internships .roles > .role {
-    width: min(28rem, calc(var(--row-room) * 0.88));
+    width: min(30rem, calc(var(--row-room) * 0.88));
 }
 
 .track-internships .role-dates {
@@ -1428,11 +1424,6 @@ main:focus {
     background: var(--graphite);
 }
 
-.track-internships .role-dates > time:first-of-type::before,
-.track-internships .role-dates > time:first-of-type::after {
-    background: var(--wash);
-}
-
 /* A dotted hairline. */
 .track-internships .role-dates::after {
     background: repeating-linear-gradient(to right, var(--field) 0 2px, transparent 2px 6px);
@@ -1441,16 +1432,6 @@ main:focus {
 /* Nothing older to point from, so the oldest internship has no line. */
 .track-internships .role:last-child .role-dates::after {
     content: none;
-}
-
-@media (max-width: 56rem) {
-    .track-title {
-        margin-bottom: 1rem;
-    }
-
-    .track-internships.is-collapsed .track-title {
-        margin-bottom: 0;
-    }
 }
 
 /* Projects: a row of cards. The whole card is the link. */
@@ -1469,7 +1450,7 @@ main:focus {
     display: flex;
     flex-direction: column;
     flex: none;
-    width: min(19rem, calc(var(--row-room) * 0.8));
+    width: min(21rem, calc(var(--row-room) * 0.8));
     padding: 1.25rem 1.25rem 1.1rem;
     border: 1px solid var(--rule);
     scroll-snap-align: start;
@@ -1507,26 +1488,10 @@ main:focus {
 
 #skills {
     --chip-text: calc(var(--text-base) + 0.0625rem);
-    container-type: inline-size;   /* widths below are measured against the window-wide section */
 }
 
-/* The skills spread across the same width as the Projects row: they start
-   and stop where the project cards rest. The section title sits where the
-   other section titles do, above the groups. Each group is a
-   band: its name in the label column, its skills across the rest. */
-#skills > .wrap {
-    --skills-rest: calc(max(var(--gutter), min(4cqi, 4rem)) + clamp(0px, max(var(--gutter), min(4cqi, 4rem)) - var(--gutter), 2rem));
-    --skills-inset: max(var(--gutter), calc((100cqi - var(--wrap)) / 2 + var(--gutter)));
-    max-width: none;
-    padding-inline: var(--skills-rest);
-    grid-template-columns: minmax(0, 1fr);
-}
-
-#skills .section-title {
-    position: static;
-    margin: 0 0 2.5rem calc(var(--title-start) - var(--skills-rest));
-}
-
+/* Each group is a band: its name in the label column, its skills across
+   the rest of the frame. */
 .skill-group {
     display: grid;
     grid-template-columns: var(--label-col) minmax(0, 1fr);
@@ -1689,55 +1654,69 @@ main:focus {
 
 /* ---------- Education ---------- */
 
-.school {
+/* The degrees side by side across the width, each under an ink rule with
+   its year on top, like the dates on the project cards. */
+.schools {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-        'degree year'
-        'name name';
-    align-items: baseline;
-    column-gap: 1.5rem;
-    padding-block: 1.5rem;
-    border-bottom: 1px solid var(--rule);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 2.25rem clamp(2.5rem, 6vw, 7rem);
 }
 
-.school:first-child {
-    padding-top: 0;
+.school {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--ink);
 }
 
-.school:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
+.school-year {
+    order: -1;
+    margin-bottom: 0.6rem;
+    color: var(--graphite);
 }
 
 .school-degree {
-    grid-area: degree;
     font-size: var(--text-h3);
 }
 
 .school-name {
-    grid-area: name;
-    margin-top: 0.3rem;
-}
-
-.school-year {
-    grid-area: year;
+    margin-top: 0.5rem;
     color: var(--graphite);
-    font-size: var(--text-small);
 }
 
 /* ---------- Contact ---------- */
 
-.contact-list > div {
+/* The ways to get in touch beside the message form, so the section uses
+   the full width. The three rows share the form's height between them. */
+.contact-body {
     display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
-    align-items: baseline;
-    padding-block: 0.9rem;
-    border-top: 1px solid var(--rule);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 6vw, 7rem);
 }
 
-.contact-list > div:last-child {
+.contact-list {
+    display: grid;
+    grid-auto-rows: 1fr;
+    border-top: 1px solid var(--ink);
+}
+
+.contact-list > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    padding-block: 1.25rem;
     border-bottom: 1px solid var(--rule);
+}
+
+@media (max-width: 56rem) {
+    .contact-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-list {
+        grid-auto-rows: auto;
+    }
 }
 
 /* A phone number should never break across two lines. */
@@ -1747,20 +1726,26 @@ main:focus {
 
 .contact-list dt {
     color: var(--graphite);
-    font-size: var(--text-small);
+    font-size: var(--text-base);
 }
 
 .contact-list dd {
     font-family: var(--serif);
-    font-size: var(--text-h3);
-    line-height: 1.3;
+    font-size: calc(var(--text-h2) * 0.8);
+    line-height: 1.2;
     word-break: break-word;      /* older Safari */
     overflow-wrap: anywhere;
 }
 
 .contact-form {
-    max-width: 34rem;
-    margin-top: 3.5rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--ink);
+}
+
+@media (max-width: 56rem) {
+    .contact-form {
+        margin-top: 3rem;
+    }
 }
 
 .form-title {
@@ -1768,6 +1753,7 @@ main:focus {
 }
 
 .form-hint {
+    max-width: 60ch;
     margin-top: 0.5rem;
     color: var(--graphite);
 }
@@ -1779,10 +1765,10 @@ main:focus {
 .field label {
     display: block;
     margin-bottom: 0.4rem;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
 }
 
-/* 1rem (16px) text: anything smaller makes iOS Safari zoom the page on focus. */
+/* At least 1rem (16px) text: anything smaller makes iOS Safari zoom the page on focus. */
 .field input,
 .field textarea {
     display: block;
@@ -1793,7 +1779,7 @@ main:focus {
     background: var(--paper);
     color: var(--ink);
     font: inherit;
-    font-size: 1rem;
+    font-size: max(1rem, var(--text-base));
 }
 
 .field input:focus,
@@ -1803,7 +1789,7 @@ main:focus {
 }
 
 .field textarea {
-    min-height: 9rem;
+    min-height: 7.5rem;
     resize: vertical;
 }
 
@@ -1822,6 +1808,14 @@ main:focus {
     border-top: 0;
 }
 
+/* A project or post: the way back and the facts in a column at the left,
+   the page itself across the rest of the frame. */
+.detail-grid {
+    display: grid;
+    grid-template-columns: var(--label-col) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+}
+
 .detail-aside {
     position: sticky;
     top: calc(var(--header-h) + 2rem);
@@ -1833,7 +1827,7 @@ main:focus {
     align-items: center;
     gap: 0.5rem;
     padding-block: 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     text-decoration: none;
 }
 
@@ -1855,9 +1849,9 @@ main:focus {
 }
 
 .detail-title {
-    font-size: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+    max-width: 18em;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
     line-height: 1.05;
-    letter-spacing: -0.015em;
 }
 
 .detail-title:focus {
@@ -1865,17 +1859,19 @@ main:focus {
 }
 
 .detail-subtitle {
+    max-width: var(--measure);
     margin-top: 0.75rem;
     color: var(--graphite);
     font-family: var(--serif);
-    font-size: 1.5rem;
+    font-size: var(--text-h3);
     line-height: 1.3;
 }
 
 .lede {
+    max-width: calc(var(--measure) * 0.85);
     margin-top: 2rem;
     font-family: var(--serif);
-    font-size: 1.375rem;
+    font-size: var(--text-lede);
     font-style: italic;
     line-height: 1.45;
 }
@@ -1892,11 +1888,24 @@ main:focus {
     border: 1px solid var(--rule);
 }
 
+/* Case studies and posts: the serif at reading size. Text keeps a
+   comfortable line length; pictures, tables and code may use the full
+   width of the column. */
 .prose {
-    max-width: 72ch;
     margin-top: 2rem;
     color: var(--graphite);
+    font-family: var(--serif);
+    font-size: var(--text-read);
+    line-height: 1.6;
     overflow-wrap: break-word;
+}
+
+.prose > :is(p, ul, ol, h2, h3, h4, blockquote, dl, hr) {
+    max-width: var(--measure);
+}
+
+.prose > p:has(> img, > a > img) {
+    max-width: none;
 }
 
 .prose > * + * {
@@ -1911,15 +1920,16 @@ main:focus {
 }
 
 .prose h2 {
-    font-size: 1.75rem;
+    margin-top: 3rem;
+    font-size: calc(var(--text-h3) * 1.15);
 }
 
 .prose h3 {
-    font-size: 1.375rem;
+    font-size: var(--text-h3);
 }
 
 .prose h4 {
-    font-size: 1.125rem;
+    font-size: calc(var(--text-read) * 1.1);
 }
 
 .prose ul {
@@ -1990,7 +2000,9 @@ main:focus {
 .prose table {
     width: 100%;
     border-collapse: collapse;
+    font-family: var(--mono);
     font-size: var(--text-small);
+    line-height: 1.55;
 }
 
 .prose th,
@@ -2054,7 +2066,7 @@ main:focus {
     display: block;
     margin-top: 0.2rem;
     font-family: var(--serif);
-    font-size: 1.375rem;
+    font-size: var(--text-h3);
     font-weight: 600;
     line-height: 1.2;
 }
@@ -2066,6 +2078,10 @@ main:focus {
 }
 
 @media (max-width: 56rem) {
+    .detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .detail-aside {
         position: static;
         margin-bottom: 2rem;
@@ -2099,7 +2115,6 @@ main:focus {
     .brand,
     .js.name-in-view .brand,
     .nav-list a,
-    .track-toggle-label,
     .track-toggle-icon {
         transition: none;
     }
@@ -2126,7 +2141,6 @@ main:focus {
 }
 
 @media (forced-colors: active) {
-    .role::before,
     .hscroll .role-dates::before {
         background: CanvasText;
     }
@@ -2149,6 +2163,7 @@ main:focus {
     }
 
     .filter[aria-pressed='true'],
+    .track-toggle[aria-expanded='true'],
     .btn-primary,
     .like .btn[aria-pressed='true'] {
         border-width: 3px;
@@ -2162,9 +2177,9 @@ main:focus {
     :root[data-theme] {
         color-scheme: light;
         --paper: #ffffff;
-        --wash: #f7f7f7;
+        --wash: #f6f6f6;
         --ink: #000000;
-        --graphite: #555555;
+        --graphite: #4d4d4d;
         --rule: #e0e0e0;
         --field: #767676;
     }
@@ -2173,14 +2188,21 @@ main:focus {
         display: none !important;
     }
 
-    :root {
+    :root,
+    :root[data-font='dyslexic'] {
         --text-small: 7.5pt;
         --text-base: 8.5pt;
+        --text-read: 10pt;
         --text-lede: 10.5pt;
         --text-h3: 12pt;
         --text-h2: 16pt;
         --text-h1: 30pt;
         --section-pad: 1.1rem;
+    }
+
+    /* The page margins do the framing on paper. */
+    .wrap {
+        padding-inline: 0;
     }
 
     .skill-results,
@@ -2213,17 +2235,21 @@ main:focus {
         font-size: var(--text-base);
     }
 
-    .section-grid {
+    .detail-grid,
+    .about-body,
+    .contact-body {
         display: block;
     }
 
     .section-title,
+    .section-head,
     .detail-aside {
         position: static;
         margin-bottom: 0.6rem;
     }
 
     .statement {
+        max-width: none;
         font-size: 11.5pt;
     }
 
@@ -2259,34 +2285,44 @@ main:focus {
         border-top: 0;
     }
 
-    #skills > .wrap {
-        max-width: var(--wrap);
-        padding-inline: var(--gutter);
-    }
-
-    .section-title,
-    .track-title,
-    #skills .section-title {
-        margin-left: 0;
+    /* On paper the work roles come first, then the internships, always
+       open, under a plain heading. */
+    #experience {
+        display: flex;
+        flex-direction: column;
     }
 
     .track-internships {
-        margin-top: 1.5rem;
-        padding-block: 0;
-        background: none;
+        order: 1;
+        margin: 1.25rem 0 0;
+    }
+
+    .track-internships::after {
+        content: none !important;
     }
 
     #internships-row[hidden] {
         display: block !important;
     }
 
+    #internships-row {
+        margin-top: 0.4rem;
+    }
+
+    .track-toggle {
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        background: none !important;
+        color: var(--ink) !important;
+        font-family: var(--serif);
+        font-size: var(--text-h3);
+        font-weight: 600;
+    }
+
     .track-toggle-count,
     .track-toggle-icon {
         display: none;
-    }
-
-    #experience {
-        padding-bottom: var(--section-pad);
     }
 
     .skill-group {
@@ -2310,8 +2346,26 @@ main:focus {
         content: ', ';
     }
 
+    .schools {
+        display: block;
+    }
+
     .school {
         padding-block: 0.6rem;
+        border-top: 0;
+    }
+
+    .contact-list {
+        display: block;
+        border-top: 0;
+    }
+
+    .contact-list > div {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        padding-block: 0.25rem;
+        border: 0;
     }
 
     .detail-title {
@@ -2342,7 +2396,7 @@ main:focus {
     .hscroll-view {
         overflow: visible;
         margin: 0;
-        padding: 0 var(--gutter);
+        padding: 0;
         mask-image: none;
     }
 
@@ -2378,10 +2432,6 @@ main:focus {
     .hscroll .role-dates {
         margin-bottom: 0.4rem;
         padding-bottom: 0;
-    }
-
-    .hscroll .role + .role {
-        margin-top: 1.25rem;
     }
 
     #projects-list > .entry {
