@@ -2550,6 +2550,77 @@ a.result-title {
 
 /* ---------- Print ---------- */
 
+/* ---------- Experience on one screen ----------
+
+   On desktop-sized windows the whole of the longest role fits in the window
+   below the header without scrolling down: Experience's type is set from one
+   size, --exp-f (the role points), that follows the window's height as well
+   as its width, with spacing in em so it shrinks along with it. Cards grow
+   with the type to about 90 characters a line, so points wrap onto fewer
+   lines. Phones keep the normal sizes and scroll as usual. */
+@media (min-width: 56.0625rem) {
+    /* 2.4vh - 5.5px is what the longest role needs to fit (measured from
+       680px to 1000px tall windows); 12px is the smallest it goes, 20px
+       the largest. */
+    #experience {
+        --exp-f: clamp(0.75rem, min(1.25vw, 2.4vh - 5.5px), 1.25rem);
+    }
+
+    /* OpenDyslexic runs much taller; it shrinks less and stays readable,
+       so on shorter windows its longest role may still need a scroll. */
+    :root[data-font='dyslexic'] #experience {
+        --exp-f: clamp(0.875rem, min(1.1vw, 2vh - 5px), 1rem);
+    }
+
+    #experience .section-head {
+        margin-bottom: 0.9em;
+    }
+
+    #experience .roles > .role {
+        width: min(calc(var(--exp-f) * 40), calc(var(--row-room) * 0.88));
+    }
+
+    #experience .track-internships .roles > .role {
+        width: min(calc(var(--exp-f) * 34), calc(var(--row-room) * 0.88));
+    }
+
+    #experience .role-dates {
+        margin-bottom: 1.25rem;
+        padding-bottom: 1.1rem;
+        font-size: calc(var(--exp-f) * 1.05);
+    }
+
+    #experience .role-title {
+        font-size: calc(var(--exp-f) * 1.45);
+        line-height: 1.15;
+    }
+
+    #experience .role-org {
+        margin-top: 0.2em;
+        font-size: calc(var(--exp-f) * 0.82);
+    }
+
+    #experience .role-summary {
+        margin-top: 0.6em;
+        font-size: calc(var(--exp-f) * 1.06);
+        line-height: 1.35;
+    }
+
+    #experience .points {
+        margin-top: 0.7em;
+        font-size: var(--exp-f);
+        line-height: 1.42;
+    }
+
+    #experience .points li {
+        padding-left: 1.45em;
+    }
+
+    #experience .points li + li {
+        margin-top: 0.4em;
+    }
+}
+
 @media print {
     /* Paper is always printed light, whatever the screen theme. */
     :root[data-theme] {
