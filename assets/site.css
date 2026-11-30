@@ -1086,6 +1086,59 @@ main:focus {
     scrollbar-color: var(--field) transparent;
 }
 
+/* The Experience heading: set in capitals at whatever size fills the header
+   row, from the left margin (where the project cards and skill bands start)
+   to the arrow buttons, which move out to the right margin. The size comes
+   from the width of the capitalised word in each font (Crimson Text runs
+   5.89 font-sizes wide, OpenDyslexic 9.93), less 2% to spare. */
+:root {
+    --title-fit: calc(0.98 / 5.8926);
+}
+
+:root[data-font='dyslexic'] {
+    --title-fit: calc(0.98 / 9.929);
+}
+
+#experience {
+    overflow-x: clip;   /* while the web font loads, a wider fallback must not widen the page */
+}
+
+#experience > .wrap {
+    --head-rest: calc(max(var(--gutter), min(4cqi, 4rem)) + clamp(0px, max(var(--gutter), min(4cqi, 4rem)) - var(--gutter), 2rem));
+    --head-arrows: 6rem;   /* two arrow buttons and the gap between them */
+    --head-gap: 2rem;
+    max-width: none;
+    padding-inline: var(--head-rest);
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--head-gap);
+    align-items: end;
+}
+
+#experience .section-title {
+    position: static;
+    margin-bottom: 1.25rem;
+    font-size: calc((100cqi - 2 * var(--head-rest) - var(--head-arrows) - var(--head-gap)) * var(--title-fit));
+    line-height: 0.85;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+#experience .hscroll-bar > :not([hidden]) {
+    margin-bottom: 1.25rem;
+}
+
+/* Narrower screens: the heading takes the full width and the arrows sit
+   under it, as before. */
+@media (max-width: 56rem) {
+    #experience > .wrap {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #experience .section-title {
+        font-size: calc((100cqi - 2 * var(--head-rest)) * var(--title-fit));
+    }
+}
+
 /* Experience keeps its first role in line with the section title: its
    padding runs from the clear margin in to where the page's content starts
    (inset). */
@@ -1173,6 +1226,32 @@ main:focus {
     margin-top: 0.3rem;
 }
 
+/* The dates read the same way as the timeline, newest on the left: the end
+   date, a left-pointing arrow, then the start date ("Sep 2025 <- Sep 2024").
+   The page keeps them in start-to-end order, so screen readers still hear
+   "Sep 2024 to Sep 2025". */
+.hscroll .role-dates {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.6ch;
+}
+
+/* The arrow between the dates is the left arrow from the row's arrow
+   buttons, drawn in the text colour of the theme. The dash underneath is
+   only there for copies without styles. */
+.hscroll .role-dates-arrow {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    color: transparent;
+    background: var(--graphite);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 /* The dot, centred on the line */
 .hscroll .role-dates::before {
     content: '';
@@ -1187,7 +1266,10 @@ main:focus {
 }
 
 /* The line runs through every dot and on across the gap to the next role,
-   and from the first role on out to the left end of the row. */
+   and from the first role on out to the left end of the row. Between two
+   dots it is an arrow pointing left, from the older role to the newer one:
+   a stronger stretch of line with an arrowhead just short of the newer dot.
+   The ends beyond the first and last dots stay faint. */
 .hscroll .role-dates::after {
     content: '';
     position: absolute;
@@ -1195,15 +1277,35 @@ main:focus {
     left: 0;
     right: -2.5rem;
     height: 1px;
-    background: var(--rule);
+    background: var(--field);
 }
 
 .hscroll .role:first-child .role-dates::after {
     left: -100vw;
+    background: linear-gradient(to right, var(--rule) 100vw, var(--field) 100vw);
 }
 
 .hscroll .role:last-child .role-dates::after {
     right: 0;
+    background: var(--rule);
+}
+
+/* The arrowhead: drawn like the head of the arrow buttons' arrows, its tip
+   6px clear of the dot, a shade brighter than the line. */
+.hscroll .role-dates > time:first-of-type::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    bottom: -7.5px;
+    width: 10px;
+    height: 16px;
+    background: var(--graphite);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M8.5 1.5 2 8 8.5 14.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M8.5 1.5 2 8 8.5 14.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.hscroll .role:last-child .role-dates > time:first-of-type::after {
+    content: none;
 }
 
 /* Projects: a row of cards. The whole card is the link. */
@@ -1881,8 +1983,13 @@ main:focus {
         background: CanvasText;
     }
 
-    .hscroll .role-dates::after {
+    .hscroll .role-dates::after,
+    .hscroll .role-dates > time:first-of-type::after {
         background: GrayText;
+    }
+
+    .hscroll .role-dates-arrow {
+        background: CanvasText;
     }
 
     .filter[aria-pressed='true'],
@@ -1996,9 +2103,15 @@ main:focus {
         border-top: 0;
     }
 
-    #skills > .wrap {
+    #skills > .wrap,
+    #experience > .wrap {
         max-width: var(--wrap);
         padding-inline: var(--gutter);
+    }
+
+    #experience .section-title {
+        font-size: var(--text-h2);
+        line-height: 1.15;
     }
 
     #skills .section-title {
@@ -2075,7 +2188,8 @@ main:focus {
     }
 
     .hscroll .role-dates::before,
-    .hscroll .role-dates::after {
+    .hscroll .role-dates::after,
+    .hscroll .role-dates > time:first-of-type::after {
         display: none;
     }
 
