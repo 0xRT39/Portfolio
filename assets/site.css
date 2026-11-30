@@ -603,11 +603,33 @@ main:focus {
     column-gap: 3.5rem;
 }
 
+/* Section titles: capitals, a step above the second-level size, and set
+   out to the left of the page column, at the same margin where the project
+   cards and skill bands start. Where the window is too narrow for that
+   margin to be further out than the column, they stay in line with it.
+   Every section title gets the same size, style and position. */
+#home-view > .section {
+    container-type: inline-size;   /* lets the margin be measured against the window-wide section */
+}
+
+:root {
+    --title-size: calc(var(--text-h2) * 1.12);
+}
+
+:root[data-font='dyslexic'] {
+    --title-size: var(--text-h2);   /* OpenDyslexic capitals already run wide */
+}
+
 .section-title {
+    --column-start: max(var(--gutter), calc((100cqi - var(--wrap)) / 2 + var(--gutter)));
+    --title-start: min(var(--column-start), calc(max(var(--gutter), min(4cqi, 4rem)) + clamp(0px, max(var(--gutter), min(4cqi, 4rem)) - var(--gutter), 2rem)));
     position: sticky;
     top: calc(var(--header-h) + 2rem);
     align-self: start;
-    font-size: var(--text-h2);
+    margin-left: calc(var(--title-start) - var(--column-start));
+    font-size: var(--title-size);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
 }
 
 .section-body {
@@ -1086,59 +1108,6 @@ main:focus {
     scrollbar-color: var(--field) transparent;
 }
 
-/* The Experience heading: set in capitals at whatever size fills the header
-   row, from the left margin (where the project cards and skill bands start)
-   to the arrow buttons, which move out to the right margin. The size comes
-   from the width of the capitalised word in each font (Crimson Text runs
-   5.89 font-sizes wide, OpenDyslexic 9.93), less 2% to spare. */
-:root {
-    --title-fit: calc(0.98 / 5.8926);
-}
-
-:root[data-font='dyslexic'] {
-    --title-fit: calc(0.98 / 9.929);
-}
-
-#experience {
-    overflow-x: clip;   /* while the web font loads, a wider fallback must not widen the page */
-}
-
-#experience > .wrap {
-    --head-rest: calc(max(var(--gutter), min(4cqi, 4rem)) + clamp(0px, max(var(--gutter), min(4cqi, 4rem)) - var(--gutter), 2rem));
-    --head-arrows: 6rem;   /* two arrow buttons and the gap between them */
-    --head-gap: 2rem;
-    max-width: none;
-    padding-inline: var(--head-rest);
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--head-gap);
-    align-items: end;
-}
-
-#experience .section-title {
-    position: static;
-    margin-bottom: 1.25rem;
-    font-size: calc((100cqi - 2 * var(--head-rest) - var(--head-arrows) - var(--head-gap)) * var(--title-fit));
-    line-height: 0.85;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-#experience .hscroll-bar > :not([hidden]) {
-    margin-bottom: 1.25rem;
-}
-
-/* Narrower screens: the heading takes the full width and the arrows sit
-   under it, as before. */
-@media (max-width: 56rem) {
-    #experience > .wrap {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    #experience .section-title {
-        font-size: calc((100cqi - 2 * var(--head-rest)) * var(--title-fit));
-    }
-}
-
 /* Experience keeps its first role in line with the section title: its
    padding runs from the clear margin in to where the page's content starts
    (inset). */
@@ -1366,8 +1335,8 @@ main:focus {
 }
 
 /* The skills spread across the same width as the Projects row: they start
-   and stop where the project cards rest. The section title keeps its place
-   in line with the other section titles, above the groups. Each group is a
+   and stop where the project cards rest. The section title sits where the
+   other section titles do, above the groups. Each group is a
    band: its name in the label column, its skills across the rest. */
 #skills > .wrap {
     --skills-rest: calc(max(var(--gutter), min(4cqi, 4rem)) + clamp(0px, max(var(--gutter), min(4cqi, 4rem)) - var(--gutter), 2rem));
@@ -1379,7 +1348,7 @@ main:focus {
 
 #skills .section-title {
     position: static;
-    margin: 0 0 2.5rem calc(var(--skills-inset) - var(--skills-rest));
+    margin: 0 0 2.5rem calc(var(--title-start) - var(--skills-rest));
 }
 
 .skill-group {
@@ -2103,17 +2072,12 @@ main:focus {
         border-top: 0;
     }
 
-    #skills > .wrap,
-    #experience > .wrap {
+    #skills > .wrap {
         max-width: var(--wrap);
         padding-inline: var(--gutter);
     }
 
-    #experience .section-title {
-        font-size: var(--text-h2);
-        line-height: 1.15;
-    }
-
+    .section-title,
     #skills .section-title {
         margin-left: 0;
     }
