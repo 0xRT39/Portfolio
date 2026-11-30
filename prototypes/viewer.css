@@ -13,7 +13,7 @@
 }
 :root[data-theme='dark'] {
     color-scheme: dark;
-    --paper: #121212; --wash: #1c1c1c; --ink: #f2f2f2; --graphite: #b3b3b3; --rule: #303030; --field: #8a8a8a;
+    --paper: #000000; --wash: #111111; --ink: #f2f2f2; --graphite: #b3b3b3; --rule: #303030; --field: #8a8a8a;
     --accent: #7fb0ff; --hot: rgba(127, 176, 255, 0.25);
 }
 :root[data-font='dyslexic'] { --serif: 'OpenDyslexic', Verdana, sans-serif; --mono: 'OpenDyslexic', Verdana, sans-serif; }

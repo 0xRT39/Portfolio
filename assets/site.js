@@ -626,7 +626,7 @@
         function drawTheme() {
             const dark = root.getAttribute('data-theme') !== 'light';
             if (themeButton) themeButton.setAttribute('aria-pressed', dark ? 'true' : 'false');
-            if (themeColor) themeColor.setAttribute('content', dark ? '#121212' : '#ffffff');
+            if (themeColor) themeColor.setAttribute('content', dark ? '#000000' : '#ffffff');
         }
         function drawFont() {
             const on = root.getAttribute('data-font') === 'dyslexic';
@@ -984,7 +984,11 @@
         const title = byId('internships-title');
         const row = byId('internships-row');
         if (!track || !title || !row) return;
-        const bar = track.querySelector('.hscroll-bar');
+        const bar = document.querySelector('.internships-bar');   // the internships' arrows, on the title's line
+        const end = track.querySelector('.track-end');               // the line closing the open drawer
+        const workArrow = document.querySelector('.hscroll-step[aria-controls="experience-row"]');
+        const workSteps = workArrow ? workArrow.closest('.hscroll-steps') : null;
+        const workBar = workSteps ? workSteps.parentElement : null;
         const count = row.querySelectorAll('.role').length;
 
         // A dropdown button: the number first ("2 Internships"), then a
@@ -995,10 +999,15 @@
             el('span', { class: 'track-toggle-icon' }, icon('down')));
         fill(title, button);
 
+        // Each row's arrows sit right above it: open, the title's line carries
+        // the internships' arrows and the line closing the drawer carries the
+        // work roles'; closed, the work roles' come back up to the title's line.
         function setOpen(open) {
             button.setAttribute('aria-expanded', open ? 'true' : 'false');
             row.hidden = !open;
             if (bar) bar.hidden = !open;
+            if (end) end.hidden = !open;
+            if (workSteps && end && workBar) (open ? end : workBar).append(workSteps);
             track.classList.toggle('is-collapsed', !open);
         }
         button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));

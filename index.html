@@ -8,7 +8,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Raj Tanishq | UX &amp; Product Designer, UX Researcher, UX Engineer">
     <meta property="og:description" content="Senior product and UX designer with 7+ years across UX design, UX research, and UX engineering in healthcare, insurance, e-commerce, and AI.">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#000000">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <script>
@@ -40,9 +40,9 @@
             });
         }
     </script>
-    <link rel="stylesheet" href="assets/site.css?v=4fd1c42437">
+    <link rel="stylesheet" href="assets/site.css?v=0a6c2be678">
     <script src="content/site-content.js?v=f9631aab2d" defer></script>
-    <script src="assets/site.js?v=0380a938eb" defer></script>
+    <script src="assets/site.js?v=ed4d68bbd6" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -164,8 +164,22 @@
 
             <!-- Experience -->
             <section id="experience" class="section hscroll" aria-labelledby="experience-title">
-                <div class="wrap section-head">
+                <!-- The title, the Internships dropdown beside it, then the arrows of
+                     whichever row sits right below: the internships' when the drawer is
+                     open, otherwise the work roles' (assets/site.js moves them). -->
+                <div class="wrap section-head experience-head">
                     <h2 id="experience-title" class="section-title">Experience</h2>
+                    <h3 id="internships-title" class="track-title">Internships</h3>
+                    <div class="hscroll-bar internships-bar">
+                        <div class="hscroll-steps" hidden>
+                            <button type="button" class="hscroll-step" data-step="-1" aria-controls="internships-row" aria-label="Show previous internships" title="Previous internships">
+                                <svg class="icon icon-left" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 3.5 3 8l4.5 4.5M3.5 8H13"/></svg>
+                            </button>
+                            <button type="button" class="hscroll-step" data-step="1" aria-controls="internships-row" aria-label="Show more internships" title="More internships">
+                                <svg class="icon icon-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M8.5 3.5 13 8l-4.5 4.5M12.5 8H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
                     <div class="hscroll-bar">
                         <div class="hscroll-steps" hidden>
                             <button type="button" class="hscroll-step" data-step="-1" aria-controls="experience-row" aria-label="Show previous roles" title="Previous roles">
@@ -177,21 +191,8 @@
                         </div>
                     </div>
                 </div>
-                <!-- Internships: right under the title, collapsed by default (assets/site.js) -->
+                <!-- Internships: collapsed by default (assets/site.js) -->
                 <div class="track-internships">
-                    <div class="wrap section-head track-head">
-                        <h3 id="internships-title" class="track-title">Internships</h3>
-                        <div class="hscroll-bar">
-                            <div class="hscroll-steps" hidden>
-                                <button type="button" class="hscroll-step" data-step="-1" aria-controls="internships-row" aria-label="Show previous internships" title="Previous internships">
-                                    <svg class="icon icon-left" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 3.5 3 8l4.5 4.5M3.5 8H13"/></svg>
-                                </button>
-                                <button type="button" class="hscroll-step" data-step="1" aria-controls="internships-row" aria-label="Show more internships" title="More internships">
-                                    <svg class="icon icon-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M8.5 3.5 13 8l-4.5 4.5M12.5 8H3"/></svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
                     <div class="hscroll-view timeline-row" id="internships-row" data-label="Internships" role="region" aria-label="Internships, newest first. Scrolls sideways." tabindex="0">
                         <ol class="roles" role="list">
                             <li class="role" id="role-product-design-intern" data-skills="">
@@ -217,6 +218,7 @@
                             </li>
                         </ol>
                     </div>
+                    <div class="wrap track-end"><span class="track-end-rule" aria-hidden="true"></span></div>
                 </div>
                 <div class="hscroll-view timeline-row" id="experience-row" data-label="Experience" role="region" aria-label="Roles, newest first. Scrolls sideways." tabindex="0">
                     <ol class="roles" role="list">
