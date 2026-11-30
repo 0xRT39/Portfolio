@@ -1214,10 +1214,15 @@ main:focus {
     border-top: 0;
 }
 
+/* Each card has an explicit width, not just a flex size: some browsers
+   (Firefox among them) size a max-content track from its cards' own
+   unwrapped text width otherwise, which would leave the track far longer
+   than the cards and let the row scroll on past the last one. */
 #projects-list > .entry {
     display: flex;
     flex-direction: column;
-    flex: 0 0 min(19rem, calc(var(--row-room) * 0.8));
+    flex: none;
+    width: min(19rem, calc(var(--row-room) * 0.8));
     padding: 1.25rem 1.25rem 1.1rem;
     border: 1px solid var(--rule);
     scroll-snap-align: start;
