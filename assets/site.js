@@ -731,9 +731,7 @@
 
     // Each row scrolls sideways on its own (assets/site.css). The two arrow
     // buttons above it move by as many whole cards as fit, and grey out at
-    // either end; they only show when the row is wider than the space. The
-    // left arrow always moves left: towards older roles in Experience, which
-    // opens at its right end, and back towards the first card in Projects.
+    // either end; they only show when the row is wider than the space.
     function setupRows() {
         const lessMotion = Boolean(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -743,14 +741,16 @@
             if (!view || !steps) return;
             const buttons = [...steps.querySelectorAll('[data-step]')];
 
-            // Moves by as many whole cards as fit between the row's side insets.
+            // Moves by as many whole cards as fit between the row's side insets
+            // (its snap padding, which is the same on both sides).
             function cardStep() {
                 const track = view.firstElementChild;
                 const card = track && [...track.children].find(child => !child.hidden);
                 if (!card) return view.clientWidth;
                 const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
                 const style = getComputedStyle(view);
-                const room = view.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+                const inset = side => parseFloat(style[`scrollPadding${side}`]) || parseFloat(style[`padding${side}`]) || 0;
+                const room = view.clientWidth - inset('Left') - inset('Right');
                 const width = card.getBoundingClientRect().width + gap;
                 return Math.max(1, Math.floor((room + gap) / width)) * width;
             }
@@ -760,16 +760,12 @@
                 // leave the arrows as they were so nothing shifts on the way back.
                 if (!view.clientWidth) return;
                 const max = view.scrollWidth - view.clientWidth;
-                // How far the row is from its left end. A right-to-left row (Experience)
-                // counts its scroll position from the right, from 0 down to -max.
-                const rtl = getComputedStyle(view).direction === 'rtl';
-                const fromLeft = rtl ? max + view.scrollLeft : view.scrollLeft;
                 steps.hidden = max <= 1;
                 // Lets the stylesheet fade a side only while there is more of the row that way.
-                view.toggleAttribute('data-more-left', fromLeft > 1);
-                view.toggleAttribute('data-more-right', fromLeft < max - 1);
+                view.toggleAttribute('data-more-before', view.scrollLeft > 1);
+                view.toggleAttribute('data-more-after', view.scrollLeft < max - 1);
                 for (const button of buttons) {
-                    const atEnd = Number(button.dataset.step) < 0 ? fromLeft <= 1 : fromLeft >= max - 1;
+                    const atEnd = Number(button.dataset.step) < 0 ? view.scrollLeft <= 1 : view.scrollLeft >= max - 1;
                     button.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
                 }
             }

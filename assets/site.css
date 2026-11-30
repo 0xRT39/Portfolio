@@ -993,10 +993,10 @@ main:focus {
    Both lists run across nearly the full width of the window and scroll
    sideways: with a trackpad or a swipe, Shift + mouse wheel, the arrow
    buttons above each row, the left and right arrow keys once the row has
-   focus, or by tabbing through it. Projects open at the first card, on the
-   left; Experience opens at the newest role, on the right, and scrolls left
-   towards older ones. Each row stops a short margin from the window edges,
-   where cut-off cards fade. Print keeps the ordinary top-to-bottom lists. */
+   focus, or by tabbing through it. At rest the Projects cards start just
+   inside the left margin, and the first Experience role lines up with the
+   section title. Each row stops a short margin from the window edges, where
+   cut-off cards fade. Print keeps the ordinary top-to-bottom lists. */
 
 /* Row widths are measured against the section, which spans the window. */
 .hscroll {
@@ -1060,16 +1060,20 @@ main:focus {
     --row-edge: max(var(--gutter), min(4cqi, 4rem));
     --row-pad: clamp(0px, var(--row-edge) - var(--gutter), 2rem);
     --row-room: calc(100cqi - 2 * (var(--row-edge) + var(--row-pad)));   /* where the cards rest */
-    --fade-left: 0px;
-    --fade-right: 0px;
+    --fade-before: 0px;
+    --fade-after: 0px;
     margin: 0.5rem var(--row-edge) 0;
-    padding: 0 var(--row-pad) 1rem;     /* bottom: room between the cards and the scrollbar */
+    /* Padding before the cards only. Browsers disagree on whether padding
+       after overflowing content counts towards how far a row scrolls, which
+       could leave the last card stranded mid-row; the Projects track carries
+       its own end space instead, so every row stops at its last card. */
+    padding: 0 0 1rem var(--row-pad);   /* bottom: room between the cards and the scrollbar */
     scroll-padding-inline: var(--row-pad);
     /* Cards fade out at a side only while there is more of the row that way
-       (the script sets data-more-left / data-more-right). The second layer
+       (the script sets data-more-before / data-more-after). The second layer
        keeps the scrollbar along the bottom fully visible. */
     mask-image:
-        linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent),
+        linear-gradient(to right, transparent, #000 var(--fade-before), #000 calc(100% - var(--fade-after)), transparent),
         linear-gradient(#000, #000);
     mask-size: 100% calc(100% - 1rem), 100% 1rem;
     mask-position: top, bottom;
@@ -1082,30 +1086,32 @@ main:focus {
     scrollbar-color: var(--field) transparent;
 }
 
-/* The track is exactly as wide as its cards, so the row keeps its padding
-   at both ends. */
-.hscroll-view > ol {
+/* Experience keeps its first role in line with the section title: its
+   padding runs from the clear margin in to where the page's content starts
+   (inset). */
+#experience-row {
+    --row-inset: max(var(--gutter), calc((100cqi - var(--wrap)) / 2 + var(--gutter)));
+    --row-edge: min(var(--row-inset), max(var(--gutter), min(4cqi, 4rem)));
+    --row-pad: calc(var(--row-inset) - var(--row-edge));
+}
+
+/* The Projects track is exactly as wide as its cards plus the same space
+   after the last card as before the first, so scrolling stops as soon as
+   the last card is fully in view. */
+#projects-list {
     width: max-content;
     min-width: 100%;
+    padding-right: var(--row-pad);
 }
 
-/* On the side where cards come to rest, the fade stays within the padding,
-   so it never dims the card the row has stopped on. Projects rest on the
-   left, Experience on the right. */
-.hscroll-view[data-more-left] {
-    --fade-left: min(2rem, var(--row-pad));
+/* The left fade stays within the margin before the cards, so it never dims
+   the card the row has stopped on (on a phone there is no margin, so no fade). */
+.hscroll-view[data-more-before] {
+    --fade-before: min(2rem, var(--row-pad));
 }
 
-.hscroll-view[data-more-right] {
-    --fade-right: 2rem;
-}
-
-#experience-row[data-more-left] {
-    --fade-left: 2rem;
-}
-
-#experience-row[data-more-right] {
-    --fade-right: min(2rem, var(--row-pad));
+.hscroll-view[data-more-after] {
+    --fade-after: 2rem;
 }
 
 /* A focused row drops its fades so the focus ring shows on every side. */
@@ -1115,20 +1121,9 @@ main:focus {
     mask-image: none;
 }
 
-/* Experience: a timeline from oldest (left) to newest (right). The row is
-   laid out right to left, so the browser opens it at the newest role and it
-   scrolls left towards older ones; inside each role the text runs as usual,
-   and the page order stays newest first for screen readers and print.
-   Each role has its dates, then its dot on the line, then the role itself.
-   The dot and line hang under the dates, so they stay level across the row. */
-#experience-row {
-    direction: rtl;
-}
-
-#experience-row .role {
-    direction: ltr;
-}
-
+/* Experience: a timeline from left (newest) to right (oldest). Each role has
+   its dates, then its dot on the line, then the role itself. The dot and line
+   hang under the dates, so they stay level across the row. */
 .hscroll .roles {
     display: flex;
     align-items: flex-start;
@@ -1139,7 +1134,7 @@ main:focus {
 }
 
 .hscroll .roles > .role {
-    flex: 0 0 min(34rem, calc(var(--row-room) * 0.88));
+    flex: 0 0 min(34rem, 88%);
     scroll-snap-align: start;
 }
 
@@ -1191,9 +1186,8 @@ main:focus {
     background: var(--ink);
 }
 
-/* The line runs from each dot across its role and the gap to the next,
-   newer role. It starts at the left end of the row and stops at the edge of
-   the newest role. */
+/* The line runs through every dot and on across the gap to the next role,
+   and from the first role on out to the left end of the row. */
 .hscroll .role-dates::after {
     content: '';
     position: absolute;
@@ -1205,11 +1199,11 @@ main:focus {
 }
 
 .hscroll .role:first-child .role-dates::after {
-    right: 0;
+    left: -100vw;
 }
 
 .hscroll .role:last-child .role-dates::after {
-    left: calc(-1 * var(--row-pad));
+    right: 0;
 }
 
 /* Projects: a row of cards. The whole card is the link. */
@@ -1261,10 +1255,47 @@ main:focus {
 
 #skills {
     --chip-text: calc(var(--text-base) + 0.0625rem);
+    container-type: inline-size;   /* widths below are measured against the window-wide section */
+}
+
+/* The skills spread across the same width as the Projects row: they start
+   and stop where the project cards rest. The section title keeps its place
+   in line with the other section titles, above the groups. Each group is a
+   band: its name in the label column, its skills across the rest. */
+#skills > .wrap {
+    --skills-rest: calc(max(var(--gutter), min(4cqi, 4rem)) + clamp(0px, max(var(--gutter), min(4cqi, 4rem)) - var(--gutter), 2rem));
+    --skills-inset: max(var(--gutter), calc((100cqi - var(--wrap)) / 2 + var(--gutter)));
+    max-width: none;
+    padding-inline: var(--skills-rest);
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#skills .section-title {
+    position: static;
+    margin: 0 0 2.5rem calc(var(--skills-inset) - var(--skills-rest));
+}
+
+.skill-group {
+    display: grid;
+    grid-template-columns: var(--label-col) minmax(0, 1fr);
+    column-gap: 3.5rem;
+    align-items: start;
+}
+
+.skill-group > :not(.skill-title) {
+    grid-column: 2;
 }
 
 .skill-group + .skill-group {
-    margin-top: 3.5rem;
+    margin-top: 2.25rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 56rem) {
+    .skill-group {
+        display: block;
+    }
 }
 
 .skill-title {
@@ -1275,7 +1306,16 @@ main:focus {
     display: flex;
     flex-wrap: wrap;
     gap: 0.625rem;
-    margin-top: 1.25rem;
+}
+
+.skill-title + .chips {
+    margin-top: 0;
+}
+
+@media (max-width: 56rem) {
+    .skill-title + .chips {
+        margin-top: 1.25rem;
+    }
 }
 
 .chips li {
@@ -1947,6 +1987,21 @@ main:focus {
 
     .skill-group + .skill-group {
         margin-top: 1rem;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    #skills > .wrap {
+        max-width: var(--wrap);
+        padding-inline: var(--gutter);
+    }
+
+    #skills .section-title {
+        margin-left: 0;
+    }
+
+    .skill-group {
+        display: block;
     }
 
     /* On paper the skills read as plain comma-separated lists. */
@@ -2002,13 +2057,10 @@ main:focus {
         mask-image: none;
     }
 
-    #experience-row {
-        direction: ltr;
-    }
-
-    .hscroll-view > ol {
+    #projects-list {
         width: auto;
         min-width: 0;
+        padding-right: 0;
     }
 
     .hscroll .roles,
