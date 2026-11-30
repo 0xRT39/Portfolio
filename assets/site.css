@@ -985,11 +985,17 @@ main:focus {
 
 /* ---------- Sideways rows: Experience and Projects ----------
 
-   Both lists run left to right and scroll sideways: with a trackpad or a
-   swipe, Shift + mouse wheel, the arrow buttons above each row, the left and
-   right arrow keys once the row has focus, or by tabbing through it. Each row
-   shows part of the next card so it is clear there is more. Print keeps the
-   ordinary top-to-bottom lists. */
+   Both lists run left to right across the full width of the window and
+   scroll sideways: with a trackpad or a swipe, Shift + mouse wheel, the arrow
+   buttons above each row, the left and right arrow keys once the row has
+   focus, or by tabbing through it. At rest the first card lines up with the
+   section title; scrolled, the cards run to both edges of the window. Print
+   keeps the ordinary top-to-bottom lists. */
+
+:root {
+    /* Distance from the window edge to the page's content edge. */
+    --row-inset: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
+}
 
 .hscroll-bar {
     display: flex;
@@ -1000,7 +1006,7 @@ main:focus {
 }
 
 .hscroll-bar > :not([hidden]) {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 .hscroll-bar .filters {
@@ -1040,19 +1046,24 @@ main:focus {
     cursor: default;
 }
 
+/* The row spans the whole window. Its side padding, and the matching snap
+   padding, keep the first card and every card it settles on in line with
+   the content above. */
 .hscroll-view {
+    margin-top: 0.5rem;
+    padding: 0 var(--row-inset) 1rem;   /* bottom: room between the cards and the scrollbar */
+    scroll-padding-inline: var(--row-inset);
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;    /* no accidental "back" from a sideways swipe */
     scroll-snap-type: x proximity;
     scrollbar-width: thin;
     scrollbar-color: var(--field) transparent;
-    padding-bottom: 1rem;               /* room between the cards and the scrollbar */
 }
 
 .hscroll-view:focus-visible {
     outline: 2px solid var(--ink);
-    outline-offset: 4px;
+    outline-offset: -2px;
 }
 
 /* Experience: a timeline from left (newest) to right (oldest). Each role has
@@ -1080,7 +1091,8 @@ main:focus {
     left: 0;
 }
 
-/* The line runs through every dot and on across the gap to the next role. */
+/* The line runs through every dot and on across the gap to the next role,
+   and from the first role on out to the left edge of the window. */
 .hscroll .role::after {
     content: '';
     position: absolute;
@@ -1089,6 +1101,10 @@ main:focus {
     right: -2.5rem;
     height: 1px;
     background: var(--rule);
+}
+
+.hscroll .role:first-child::after {
+    left: -100vw;
 }
 
 .hscroll .role:last-child::after {
@@ -1883,7 +1899,12 @@ main:focus {
 
     .hscroll-view {
         overflow: visible;
-        padding-bottom: 0;
+        margin-top: 0;
+        padding: 0 var(--gutter);
+    }
+
+    .hscroll .role:first-child::after {
+        display: none;
     }
 
     .hscroll .roles,

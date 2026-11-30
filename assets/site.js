@@ -741,13 +741,16 @@
             if (!view || !steps) return;
             const buttons = [...steps.querySelectorAll('[data-step]')];
 
+            // Moves by as many whole cards as fit between the row's side insets.
             function cardStep() {
                 const track = view.firstElementChild;
                 const card = track && [...track.children].find(child => !child.hidden);
                 if (!card) return view.clientWidth;
                 const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+                const style = getComputedStyle(view);
+                const room = view.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
                 const width = card.getBoundingClientRect().width + gap;
-                return Math.max(1, Math.floor((view.clientWidth + gap) / width)) * width;
+                return Math.max(1, Math.floor((room + gap) / width)) * width;
             }
 
             function update() {
