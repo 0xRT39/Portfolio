@@ -2550,26 +2550,46 @@ a.result-title {
 
 /* ---------- Print ---------- */
 
-/* ---------- Experience on one screen ----------
+/* ---------- Type that follows the window (desktop) ----------
 
-   On desktop-sized windows the whole of the longest role fits in the window
-   below the header without scrolling down: Experience's type is set from one
-   size, --exp-f (the role points), that follows the window's height as well
-   as its width, with spacing in em so it shrinks along with it. Cards grow
-   with the type to about 90 characters a line, so points wrap onto fewer
-   lines. Phones keep the normal sizes and scroll as usual. */
+   On desktop-sized windows every size on the page comes from one reading
+   size, --f, which follows the window's height as well as its width, so the
+   whole site scales together and the longest Experience role fits in the
+   window below the header. 2.4vh - 4.25px was measured against that role;
+   13px is the smallest it goes and 22px the largest. Every other size keeps
+   the proportion it had to reading text at 1440px (labels 0.75, mono text
+   0.835, statements 1.32, subheadings 1.38, section titles 2.4, the name
+   5.6), with small text kept at 12px or more. Experience's spacing is in em
+   so it shrinks along with it, and its cards grow with the type to about
+   90 characters a line. Phones keep the normal sizes. */
 @media (min-width: 56.0625rem) {
-    /* 2.4vh - 5.5px is what the longest role needs to fit (measured from
-       680px to 1000px tall windows); 12px is the smallest it goes, 20px
-       the largest. */
-    #experience {
-        --exp-f: clamp(0.75rem, min(1.25vw, 2.4vh - 5.5px), 1.25rem);
+    :root {
+        --f: clamp(0.8125rem, min(1.35vw, 2.4vh - 4.25px), 1.375rem);
+        --text-small: max(0.75rem, calc(var(--f) * 0.75));
+        --text-base: max(0.8125rem, calc(var(--f) * 0.835));
+        --text-read: var(--f);
+        --text-lede: calc(var(--f) * 1.32);
+        --text-h3: calc(var(--f) * 1.38);
+        --text-h2: calc(var(--f) * 2.4);
+        --text-h1: min(calc(var(--f) * 5.6), 7rem);
     }
 
-    /* OpenDyslexic runs much taller; it shrinks less and stays readable,
-       so on shorter windows its longest role may still need a scroll. */
-    :root[data-font='dyslexic'] #experience {
-        --exp-f: clamp(0.875rem, min(1.1vw, 2vh - 5px), 1rem);
+    /* OpenDyslexic runs wider and taller; it shrinks less to stay readable
+       (14px to 17px), keeping its own proportions. */
+    :root[data-font='dyslexic'] {
+        --f: clamp(0.875rem, min(1.15vw, 2vh - 4px), 1.0625rem);
+        --text-small: max(0.75rem, calc(var(--f) * 0.8125));
+        --text-base: calc(var(--f) * 0.9375);
+        --text-read: var(--f);
+        --text-lede: calc(var(--f) * 1.1875);
+        --text-h3: calc(var(--f) * 1.3125);
+        --text-h2: calc(var(--f) * 1.875);
+        --text-h1: min(calc(var(--f) * 4.5), 4.5rem);
+    }
+
+    /* Experience sets its sizes from the same reading size. */
+    #experience {
+        --exp-f: var(--f);
     }
 
     #experience .section-head {
@@ -2585,8 +2605,8 @@ a.result-title {
     }
 
     #experience .role-dates {
-        margin-bottom: 1.25rem;
-        padding-bottom: 1.1rem;
+        margin-bottom: 1.1rem;
+        padding-bottom: 0.95rem;
         font-size: calc(var(--exp-f) * 1.05);
     }
 
@@ -2607,9 +2627,9 @@ a.result-title {
     }
 
     #experience .points {
-        margin-top: 0.7em;
+        margin-top: 0.6em;
         font-size: var(--exp-f);
-        line-height: 1.42;
+        line-height: 1.4;
     }
 
     #experience .points li {
@@ -2617,7 +2637,7 @@ a.result-title {
     }
 
     #experience .points li + li {
-        margin-top: 0.4em;
+        margin-top: 0.35em;
     }
 }
 
