@@ -793,6 +793,67 @@
         });
     }
 
+    // ---------- Internships: a collapsible track ----------
+
+    // The internships track starts collapsed: its heading becomes a button
+    // that shows or hides the row and its arrows. Without JavaScript it simply
+    // stays open. A link to anything inside it (a role link in the skill
+    // results, or a shared address) opens it first, so the page can scroll
+    // there; this listener is added before the router's for that reason.
+    function setupInternships() {
+        const track = document.querySelector('.track-internships');
+        const title = byId('internships-title');
+        const row = byId('internships-row');
+        if (!track || !title || !row) return;
+        const bar = track.querySelector('.section-body');
+        const count = row.querySelectorAll('.role').length;
+
+        const chevron = el('span', { class: 'track-toggle-icon', 'aria-hidden': 'true' });
+        chevron.innerHTML = '<svg focusable="false" width="14" height="14" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+        const button = el('button', { type: 'button', class: 'track-toggle', 'aria-expanded': 'false', 'aria-controls': 'internships-row' },
+            el('span', { class: 'track-toggle-label' }, title.textContent.trim()),
+            el('span', { class: 'track-toggle-count' }, hiddenText(', '), String(count)),
+            chevron);
+        fill(title, button);
+
+        function setOpen(open) {
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            row.hidden = !open;
+            if (bar) bar.hidden = !open;
+            track.classList.toggle('is-collapsed', !open);
+        }
+        button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+
+        // Opens the track if the address points inside it; returns the target
+        // if the track had to be opened for it.
+        function openFor(hash) {
+            let id = (hash || '').slice(1);
+            try {
+                id = decodeURIComponent(id);
+            } catch (error) {
+                id = '';
+            }
+            const target = id ? byId(id) : null;
+            if (!target || !row.contains(target) || !row.hidden) return null;
+            setOpen(true);
+            return target;
+        }
+        // A click on a link opens the track before the browser jumps to the
+        // link's target, so the jump lands on it.
+        document.addEventListener('click', event => {
+            const link = event.target.closest && event.target.closest('a[href^="#"]');
+            if (link) openFor(link.getAttribute('href'));
+        }, true);
+        // Back, Forward or a typed address: the browser has already tried to
+        // jump while the target was hidden, so go there once it is shown.
+        window.addEventListener('hashchange', () => {
+            const target = openFor(location.hash);
+            if (target) scrollToSection(target);
+        });
+        setOpen(false);
+        openFor(location.hash);
+    }
+
     // ---------- Header links follow the reading position ----------
 
     // On the main page, the header link for the section being read is marked
@@ -906,6 +967,7 @@
     start('the blog list', setupPosts);
     start('the sideways rows', setupRows);
     start('the skills', setupSkills);
+    start('the internships track', setupInternships);   // before routing, so links into it can open it first
     start('page navigation', setupRouting);
     start('the section links in the header', setupSectionNav);
     setupLikes();

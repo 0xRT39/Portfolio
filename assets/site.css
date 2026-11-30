@@ -1121,15 +1121,6 @@ main:focus {
     scrollbar-color: var(--field) transparent;
 }
 
-/* The Experience timelines (work and internships) keep their first role in
-   line with the page column: their padding runs from the clear margin in to
-   where the page's content starts (inset). */
-.timeline-row {
-    --row-inset: max(var(--gutter), calc((100cqi - var(--wrap)) / 2 + var(--gutter)));
-    --row-edge: min(var(--row-inset), max(var(--gutter), min(4cqi, 4rem)));
-    --row-pad: calc(var(--row-inset) - var(--row-edge));
-}
-
 /* The Projects track is exactly as wide as its cards plus the same space
    after the last card as before the first, so scrolling stops as soon as
    the last card is fully in view. */
@@ -1159,17 +1150,25 @@ main:focus {
 /* Experience: a timeline from left (newest) to right (oldest). Each role has
    its dates, then its dot on the line, then the role itself. The dot and line
    hang under the dates, so they stay level across the row. */
+/* Like the Projects row, each timeline rests with its first role just
+   inside the left margin, carries the same space after its last role, and
+   gives every role an explicit width, so scrolling stops at the last role
+   in every browser. */
 .hscroll .roles {
+    --role-gap: 3rem;
     display: flex;
     align-items: flex-start;
-    gap: 2.5rem;
+    gap: var(--role-gap);
+    width: max-content;
+    min-width: 100%;
     margin: 0;
-    padding: 0.75rem 0 0;
+    padding: 0.75rem var(--row-pad) 0 0;
     border-left: 0;
 }
 
 .hscroll .roles > .role {
-    flex: 0 0 min(34rem, 88%);
+    flex: none;
+    width: min(34rem, calc(var(--row-room) * 0.88));
     scroll-snap-align: start;
 }
 
@@ -1229,66 +1228,73 @@ main:focus {
     height: 1em;
     overflow: hidden;
     color: transparent;
-    background: var(--graphite);
+    background: var(--ink);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* The marker for each role: a small square on the line, like the site's
-   square buttons, chips and cards. */
+/* The marker for each role: a square on the line, like the site's square
+   buttons, chips and cards. */
 .hscroll .role-dates::before {
     content: '';
     position: absolute;
     z-index: 1;
-    bottom: -4px;
+    bottom: -5px;
     left: 0;
-    width: 9px;
-    height: 9px;
+    width: 11px;
+    height: 11px;
     background: var(--ink);
 }
 
-/* One hairline, like the rules between sections, runs from the left end of
-   the row through every marker. In the gap between two roles it breaks
-   around a small arrow pointing left, from the older role to the newer one:
-   the same arrow as between the dates and on the arrow buttons. The window
-   for the arrow is cut into the line's own background, measured from the
-   line's right end (the middle of the gap is 1.25rem in from it). */
+/* One hairline joins the markers, from the most recent role to the oldest,
+   and stops at both: no tails beyond either end. */
 .hscroll .role-dates::after {
     content: '';
     position: absolute;
     bottom: 0;
     left: 0;
-    right: -2.5rem;
+    right: calc(-1 * var(--role-gap));
     height: 1px;
-    background: linear-gradient(to right,
-        var(--field) calc(100% - 1.25rem - 14px),
-        transparent calc(100% - 1.25rem - 14px) calc(100% - 1.25rem + 14px),
-        var(--field) calc(100% - 1.25rem + 14px));
-}
-
-.hscroll .role:first-child .role-dates::after {
-    left: -100vw;
-}
-
-.hscroll .role:last-child .role-dates::after {
-    right: 0;
     background: var(--field);
 }
 
-/* The arrow, centred in the gap after each role but the last. */
-.hscroll .role-dates > time:first-of-type::after {
+.hscroll .role:last-child .role-dates::after {
+    content: none;
+}
+
+/* In each gap between two roles sits an arrow tile pointing left, from the
+   older role to the newer one: a small bordered square, like a miniature of
+   the arrow buttons, with the same arrow icon in full ink. The tile is the
+   first date's ::after, the arrow inside it the second date's ::after. */
+.hscroll .role-dates > time:first-of-type::after,
+.hscroll .role-dates > time:last-of-type::after {
     content: '';
     position: absolute;
-    left: calc(100% + 1.25rem - 8px);
+    z-index: 1;
+}
+
+.hscroll .role-dates > time:first-of-type::after {
+    left: calc(100% + var(--role-gap) / 2 - 13px);
+    bottom: -12.5px;
+    width: 26px;
+    height: 26px;
+    box-sizing: border-box;
+    border: 1px solid var(--field);
+    background: var(--paper);
+}
+
+.hscroll .role-dates > time:last-of-type::after {
+    z-index: 2;
+    left: calc(100% + var(--role-gap) / 2 - 8px);
     bottom: -7.5px;
     width: 16px;
     height: 16px;
-    background: var(--graphite);
+    background: var(--ink);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.hscroll .role:last-child .role-dates > time:first-of-type::after {
+.hscroll .role:last-child .role-dates > time::after {
     content: none;
 }
 
@@ -1314,12 +1320,66 @@ main:focus {
     font-size: var(--text-h3);
 }
 
+/* Collapsed by default (assets/site.js): the heading is a button with the
+   number of internships and a chevron that turns when the track is open. */
+.track-internships.is-collapsed {
+    padding-block: 1.5rem;
+}
+
+.track-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: -0.35rem -0.5rem;
+    padding: 0.35rem 0.5rem;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.track-toggle-label {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.2s ease;
+}
+
+.track-toggle:hover .track-toggle-label {
+    text-decoration-color: currentColor;
+}
+
+.track-toggle-count {
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--field);
+    color: var(--graphite);
+    font-family: var(--mono);
+    font-size: var(--text-small);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.5;
+}
+
+.track-toggle-icon {
+    display: inline-flex;
+    color: var(--graphite);
+    transition: transform 0.2s ease;
+}
+
+.track-toggle[aria-expanded='true'] .track-toggle-icon {
+    transform: rotate(180deg);
+}
+
 .track-internships .hscroll-bar > :not([hidden]) {
     margin-bottom: 0;
 }
 
 .track-internships .roles > .role {
-    flex-basis: min(28rem, 88%);
+    width: min(28rem, calc(var(--row-room) * 0.88));
 }
 
 .track-internships .role-dates {
@@ -1332,21 +1392,22 @@ main:focus {
 
 .track-internships .role-dates::before {
     box-sizing: border-box;
-    border: 1px solid var(--graphite);
+    border: 1.5px solid var(--graphite);
     background: var(--wash);
 }
 
-/* A dotted hairline; the window for the arrow is painted in the band's colour. */
-.track-internships .role-dates::after,
-.track-internships .role:first-child .role-dates::after {
-    left: 0;
-    right: -2.5rem;
-    background:
-        linear-gradient(to right,
-            transparent calc(100% - 1.25rem - 14px),
-            var(--wash) calc(100% - 1.25rem - 14px) calc(100% - 1.25rem + 14px),
-            transparent calc(100% - 1.25rem + 14px)),
-        repeating-linear-gradient(to right, var(--field) 0 2px, transparent 2px 6px);
+.track-internships .role-dates-arrow,
+.track-internships .role-dates > time:last-of-type::after {
+    background: var(--graphite);
+}
+
+.track-internships .role-dates > time:first-of-type::after {
+    background: var(--wash);
+}
+
+/* A dotted hairline. */
+.track-internships .role-dates::after {
+    background: repeating-linear-gradient(to right, var(--field) 0 2px, transparent 2px 6px);
 }
 
 /* Nothing older to point from, so the oldest internship has no line. */
@@ -1357,6 +1418,10 @@ main:focus {
 @media (max-width: 56rem) {
     .track-title {
         margin-bottom: 1rem;
+    }
+
+    .track-internships.is-collapsed .track-title {
+        margin-bottom: 0;
     }
 }
 
@@ -2005,7 +2070,9 @@ main:focus {
     .btn,
     .brand,
     .js.name-in-view .brand,
-    .nav-list a {
+    .nav-list a,
+    .track-toggle-label,
+    .track-toggle-icon {
         transition: none;
     }
 }
@@ -2036,11 +2103,16 @@ main:focus {
         background: CanvasText;
     }
 
-    .hscroll .role-dates::after,
-    .hscroll .role-dates > time:first-of-type::after {
+    .hscroll .role-dates::after {
         background: GrayText;
     }
 
+    .hscroll .role-dates > time:first-of-type::after {
+        border-color: CanvasText;
+        background: Canvas;
+    }
+
+    .hscroll .role-dates > time:last-of-type::after,
     .hscroll .role-dates-arrow {
         background: CanvasText;
     }
@@ -2178,6 +2250,15 @@ main:focus {
         background: none;
     }
 
+    #internships-row[hidden] {
+        display: block !important;
+    }
+
+    .track-toggle-count,
+    .track-toggle-icon {
+        display: none;
+    }
+
     #experience {
         padding-bottom: var(--section-pad);
     }
@@ -2251,9 +2332,19 @@ main:focus {
         padding-top: 0;
     }
 
+    .hscroll .roles {
+        width: auto;
+        min-width: 0;
+        padding-right: 0;
+    }
+
+    .hscroll .roles > .role {
+        width: auto;
+    }
+
     .hscroll .role-dates::before,
     .hscroll .role-dates::after,
-    .hscroll .role-dates > time:first-of-type::after {
+    .hscroll .role-dates > time::after {
         display: none;
     }
 
