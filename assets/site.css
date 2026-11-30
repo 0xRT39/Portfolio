@@ -620,16 +620,20 @@ main:focus {
     --title-size: var(--text-h2);   /* OpenDyslexic capitals already run wide */
 }
 
-.section-title {
+.section-title,
+.track-title {
     --column-start: max(var(--gutter), calc((100cqi - var(--wrap)) / 2 + var(--gutter)));
     --title-start: min(var(--column-start), calc(max(var(--gutter), min(4cqi, 4rem)) + clamp(0px, max(var(--gutter), min(4cqi, 4rem)) - var(--gutter), 2rem)));
+    margin-left: calc(var(--title-start) - var(--column-start));
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.section-title {
     position: sticky;
     top: calc(var(--header-h) + 2rem);
     align-self: start;
-    margin-left: calc(var(--title-start) - var(--column-start));
     font-size: var(--title-size);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
 }
 
 .section-body {
@@ -1108,10 +1112,10 @@ main:focus {
     scrollbar-color: var(--field) transparent;
 }
 
-/* Experience keeps its first role in line with the section title: its
-   padding runs from the clear margin in to where the page's content starts
-   (inset). */
-#experience-row {
+/* The Experience timelines (work and internships) keep their first role in
+   line with the page column: their padding runs from the clear margin in to
+   where the page's content starts (inset). */
+.timeline-row {
     --row-inset: max(var(--gutter), calc((100cqi - var(--wrap)) / 2 + var(--gutter)));
     --row-edge: min(var(--row-inset), max(var(--gutter), min(4cqi, 4rem)));
     --row-pad: calc(var(--row-inset) - var(--row-edge));
@@ -1275,6 +1279,68 @@ main:focus {
 
 .hscroll .role:last-child .role-dates > time:first-of-type::after {
     content: none;
+}
+
+/* Internships: a separate, quieter track under the work timeline. It sits
+   on a faint band across the page under its own heading, and its timeline
+   is drawn more lightly: a dashed line, hollow dots, dates in the secondary
+   text colour, slightly narrower cards and smaller role titles. The arrows
+   between dots point the same way as on the work timeline. */
+/* The band closes the Experience section, so the section adds no space of
+   its own below it. */
+#experience {
+    padding-bottom: 0;
+}
+
+.track-internships {
+    margin-top: 3.5rem;
+    padding-block: 2.25rem 2.5rem;
+    background: var(--wash);
+}
+
+.track-title {
+    align-self: center;
+    font-size: var(--text-h3);
+}
+
+.track-internships .hscroll-bar > :not([hidden]) {
+    margin-bottom: 0;
+}
+
+.track-internships .roles > .role {
+    flex-basis: min(28rem, 88%);
+}
+
+.track-internships .role-dates {
+    color: var(--graphite);
+}
+
+.track-internships .role-title {
+    font-size: calc(var(--text-h3) * 0.85);
+}
+
+.track-internships .role-dates::before {
+    box-sizing: border-box;
+    border: 1.5px solid var(--graphite);
+    background: var(--wash);
+}
+
+.track-internships .role-dates::after,
+.track-internships .role:first-child .role-dates::after {
+    left: 0;
+    right: -2.5rem;
+    background: repeating-linear-gradient(to right, var(--field) 0 4px, transparent 4px 9px);
+}
+
+/* Nothing older to point from, so the oldest internship has no line. */
+.track-internships .role:last-child .role-dates::after {
+    content: none;
+}
+
+@media (max-width: 56rem) {
+    .track-title {
+        margin-bottom: 1rem;
+    }
 }
 
 /* Projects: a row of cards. The whole card is the link. */
@@ -1961,6 +2027,11 @@ main:focus {
         background: CanvasText;
     }
 
+    .track-internships .role-dates::before {
+        border-color: CanvasText;
+        background: Canvas;
+    }
+
     .filter[aria-pressed='true'],
     .btn-primary,
     .like .btn[aria-pressed='true'] {
@@ -2078,8 +2149,19 @@ main:focus {
     }
 
     .section-title,
+    .track-title,
     #skills .section-title {
         margin-left: 0;
+    }
+
+    .track-internships {
+        margin-top: 1.5rem;
+        padding-block: 0;
+        background: none;
+    }
+
+    #experience {
+        padding-bottom: var(--section-pad);
     }
 
     .skill-group {
