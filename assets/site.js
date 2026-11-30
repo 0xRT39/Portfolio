@@ -175,6 +175,12 @@
                 node.hidden = !match;
                 if (match) visible += 1;
             }
+            // The row of cards starts again from the first match.
+            const row = byId('projects-list') && byId('projects-list').closest('.hscroll-view');
+            if (row) {
+                row.scrollLeft = 0;
+                row.dispatchEvent(new Event('scroll'));
+            }
             for (const entry of buttons) {
                 entry.button.setAttribute('aria-pressed', entry.tag === tag ? 'true' : 'false');
             }
@@ -222,6 +228,7 @@
     let view = 'home';
     let homeHash = '';        // the address the visitor left the main page from
     let homeScrollY = 0;      // ...and how far down they were
+    let homeRows = [];        // ...and how far along each sideways row
     let lastTrigger = null;   // ...and the link they used
     let shown = null;         // { type, slug } of the item on screen, if any
 
@@ -357,6 +364,7 @@
             const cameFromHere = Boolean(lastTrigger) && lastTrigger.isConnected &&
                 (hash === homeHash || (reachable && section.contains(lastTrigger)));
             if (cameFromHere) {
+                for (const [row, left] of homeRows) row.scrollLeft = left;
                 jumpTo(homeScrollY);
                 focusQuietly(lastTrigger);
             } else if (reachable) {
@@ -401,6 +409,7 @@
                 lastTrigger = link;
                 homeHash = location.hash;
                 homeScrollY = window.scrollY;
+                homeRows = [...document.querySelectorAll('.hscroll-view')].map(row => [row, row.scrollLeft]);
             }
         });
         window.addEventListener('hashchange', () => route(false));
@@ -718,6 +727,64 @@
         observer.observe(name);
     }
 
+    // ---------- Sideways rows (Experience and Projects) ----------
+
+    // Each row scrolls sideways on its own (assets/site.css). The two arrow
+    // buttons above it move by as many whole cards as fit, and grey out at
+    // either end; they only show when the row is wider than the space.
+    function setupRows() {
+        const lessMotion = Boolean(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        document.querySelectorAll('[data-hscroll]').forEach(box => {
+            const view = box.querySelector('.hscroll-view');
+            const steps = box.querySelector('.hscroll-steps');
+            if (!view || !steps) return;
+            const buttons = [...steps.querySelectorAll('[data-step]')];
+
+            function cardStep() {
+                const track = view.firstElementChild;
+                const card = track && [...track.children].find(child => !child.hidden);
+                if (!card) return view.clientWidth;
+                const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+                const width = card.getBoundingClientRect().width + gap;
+                return Math.max(1, Math.floor((view.clientWidth + gap) / width)) * width;
+            }
+
+            function update() {
+                // While a project page is open the row is hidden and has no width;
+                // leave the arrows as they were so nothing shifts on the way back.
+                if (!view.clientWidth) return;
+                const max = view.scrollWidth - view.clientWidth;
+                steps.hidden = max <= 1;
+                for (const button of buttons) {
+                    const atEnd = Number(button.dataset.step) < 0 ? view.scrollLeft <= 1 : view.scrollLeft >= max - 1;
+                    button.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
+                }
+            }
+
+            for (const button of buttons) {
+                button.addEventListener('click', () => {
+                    if (button.getAttribute('aria-disabled') === 'true') return;
+                    const left = Number(button.dataset.step) * cardStep();
+                    try {
+                        view.scrollBy({ left, behavior: lessMotion ? 'auto' : 'smooth' });
+                    } catch (error) {
+                        view.scrollLeft += left;
+                    }
+                });
+            }
+
+            let frame = 0;
+            view.addEventListener('scroll', () => {
+                cancelAnimationFrame(frame);
+                frame = requestAnimationFrame(update);
+            }, { passive: true });
+            if ('ResizeObserver' in window) new ResizeObserver(update).observe(view);
+            else window.addEventListener('resize', update);
+            update();
+        });
+    }
+
     // ---------- Skip link ----------
 
     // Moves focus to the content without changing the address (which would
@@ -791,6 +858,7 @@
     start('the footer', setupFooter);
     start('the project list', setupProjects);
     start('the blog list', setupPosts);
+    start('the sideways rows', setupRows);
     start('the skills', setupSkills);
     start('page navigation', setupRouting);
     setupLikes();
