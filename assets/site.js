@@ -74,23 +74,6 @@
         }
     }
 
-    function scrollNode(node, options) {
-        try {
-            node.scrollTo(options);
-        } catch (error) {
-            if ('left' in options) node.scrollLeft = options.left;
-            if ('top' in options) node.scrollTop = options.top;
-        }
-    }
-
-    function prefersLessMotion() {
-        return Boolean(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-
-    function motion(smooth) {
-        return smooth && !prefersLessMotion() ? 'smooth' : 'auto';
-    }
-
     function scrollToSection(section) {
         try {
             section.scrollIntoView({ behavior: 'instant', block: 'start' });
@@ -238,250 +221,9 @@
 
     let view = 'home';
     let homeHash = '';        // the address the visitor left the main page from
-    let homePlace = null;     // ...the panel they were on and how far down it
+    let homeScrollY = 0;      // ...and how far down they were
     let lastTrigger = null;   // ...and the link they used
     let shown = null;         // { type, slug } of the item on screen, if any
-
-    // ---------- Sections side by side ----------
-
-    // On screen the main page is a row of full-screen panels (see the
-    // "Sections side by side" part of assets/site.css). These functions move
-    // between them and keep the menu, the counter and the address in step.
-    // Where the panels are not side by side (print, or no stylesheet) they
-    // fall back to ordinary scrolling.
-    const panelNav = byId('panel-nav');
-    const panelPrev = byId('panel-prev');
-    const panelNext = byId('panel-next');
-    const panelCount = byId('panel-count');
-    let currentPanel = 0;     // index among the panels that are showing
-
-    function panelList() {
-        return homeView ? [...homeView.children].filter(node => node.classList.contains('panel') && !node.hidden) : [];
-    }
-
-    function sideBySide() {
-        return Boolean(homeView) && !homeView.hidden && homeView.scrollWidth > homeView.clientWidth + 1;
-    }
-
-    function panelName(panel) {
-        if (!panel) return '';
-        if (panel.dataset.label) return panel.dataset.label;
-        const title = byId(panel.getAttribute('aria-labelledby'));
-        return title ? title.textContent.trim() : panel.id;
-    }
-
-    function panelIndexAtScroll() {
-        const last = panelList().length - 1;
-        return Math.max(0, Math.min(last, Math.round(homeView.scrollLeft / (homeView.clientWidth || 1))));
-    }
-
-    // Slides the row to panel `index`. Focus moves to the panel only when asked.
-    function goToPanel(index, { smooth = true, focus = false } = {}) {
-        const list = panelList();
-        if (!list.length) return;
-        currentPanel = Math.max(0, Math.min(list.length - 1, index));
-        const panel = list[currentPanel];
-        scrollNode(homeView, { left: panel.offsetLeft, behavior: motion(smooth) });
-        drawPanelNav();
-        if (view === 'home') markCurrent(panel.id === 'home' ? null : panel.id);   // the menu shows the destination straight away
-        if (focus) focusQuietly(panel);
-    }
-
-    function drawPanelNav() {
-        if (!panelNav || !panelPrev || !panelNext || !panelCount) return;
-        const list = panelList();
-        const showing = view === 'home' && list.length > 1 && sideBySide();
-        panelNav.hidden = !showing;
-        if (!showing) return;
-        const i = Math.min(currentPanel, list.length - 1);
-        fill(panelCount,
-            el('span', { 'aria-hidden': 'true' }, `${i + 1} / ${list.length}`),
-            hiddenText(`Section ${i + 1} of ${list.length}: ${panelName(list[i])}`));
-        for (const [button, other] of [[panelPrev, list[i - 1]], [panelNext, list[i + 1]]]) {
-            const name = button.querySelector('.panel-step-name');
-            if (name) name.textContent = other ? panelName(other) : '';
-            button.setAttribute('aria-disabled', other ? 'false' : 'true');
-        }
-    }
-
-    // Once the row stops moving: note the panel on screen, mark it in the menu
-    // and put its name in the address, so a reload or a shared link opens here.
-    function settlePanels() {
-        if (view !== 'home' || !sideBySide()) return;
-        // A project or post was just chosen and the router has not caught up yet.
-        if (parseHash(location.hash)) return;
-        currentPanel = panelIndexAtScroll();
-        drawPanelNav();
-        const panel = panelList()[currentPanel];
-        if (!panel) return;
-        markCurrent(panel.id === 'home' ? null : panel.id);
-        let inPanel = false;   // keep a more precise address, such as a role, while it is on this panel
-        try {
-            const target = location.hash.length > 1 ? byId(decodeURIComponent(location.hash.slice(1))) : null;
-            inPanel = Boolean(target) && panel.contains(target);
-        } catch (error) {
-            inPanel = false;
-        }
-        const hash = panel.id === 'home' ? '' : `#${panel.id}`;
-        if (!inPanel && location.hash !== hash) {
-            try {
-                history.replaceState(history.state, '', hash || location.pathname + location.search);
-            } catch (error) {
-                // Some embedded frames refuse; the address just stays as it was.
-            }
-        }
-    }
-
-    function atPanelEnd(panel, direction) {
-        return direction > 0
-            ? panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2
-            : panel.scrollTop <= 1;
-    }
-
-    function focusTarget(target) {
-        if (target.matches('.panel, a[href], button, input, textarea, select, [tabindex]')) {
-            focusQuietly(target);
-            return;
-        }
-        target.setAttribute('tabindex', '-1');
-        focusQuietly(target);
-        target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
-    }
-
-    // Shows a section, or something inside one (such as a role): the panel
-    // scrolls down to it and the row slides over to the panel.
-    function revealTarget(target, { smooth = true, focus = true } = {}) {
-        const panel = target.closest('.panel');
-        const index = panelList().indexOf(panel);
-        if (index === -1 || !sideBySide()) {
-            scrollToSection(target);
-            if (focus) focusTarget(target);
-            return;
-        }
-        const samePanel = index === currentPanel;
-        let top = 0;
-        if (target !== panel) {
-            const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-            top = Math.max(0, target.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - margin);
-        }
-        scrollNode(panel, { top, behavior: samePanel ? motion(smooth) : 'auto' });
-        goToPanel(index, { smooth });
-        if (focus) focusTarget(target);
-    }
-
-    function setupPanels() {
-        if (!homeView) return;
-
-        if (panelPrev && panelNext) {
-            panelPrev.addEventListener('click', () => goToPanel(currentPanel - 1));
-            panelNext.addEventListener('click', () => goToPanel(currentPanel + 1));
-        }
-
-        // Left and right arrow keys, except where they move a text cursor.
-        document.addEventListener('keydown', event => {
-            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-            if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-            if (view !== 'home' || !sideBySide()) return;
-            const from = event.target;
-            if (from && from.closest && from.closest('input, textarea, select, [contenteditable], .table-scroll')) return;
-            event.preventDefault();
-            goToPanel(currentPanel + (event.key === 'ArrowRight' ? 1 : -1), { focus: true });
-        });
-
-        // The mouse wheel moves on to the next or previous panel once a panel
-        // has been read to its end. Only a wheel gesture that starts at the end
-        // moves on, so scrolling down a long panel never overshoots into the next.
-        let gesture = null;
-        homeView.addEventListener('wheel', event => {
-            if (event.ctrlKey || view !== 'home' || !sideBySide()) return;
-            if (event.target.closest && event.target.closest('textarea, select')) return;
-            const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? homeView.clientHeight : 1;
-            const dy = event.deltaY * unit;
-            if (!dy || Math.abs(event.deltaX * unit) >= Math.abs(dy)) return;   // sideways: the browser handles it
-            const now = Date.now();
-            const direction = Math.sign(dy);
-            if (!gesture || now - gesture.last > 250 || direction !== gesture.direction) {
-                const panel = panelList()[currentPanel];
-                gesture = { direction, ready: Boolean(panel) && atPanelEnd(panel, direction), total: 0, done: false };
-            }
-            gesture.last = now;
-            if (!gesture.ready || gesture.done) return;
-            gesture.total += Math.abs(dy);
-            if (gesture.total >= 40) {
-                gesture.done = true;
-                goToPanel(currentPanel + direction);
-            }
-        }, { passive: true });
-
-        // Links to a section or to something in one slide there instead of jumping.
-        document.addEventListener('click', event => {
-            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            if (view !== 'home' || !sideBySide()) return;
-            const link = event.target.closest && event.target.closest('a[href^="#"]');
-            if (!link) return;
-            const hash = link.getAttribute('href');
-            if (hash.length < 2 || parseHash(hash)) return;   // project and post pages go through the router
-            let target = null;
-            try {
-                target = byId(decodeURIComponent(hash.slice(1)));
-            } catch (error) {
-                return;
-            }
-            if (!target || !homeView.contains(target) || target.closest('[hidden]')) return;
-            event.preventDefault();
-            if (location.hash !== hash) {
-                try {
-                    history.pushState(null, '', hash);
-                } catch (error) {
-                    // The address just stays as it was.
-                }
-            }
-            revealTarget(target);
-        });
-
-        // Tabbing into another panel brings that panel into view. A click or a
-        // tap already happens on the panel on screen, so it never moves the row
-        // (moving it between press and release would lose the click).
-        let lastPointer = 0;
-        homeView.addEventListener('pointerdown', () => { lastPointer = Date.now(); }, true);
-        homeView.addEventListener('focusin', event => {
-            if (!sideBySide() || Date.now() - lastPointer < 600) return;
-            const index = panelList().indexOf(event.target.closest('.panel'));
-            if (index === -1 || index === currentPanel) return;
-            const onScreen = Math.abs(homeView.scrollLeft - panelList()[index].offsetLeft) < 2;
-            if (onScreen) {
-                currentPanel = index;
-                drawPanelNav();
-            } else {
-                goToPanel(index, { smooth: false });
-            }
-        });
-
-        // Keep track of the panel on screen after a swipe, a trackpad gesture or any slide.
-        if ('onscrollend' in homeView) {
-            homeView.addEventListener('scrollend', settlePanels);
-        } else {
-            let timer = null;
-            homeView.addEventListener('scroll', () => {
-                clearTimeout(timer);
-                timer = setTimeout(settlePanels, 150);
-            }, { passive: true });
-        }
-
-        // A new window size changes the panel width: stay on the same panel.
-        let resizeTimer = null;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => {
-                if (view === 'home' && sideBySide()) goToPanel(currentPanel, { smooth: false });
-                drawPanelNav();
-            }, 100);
-        });
-
-        currentPanel = sideBySide() ? panelIndexAtScroll() : 0;
-        drawPanelNav();
-        window.addEventListener('load', settlePanels);
-    }
 
     function parseHash(hash) {
         const match = /^#(project|post)-([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(hash);
@@ -584,8 +326,6 @@
         detailView.hidden = false;
         view = 'detail';
         markCurrent(WORDS[target.type].section);
-        drawPanelNav();
-        detailView.scrollTop = 0;
         jumpTo(0);
         if (!isFirstLoad) focusQuietly(detail.title);
     }
@@ -616,25 +356,16 @@
             // Back to the list the visitor came from: put them where they were.
             const cameFromHere = Boolean(lastTrigger) && lastTrigger.isConnected &&
                 (hash === homeHash || (reachable && section.contains(lastTrigger)));
-            if (cameFromHere && homePlace && sideBySide()) {
-                goToPanel(Math.max(0, panelList().indexOf(homePlace.panel)), { smooth: false });
-                scrollNode(homePlace.panel, { top: homePlace.top, behavior: 'auto' });
-                focusQuietly(lastTrigger);
-            } else if (cameFromHere && homePlace) {
-                jumpTo(homePlace.pageY);
+            if (cameFromHere) {
+                jumpTo(homeScrollY);
                 focusQuietly(lastTrigger);
             } else if (reachable) {
-                revealTarget(section, { smooth: false });
+                scrollToSection(section);
             } else {
-                goToPanel(0, { smooth: false });
                 jumpTo(0);
             }
-            settlePanels();
         } else if (isFirstLoad && reachable) {
             settleAnchor(section, hash);
-        } else if (reachable) {
-            // Back or Forward between sections of the main page.
-            revealTarget(section, { focus: false });
         }
     }
 
@@ -647,7 +378,7 @@
         ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(type =>
             window.addEventListener(type, touch, { once: true, passive: true }));
         document.fonts.ready.then(() => {
-            if (!touched && view === 'home' && location.hash === hash) revealTarget(section, { smooth: false, focus: false });
+            if (!touched && view === 'home' && location.hash === hash) scrollToSection(section);
         });
     }
 
@@ -667,10 +398,9 @@
         document.addEventListener('click', event => {
             const link = event.target.closest && event.target.closest('a[href^="#project-"], a[href^="#post-"]');
             if (link && view === 'home') {
-                const panel = link.closest('.panel');
                 lastTrigger = link;
                 homeHash = location.hash;
-                homePlace = { panel, top: panel ? panel.scrollTop : 0, pageY: window.scrollY };
+                homeScrollY = window.scrollY;
             }
         });
         window.addEventListener('hashchange', () => route(false));
@@ -999,16 +729,9 @@
         if (!link || !main) return;
         link.addEventListener('click', event => {
             event.preventDefault();
-            const panel = panelList()[currentPanel];
-            if (view === 'detail') {
-                focusQuietly(byId('detail-title'));
-            } else if (panel && sideBySide()) {
-                focusQuietly(panel);
-            } else {
-                main.setAttribute('tabindex', '-1');
-                main.focus();
-                main.addEventListener('blur', () => main.removeAttribute('tabindex'), { once: true });
-            }
+            main.setAttribute('tabindex', '-1');
+            main.focus();
+            main.addEventListener('blur', () => main.removeAttribute('tabindex'), { once: true });
         });
     }
 
@@ -1069,7 +792,6 @@
     start('the project list', setupProjects);
     start('the blog list', setupPosts);
     start('the skills', setupSkills);
-    start('the panels', setupPanels);
     start('page navigation', setupRouting);
     setupLikes();
 })();
