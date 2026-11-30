@@ -121,6 +121,11 @@
     --label-col: 16rem;
     --header-h: 4.25rem;
     --section-pad: clamp(3rem, 6vw, 4.75rem);
+
+    /* Icons drawn in CSS (the timeline's markers and arrows, the arrow
+       between a role's dates), in the same style as the icon set. */
+    --tl-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7.5 3.5 3 8l4.5 4.5M3.5 8H13' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
+    --tl-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21'%3E%3Cpath d='M.75.75h19.5v19.5H.75z' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M5 5l11 11M16 5 5 16' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
 }
 
 /* Dark theme: the default (set on <html> in index.html). Ink on paper is
@@ -296,6 +301,37 @@ main:focus {
     padding-inline: var(--frame);
 }
 
+/* ---------- Icons ----------
+
+   One set throughout (index.html, and icon() in assets/site.js): drawn on a
+   16-unit grid (18 for the theme button), 1.5px strokes with square ends and
+   sharp corners, like the site's square buttons and cards. The timeline's
+   markers and arrows (--tl-mark, --tl-arrow below) are drawn the same way.
+   Arrows nudge a little the way they point when their control is hovered. */
+.icon {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    transition: transform 0.15s ease;
+}
+
+:is(a, button):hover > .icon-left,
+:is(a, button):hover > :not(svg) > .icon-left {
+    transform: translateX(-2px);
+}
+
+:is(a, button):hover > .icon-right,
+:is(a, button):hover > :not(svg) > .icon-right {
+    transform: translateX(2px);
+}
+
+[aria-disabled='true']:hover > .icon {
+    transform: none;
+}
+
 .skip-link {
     position: absolute;
     top: -5rem;
@@ -401,7 +437,7 @@ main:focus {
 
 #font-toggle {
     font-family: 'OpenDyslexic', 'Comic Sans MS', Verdana, sans-serif;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
 }
 
 #font-toggle[aria-pressed='true'] {
@@ -470,9 +506,46 @@ main:focus {
     text-shadow: 0 0 0.45em var(--glow), 0 0 1.1em var(--glow);
 }
 
+/* The menu button shows three lines while closed and a cross while open.
+   On phones it is a square icon button like the theme and font buttons; the
+   word stays for screen readers. */
+@media (max-width: 30rem) {
+    .js .nav-toggle {
+        justify-content: center;
+        width: 2.75rem;
+        padding: 0;
+    }
+
+    .nav-toggle > span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 23rem) {
+    .js .nav-toggle {
+        width: 2.25rem;
+        min-height: 2.25rem;
+    }
+}
+
+.nav-toggle .icon-close,
+.nav-toggle[aria-expanded='true'] .icon-menu {
+    display: none;
+}
+
+.nav-toggle[aria-expanded='true'] .icon-close {
+    display: block;
+}
+
 .nav-toggle {
     display: none;
     align-items: center;
+    gap: 0.5rem;
     min-height: 2.75rem;
     padding: 0 1rem;
     border: 1px solid var(--field);
@@ -821,9 +894,12 @@ main:focus {
     font-size: var(--text-h3);
 }
 
+/* Where a role, degree or project happened: always the mono text in the
+   secondary colour (role organisations, school names, skill results). */
 .role-org {
     grid-area: org;
     margin-top: 0.3rem;
+    color: var(--graphite);
 }
 
 .role-dates {
@@ -1073,20 +1149,82 @@ main:focus {
     border-radius: 0;
     background: var(--paper);
     color: var(--ink);
+    font: inherit;
     cursor: pointer;
 }
 
+/* Every square control answers a hover the same way: a heavier ink edge.
+   Pressing fills it with ink. */
 .hscroll-step:hover {
     border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.hscroll-step:active:not([aria-disabled='true']) {
     background: var(--ink);
     color: var(--paper);
 }
 
 .hscroll-step[aria-disabled='true'] {
     border-color: var(--rule);
+    box-shadow: none;
     background: var(--paper);
     color: var(--field);
     cursor: default;
+}
+
+/* The arrows' copy that stays at the top of the window while a row is being
+   read and its own arrows have scrolled away (assets/site.js). It takes no
+   room in the page: a zero-height strip just above the row that sticks under
+   the header, with the bar hanging from its right end. It stands slightly
+   proud, like the Internships button. */
+.row-dock {
+    position: sticky;
+    top: calc(var(--header-h) + 0.75rem);
+    z-index: 5;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    height: 0;
+    padding-inline: var(--frame);
+    pointer-events: none;
+}
+
+.row-dock-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 3px 3px 0 var(--field);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.row-dock.is-shown .row-dock-inner {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@media (max-width: 30rem) {
+    .row-dock-label {
+        display: none;
+    }
+}
+
+.row-dock-label {
+    padding-inline: 0.5rem 0.4rem;
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
 }
 
 /* The row is wider than the page column. It stops a clear margin short of
@@ -1118,7 +1256,7 @@ main:focus {
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;    /* no accidental "back" from a sideways swipe */
-    scroll-snap-type: x proximity;
+    scroll-snap-type: x mandatory;     /* a swipe, drag or arrow press always comes to rest on a card */
     scrollbar-width: thin;
     scrollbar-color: var(--field) transparent;
 }
@@ -1161,8 +1299,6 @@ main:focus {
     --mark: 21px;                                          /* the square on the line for each role */
     --tile: 26px;                                          /* the bordered arrow tiles */
     --tile-inset: calc((var(--role-gap) - var(--tile)) / 2);   /* line showing either side of a tile */
-    --tl-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
-    --tl-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M.75.75h15.5v15.5H.75z' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M1 1l15 15M16 1 1 16' stroke='%23000' stroke-width='1.25'/%3E%3C/svg%3E");
     display: flex;
     align-items: flex-start;
     gap: var(--role-gap);
@@ -1192,10 +1328,11 @@ main:focus {
 }
 
 /* The dates read the same way as the timeline, newest on the left: the end
-   date, a left-pointing arrow, then the start date ("Sep 2025 <- Sep 2024").
-   The page keeps them in start-to-end order, so screen readers still hear
-   "Sep 2024 to Sep 2025". */
-.hscroll .role-dates {
+   date, a left-pointing arrow, then the start date ("Sep 2025 <- Sep 2024"),
+   wherever a role's dates appear (also in skill results). The page keeps
+   them in start-to-end order, so screen readers still hear "Sep 2024 to Sep
+   2025". */
+.role-dates {
     display: flex;
     flex-direction: row-reverse;
     justify-content: flex-end;
@@ -1206,7 +1343,7 @@ main:focus {
 /* The arrow between the dates is the left arrow from the row's arrow
    buttons, drawn in the text colour of the theme. The dash underneath is
    only there for copies without styles. */
-.hscroll .role-dates-arrow {
+.role-dates-arrow {
     flex: none;
     width: 1em;
     height: 1em;
@@ -1347,49 +1484,83 @@ main:focus {
     font-size: var(--text-h3);
 }
 
+/* A dropdown button that stands slightly proud of the page: an ink edge
+   with a hard shadow, split into the number, the word and a chevron. It
+   lifts a little on hover; open, it sits pressed in, turns ink like a
+   pressed filter and the chevron turns. */
 .track-toggle {
     display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
+    align-items: stretch;
     min-height: 2.75rem;
-    padding: 0.4rem 0.9rem;
-    border: 1px solid var(--field);
+    padding: 0;
+    border: 1px solid var(--ink);
     border-radius: 0;
     background: var(--paper);
     color: var(--ink);
+    box-shadow: 3px 3px 0 var(--field);
     font-family: var(--mono);
-    font-size: var(--text-base);
+    font-size: var(--text-small);
     font-weight: 400;
     line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
     cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.track-toggle > span {
+    display: inline-flex;
+    align-items: center;
+}
+
+.track-toggle-count {
+    justify-content: center;
+    min-width: 2.5rem;
+    padding-inline: 0.6rem;
+    border-right: 1px solid var(--field);
+    font-weight: 500;
+}
+
+.track-toggle-label {
+    padding-inline: 0.85rem;
+    white-space: pre;
+}
+
+.track-toggle-icon {
+    padding-inline: 0.7rem;
+    border-left: 1px solid var(--field);
+}
+
+.track-toggle-icon .icon {
+    transition: transform 0.2s ease;
 }
 
 .track-toggle:hover {
-    border-color: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--ink);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--field);
 }
 
 .track-toggle[aria-expanded='true'] {
-    border-color: var(--ink);
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--field);
     background: var(--ink);
     color: var(--paper);
 }
 
-.track-toggle-count {
-    color: var(--graphite);
-}
-
-.track-toggle[aria-expanded='true'] .track-toggle-count {
-    color: var(--count-on-ink);
-}
-
-.track-toggle-icon {
-    display: inline-flex;
-    transition: transform 0.2s ease;
-}
-
-.track-toggle[aria-expanded='true'] .track-toggle-icon {
+.track-toggle[aria-expanded='true'] .track-toggle-icon .icon {
     transform: rotate(180deg);
+}
+
+/* Opening drops the internships down into place. */
+#internships-row:not([hidden]) {
+    animation: drop-open 0.25s ease-out;
+}
+
+@keyframes drop-open {
+    from {
+        opacity: 0;
+        transform: translateY(-0.75rem);
+    }
 }
 
 /* Open: the internships, then a hairline across the frame before the work
@@ -1411,10 +1582,6 @@ main:focus {
 
 .track-internships .role-dates {
     color: var(--graphite);
-}
-
-.track-internships .role-title {
-    font-size: calc(var(--text-h3) * 0.85);
 }
 
 .track-internships .role-dates::before,
@@ -1516,7 +1683,7 @@ main:focus {
 }
 
 .skill-title {
-    font-size: calc(var(--text-h3) * 1.17);
+    font-size: var(--text-h3);
 }
 
 .chips {
@@ -1589,67 +1756,166 @@ main:focus {
 }
 
 /* Where the pressed skill was used: listed under its group. */
+/* What a pressed skill was used in: a panel under its group, across the
+   full width. A header with the skill and a count of where it was used,
+   then capitalised groups (Work experience, Internships, Projects). Roles
+   show their dates, title, organisation and the points that used the
+   skill, set exactly as in Experience; projects are small cards like the
+   ones in Projects. The panel stands slightly proud, like the Internships
+   button. */
+.skill-group > .skill-results {
+    grid-column: 1 / -1;
+}
+
 .skill-results {
     margin-top: 1.5rem;
-    padding: 1.5rem 1.75rem 1.75rem;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
     border: 1px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 3px 3px 0 var(--field);
 }
 
 .skill-results-head {
     display: flex;
-    align-items: baseline;
+    flex-wrap: wrap;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 1rem 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--ink);
 }
 
 .skill-results-title {
-    font-size: calc(var(--text-h3) * 1.17);
+    font-size: var(--text-h3);
+}
+
+.skill-results-summary {
+    margin-top: 0.4rem;
+    color: var(--graphite);
+    font-size: var(--text-small);
 }
 
 .skill-results-close {
-    padding: 0.25rem 0;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    font: inherit;
-    font-size: var(--text-base);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    cursor: pointer;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+}
+
+.skill-results-group {
+    margin-top: 1.75rem;
 }
 
 .skill-results-label {
-    margin-top: 1.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--rule);
-    color: var(--graphite);
-    font-size: var(--text-base);
-}
-
-.skill-results-list > li {
-    margin-top: 0.9rem;
-}
-
-.skill-results-list > li > a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
     font-family: var(--serif);
-    font-size: calc(var(--text-h3) * 0.92);
+    font-size: calc(var(--text-h3) * 0.8);
     font-weight: 600;
-    line-height: 1.3;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
 }
 
-.skill-results-org {
-    display: block;
+/* The count in a small box, like the number on the Internships button. */
+.skill-results-label .count {
+    min-width: 1.9rem;
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--field);
     color: var(--graphite);
-    font-size: var(--text-base);
+    font-family: var(--mono);
+    font-size: var(--text-small);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: none;
 }
 
-.skill-results .points {
-    margin-top: 0.6rem;
-    font-size: var(--text-base);
+.skill-results-roles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
+    gap: 1.75rem clamp(2rem, 4vw, 3.5rem);
 }
 
-.skill-results .points li + li {
-    margin-top: 0.45rem;
+.result-role {
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+}
+
+.result-role .role-dates {
+    color: var(--graphite);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+}
+
+.result-role .role-dates-arrow {
+    background: var(--graphite);
+}
+
+.result-title {
+    font-family: var(--serif);
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+a.result-title {
+    display: inline-block;
+    margin-top: 0.5rem;
+}
+
+.result-where {
+    margin-top: 0.3rem;
+    color: var(--graphite);
+}
+
+.result-role .points {
+    margin-top: 0.75rem;
+}
+
+.skill-results-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+.skill-results-projects > li {
+    display: flex;
+}
+
+.result-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1rem 1.1rem 1.15rem;
+    border: 1px solid var(--field);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.result-card:hover {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.result-card:hover .result-title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+}
+
+.result-date {
+    order: -1;
+    margin-bottom: 0.5rem;
+    color: var(--graphite);
+    font-size: var(--text-small);
+}
+
+.result-subtitle {
+    margin-top: 0.35rem;
+    font-family: var(--serif);
+    font-size: var(--text-read);
+    line-height: 1.35;
 }
 
 /* ---------- Education ---------- */
@@ -1673,6 +1939,7 @@ main:focus {
     order: -1;
     margin-bottom: 0.6rem;
     color: var(--graphite);
+    font-size: var(--text-small);
 }
 
 .school-degree {
@@ -1726,7 +1993,7 @@ main:focus {
 
 .contact-list dt {
     color: var(--graphite);
-    font-size: var(--text-base);
+    font-size: var(--text-small);
 }
 
 .contact-list dd {
@@ -1765,6 +2032,7 @@ main:focus {
 .field label {
     display: block;
     margin-bottom: 0.4rem;
+    color: var(--graphite);
     font-size: var(--text-small);
 }
 
@@ -2015,8 +2283,8 @@ main:focus {
 
 .prose th {
     border-bottom-color: var(--ink);
-    color: var(--ink);
-    font-weight: 500;
+    color: var(--graphite);
+    font-weight: 400;
 }
 
 .like {
@@ -2057,9 +2325,15 @@ main:focus {
 }
 
 .pager-label {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     color: var(--graphite);
     font-size: var(--text-small);
+}
+
+.pager-next .pager-label {
+    justify-content: flex-end;
 }
 
 .pager-title {
@@ -2115,8 +2389,25 @@ main:focus {
     .brand,
     .js.name-in-view .brand,
     .nav-list a,
-    .track-toggle-icon {
+    .icon,
+    .track-toggle,
+    .track-toggle-icon .icon,
+    .row-dock-inner {
         transition: none;
+    }
+
+    .track-toggle:hover,
+    .track-toggle[aria-expanded='true'],
+    :is(a, button):hover .icon {
+        transform: none;
+    }
+
+    .track-toggle[aria-expanded='true'] .track-toggle-icon .icon {
+        transform: rotate(180deg);
+    }
+
+    #internships-row:not([hidden]) {
+        animation: none;
     }
 }
 
@@ -2321,7 +2612,8 @@ main:focus {
     }
 
     .track-toggle-count,
-    .track-toggle-icon {
+    .track-toggle-icon,
+    .row-dock {
         display: none;
     }
 

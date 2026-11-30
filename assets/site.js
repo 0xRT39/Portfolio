@@ -74,9 +74,13 @@
         }
     }
 
+    // A role or card inside a sideways row is lined up at the start of its
+    // row: that is one of the row's snap points, so the browser does not
+    // snap it partly out of view again.
     function scrollToSection(section) {
+        const inRow = Boolean(section.closest && section.closest('.hscroll-view'));
         try {
-            section.scrollIntoView({ behavior: 'instant', block: 'start' });
+            section.scrollIntoView({ behavior: 'instant', block: 'start', inline: inRow ? 'start' : 'nearest' });
         } catch (error) {
             section.scrollIntoView(true);
         }
@@ -99,6 +103,30 @@
                 error => { clearTimeout(timer); reject(error); }
             );
         });
+    }
+
+    // ---------- Icons ----------
+
+    // The same set as in index.html: a 16-unit grid, 1.5px strokes with square
+    // ends, styled by .icon in assets/site.css.
+    const ICON_PATHS = {
+        left: 'M7.5 3.5 3 8l4.5 4.5M3.5 8H13',
+        right: 'M8.5 3.5 13 8l-4.5 4.5M12.5 8H3',
+        down: 'M3.5 6 8 10.5 12.5 6',
+        close: 'M4 4l8 8M12 4l-8 8'
+    };
+    function icon(name) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', `icon icon-${name}`);
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        svg.setAttribute('width', '16');
+        svg.setAttribute('height', '16');
+        svg.setAttribute('viewBox', '0 0 16 16');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', ICON_PATHS[name]);
+        svg.append(path);
+        return svg;
     }
 
     // ---------- Lists of projects and posts ----------
@@ -251,7 +279,7 @@
     function pagerLink(type, item, direction) {
         const label = `${direction === 'prev' ? 'Previous' : 'Next'} ${WORDS[type].one}`;
         return el('a', { class: `pager-${direction}`, href: `#${type}-${item.slug}` },
-            el('span', { class: 'pager-label' }, label),
+            el('span', { class: 'pager-label' }, direction === 'prev' ? icon('left') : null, label, direction === 'next' ? icon('right') : null),
             hiddenText(': '),
             el('span', { class: 'pager-title' }, item.title));
     }
@@ -553,7 +581,8 @@
         const setOpen = open => {
             list.classList.toggle('is-open', open);
             toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-            toggle.textContent = open ? 'Close' : 'Menu';
+            const word = toggle.querySelector('span');
+            if (word) word.textContent = open ? 'Close' : 'Menu';   // the icon follows aria-expanded (assets/site.css)
         };
 
         toggle.addEventListener('click', () => setOpen(!isOpen()));
@@ -646,6 +675,8 @@
             id: role.id,
             title: text(role.querySelector('.role-name')),
             org: text(role.querySelector('.role-org')),
+            dates: role.querySelector('.role-dates'),
+            internship: isInternship(role),
             skills: listed(role),
             points: [...role.querySelectorAll('.points li')].map(point => ({ node: point, skills: listed(point) }))
         }));
@@ -669,49 +700,97 @@
             status.textContent = '';
         }
 
+        const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+        const joinList = parts => (parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0] || '');
+
+        // A role in the results: its dates (newest first, as on the timeline),
+        // title, organisation, and the points that used the skill.
+        function roleResult({ role, points }) {
+            const item = el('li', { class: 'result-role' });
+            if (role.dates) item.append(role.dates.cloneNode(true));
+            item.append(el('a', { class: 'result-title', href: `#${role.id}` }, role.title));
+            if (role.org) item.append(el('p', { class: 'result-where' }, role.org));
+            if (points.length) {
+                const list = el('ul', { class: 'points', role: 'list' });
+                for (const point of points) {
+                    const copy = el('li');
+                    copy.innerHTML = point.node.innerHTML;   // this page's own markup
+                    list.append(copy);
+                }
+                item.append(list);
+            }
+            return item;
+        }
+
+        // A project in the results: a small card like the ones in Projects.
+        function projectResult(project) {
+            return el('li', null, el('a', { class: 'result-card', href: `#project-${project.slug}` },
+                el('span', { class: 'result-title' }, project.title),
+                project.subtitle ? el('span', { class: 'result-subtitle' }, hiddenText(': '), project.subtitle) : null,
+                project.dates ? el('span', { class: 'result-date' }, el('span', { 'aria-hidden': 'true' }, project.dates.label), hiddenText(`, ${project.dates.spoken}`)) : null));
+        }
+
+        function group(title, items, list) {
+            return el('section', { class: 'skill-results-group' },
+                el('h5', { class: 'skill-results-label' }, title, el('span', { class: 'count' }, hiddenText(', '), String(items))),
+                list);
+        }
+
         function open(skill, button, found) {
             if (active) active.button.setAttribute('aria-pressed', 'false');
             active = { skill, button };
             button.setAttribute('aria-pressed', 'true');
 
-            const closeButton = el('button', { type: 'button', class: 'skill-results-close' }, 'Clear');
+            const work = found.inRoles.filter(match => !match.role.internship);
+            const internships = found.inRoles.filter(match => match.role.internship);
+            const parts = [];
+            if (work.length) parts.push(count(work.length, 'work role'));
+            if (internships.length) parts.push(count(internships.length, 'internship'));
+            if (found.inProjects.length) parts.push(count(found.inProjects.length, 'project'));
+
+            const closeButton = el('button', { type: 'button', class: 'btn skill-results-close' }, icon('close'), 'Close');
             closeButton.addEventListener('click', () => {
                 const last = active && active.button;
                 close();
                 focusQuietly(last);
             });
-            fill(panel, el('div', { class: 'skill-results-head' }, el('h4', { class: 'skill-results-title' }, skill), closeButton));
+            fill(panel, el('div', { class: 'skill-results-head' },
+                el('div', null,
+                    el('h4', { class: 'skill-results-title' }, skill),
+                    el('p', { class: 'skill-results-summary' }, `Used in ${joinList(parts)}`)),
+                closeButton));
 
-            if (found.inRoles.length) {
-                panel.append(el('p', { class: 'skill-results-label' }, 'Experience'));
-                panel.append(el('ul', { class: 'skill-results-list', role: 'list' }, ...found.inRoles.map(({ role, points }) => {
-                    const item = el('li', null, el('a', { href: `#${role.id}` }, role.title), el('span', { class: 'skill-results-org' }, hiddenText(', '), role.org));
-                    if (points.length) {
-                        const list = el('ul', { class: 'points', role: 'list' });
-                        for (const point of points) {
-                            const copy = el('li');
-                            copy.innerHTML = point.node.innerHTML;   // this page's own markup
-                            list.append(copy);
-                        }
-                        item.append(list);
-                    }
-                    return item;
-                })));
+            if (work.length) {
+                panel.append(group('Work experience', work.length,
+                    el('ul', { class: 'skill-results-roles', role: 'list' }, ...work.map(roleResult))));
+            }
+            if (internships.length) {
+                panel.append(group('Internships', internships.length,
+                    el('ul', { class: 'skill-results-roles', role: 'list' }, ...internships.map(roleResult))));
             }
             if (found.inProjects.length) {
-                panel.append(el('p', { class: 'skill-results-label' }, 'Projects'));
-                panel.append(el('ul', { class: 'skill-results-list', role: 'list' }, ...found.inProjects.map(project =>
-                    el('li', null,
-                        el('a', { href: `#project-${project.slug}` }, project.title),
-                        project.subtitle ? el('span', { class: 'skill-results-org' }, hiddenText(': '), project.subtitle) : null))));
+                panel.append(group('Projects', found.inProjects.length,
+                    el('ul', { class: 'skill-results-projects', role: 'list' }, ...found.inProjects.map(projectResult))));
             }
 
             // Show the results right under the group the skill belongs to.
             button.closest('.skill-group').append(panel);
             panel.hidden = false;
-            const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-            status.textContent = `${skill}: ${count(found.inRoles.length, 'role')} and ${count(found.inProjects.length, 'project')} listed below the group`;
+            status.textContent = `${skill}: used in ${joinList(parts)}, listed below the group`;
         }
+
+        // Escape closes the results, unless the visitor is typing in a field.
+        // Focus goes back to the skill if it was on the skill or in the results
+        // (some browsers, such as Firefox and Safari on a Mac, do not focus a
+        // button when it is clicked, so focus may be elsewhere).
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Escape' || !active) return;
+            if (event.target.closest && event.target.closest('input, textarea, select')) return;
+            const last = active.button;
+            const focusWasHere = panel.contains(document.activeElement) || document.activeElement === last;
+            close();
+            if (focusWasHere) focusQuietly(last);
+        });
 
         for (const chip of chips) {
             const skill = text(chip);
@@ -760,12 +839,32 @@
     // either end; they only show when the row is wider than the space.
     function setupRows() {
         const lessMotion = Boolean(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const docks = [];
 
         // Each pair of arrow buttons names the row it moves (aria-controls).
         document.querySelectorAll('.hscroll-steps').forEach(steps => {
             const buttons = [...steps.querySelectorAll('[data-step]')];
             const view = buttons.length ? byId(buttons[0].getAttribute('aria-controls')) : null;
             if (!view) return;
+
+            // The arrows stay within reach while the row is being read: once
+            // they have scrolled up out of sight, a copy waits at the top of the
+            // window, under the header, named after the row (.row-dock in
+            // assets/site.css). The copy is for pointers and touch only; the
+            // keyboard has the arrows themselves and the row's arrow keys.
+            const copies = buttons.map(button => {
+                const copy = el('button', { type: 'button', class: 'hscroll-step', tabindex: '-1', 'data-step': button.dataset.step });
+                const glyph = button.querySelector('svg');
+                if (glyph) copy.append(glyph.cloneNode(true));
+                copy.addEventListener('click', () => button.click());
+                return copy;
+            });
+            const dock = el('div', { class: 'row-dock', 'aria-hidden': 'true' },
+                el('div', { class: 'row-dock-inner' },
+                    view.dataset.label ? el('span', { class: 'row-dock-label' }, view.dataset.label) : null,
+                    ...copies));
+            view.before(dock);
+            docks.push({ dock, steps, view });
 
             // Moves by as many whole cards as fit between the row's side insets
             // (its snap padding, which is the same on both sides).
@@ -790,10 +889,11 @@
                 // Lets the stylesheet fade a side only while there is more of the row that way.
                 view.toggleAttribute('data-more-before', view.scrollLeft > 1);
                 view.toggleAttribute('data-more-after', view.scrollLeft < max - 1);
-                for (const button of buttons) {
+                buttons.forEach((button, index) => {
                     const atEnd = Number(button.dataset.step) < 0 ? view.scrollLeft <= 1 : view.scrollLeft >= max - 1;
                     button.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
-                }
+                    copies[index].setAttribute('aria-disabled', atEnd ? 'true' : 'false');
+                });
             }
 
             for (const button of buttons) {
@@ -807,6 +907,26 @@
                     }
                 });
             }
+
+            // A card reached with Tab comes fully into view, lined up at the
+            // start of the row (a snap point). Left to themselves, browsers
+            // scroll a focused card only just into view and the row's snapping
+            // can then pull it partly out again.
+            view.addEventListener('focusin', event => {
+                const track = view.firstElementChild;
+                const card = track && [...track.children].find(child => child.contains(event.target));
+                if (!card) return;
+                const box = card.getBoundingClientRect(), port = view.getBoundingClientRect();
+                const style = getComputedStyle(view);
+                const left = port.left + (parseFloat(style.scrollPaddingLeft) || 0);
+                const right = port.right - (parseFloat(style.scrollPaddingRight) || 0);
+                if (box.left >= left - 1 && box.right <= right + 1) return;
+                try {
+                    card.scrollIntoView({ behavior: lessMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'start' });
+                } catch (error) {
+                    view.scrollLeft += box.left - left;
+                }
+            });
 
             let frame = 0;
             view.addEventListener('scroll', () => {
@@ -823,6 +943,33 @@
                 update();
             }
         });
+
+        // Shows the copy for the row being read, if its own arrows are out of
+        // sight: at most one at a time.
+        const header = document.querySelector('.site-header');
+        let frame = 0;
+        function placeDocks() {
+            frame = 0;
+            const top = header ? header.getBoundingClientRect().bottom : 0;
+            let shown = false;
+            for (const { dock, steps, view } of docks) {
+                const row = view.getBoundingClientRect();
+                const usable = !steps.hidden && row.width > 0 && !view.closest('[hidden]');
+                const arrowsGone = steps.getBoundingClientRect().bottom < top + 4;
+                const reading = row.top < top + 24 && row.bottom > top + 160;
+                const show = usable && arrowsGone && reading && !shown;
+                if (show) shown = true;
+                dock.classList.toggle('is-shown', show);
+            }
+        }
+        const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(placeDocks);
+        };
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        window.addEventListener('hashchange', schedule);
+        document.addEventListener('click', schedule);   // a filter or the internships button can change a row
+        schedule();
     }
 
     // ---------- Internships: a collapsible track ----------
@@ -840,12 +987,12 @@
         const bar = track.querySelector('.hscroll-bar');
         const count = row.querySelectorAll('.role').length;
 
-        const chevron = el('span', { class: 'track-toggle-icon', 'aria-hidden': 'true' });
-        chevron.innerHTML = '<svg focusable="false" width="14" height="14" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+        // A dropdown button: the number first ("2 Internships"), then a
+        // chevron in its own segment.
         const button = el('button', { type: 'button', class: 'track-toggle', 'aria-expanded': 'false', 'aria-controls': 'internships-row' },
-            el('span', { class: 'track-toggle-label' }, title.textContent.trim()),
-            el('span', { class: 'track-toggle-count' }, hiddenText(', '), String(count)),
-            chevron);
+            el('span', { class: 'track-toggle-count' }, String(count)),
+            el('span', { class: 'track-toggle-label' }, ' ', title.textContent.trim()),
+            el('span', { class: 'track-toggle-icon' }, icon('down')));
         fill(title, button);
 
         function setOpen(open) {
