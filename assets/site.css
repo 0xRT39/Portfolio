@@ -990,13 +990,13 @@ main:focus {
 
 /* ---------- Sideways rows: Experience and Projects ----------
 
-   Both lists run left to right across the full width of the window and
-   scroll sideways: with a trackpad or a swipe, Shift + mouse wheel, the arrow
+   Both lists run across nearly the full width of the window and scroll
+   sideways: with a trackpad or a swipe, Shift + mouse wheel, the arrow
    buttons above each row, the left and right arrow keys once the row has
-   focus, or by tabbing through it. At rest the first card lines up with the
-   section title; scrolled, the cards run out towards both sides of the
-   window, stopping a short margin from its edges, where they fade. Print
-   keeps the ordinary top-to-bottom lists. */
+   focus, or by tabbing through it. Projects open at the first card, on the
+   left; Experience opens at the newest role, on the right, and scrolls left
+   towards older ones. Each row stops a short margin from the window edges,
+   where cut-off cards fade. Print keeps the ordinary top-to-bottom lists. */
 
 /* Row widths are measured against the section, which spans the window. */
 .hscroll {
@@ -1052,25 +1052,24 @@ main:focus {
     cursor: default;
 }
 
-/* The row spans the whole window. Its side padding, and the matching snap
-   padding, keep the first card and every card it settles on in line with
-   the content above. */
+/* The row is wider than the page column. It stops a clear margin short of
+   each window edge (edge), and its cards come to rest a little further in
+   (pad), which leaves room for the fades. Both are measured from the window
+   edge; on phones the row lines up with the page margins. */
 .hscroll-view {
-    /* From the window edge: where the page's content starts (inset), and the
-       clear margin kept before the row is cut off (edge). */
-    --row-inset: max(var(--gutter), calc((100cqi - var(--wrap)) / 2 + var(--gutter)));
-    --row-edge: min(var(--row-inset), max(var(--gutter), min(4cqi, 4rem)));
-    --row-pad: calc(var(--row-inset) - var(--row-edge));
-    --fade-before: 0px;
-    --fade-after: 0px;
+    --row-edge: max(var(--gutter), min(4cqi, 4rem));
+    --row-pad: clamp(0px, var(--row-edge) - var(--gutter), 2rem);
+    --row-room: calc(100cqi - 2 * (var(--row-edge) + var(--row-pad)));   /* where the cards rest */
+    --fade-left: 0px;
+    --fade-right: 0px;
     margin: 0.5rem var(--row-edge) 0;
     padding: 0 var(--row-pad) 1rem;     /* bottom: room between the cards and the scrollbar */
     scroll-padding-inline: var(--row-pad);
     /* Cards fade out at a side only while there is more of the row that way
-       (the script sets data-more-before / data-more-after). The second layer
+       (the script sets data-more-left / data-more-right). The second layer
        keeps the scrollbar along the bottom fully visible. */
     mask-image:
-        linear-gradient(to right, transparent, #000 var(--fade-before), #000 calc(100% - var(--fade-after)), transparent),
+        linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent),
         linear-gradient(#000, #000);
     mask-size: 100% calc(100% - 1rem), 100% 1rem;
     mask-position: top, bottom;
@@ -1083,14 +1082,30 @@ main:focus {
     scrollbar-color: var(--field) transparent;
 }
 
-/* The left fade stays within the margin before the cards, so it never dims
-   the card the row has stopped on (on a phone there is no margin, so no fade). */
-.hscroll-view[data-more-before] {
-    --fade-before: min(2rem, var(--row-pad));
+/* The track is exactly as wide as its cards, so the row keeps its padding
+   at both ends. */
+.hscroll-view > ol {
+    width: max-content;
+    min-width: 100%;
 }
 
-.hscroll-view[data-more-after] {
-    --fade-after: 2rem;
+/* On the side where cards come to rest, the fade stays within the padding,
+   so it never dims the card the row has stopped on. Projects rest on the
+   left, Experience on the right. */
+.hscroll-view[data-more-left] {
+    --fade-left: min(2rem, var(--row-pad));
+}
+
+.hscroll-view[data-more-right] {
+    --fade-right: 2rem;
+}
+
+#experience-row[data-more-left] {
+    --fade-left: 2rem;
+}
+
+#experience-row[data-more-right] {
+    --fade-right: min(2rem, var(--row-pad));
 }
 
 /* A focused row drops its fades so the focus ring shows on every side. */
@@ -1100,9 +1115,20 @@ main:focus {
     mask-image: none;
 }
 
-/* Experience: a timeline from left (newest) to right (oldest). Each role has
-   its dates, then its dot on the line, then the role itself. The dot and line
-   hang under the dates, so they stay level across the row. */
+/* Experience: a timeline from oldest (left) to newest (right). The row is
+   laid out right to left, so the browser opens it at the newest role and it
+   scrolls left towards older ones; inside each role the text runs as usual,
+   and the page order stays newest first for screen readers and print.
+   Each role has its dates, then its dot on the line, then the role itself.
+   The dot and line hang under the dates, so they stay level across the row. */
+#experience-row {
+    direction: rtl;
+}
+
+#experience-row .role {
+    direction: ltr;
+}
+
 .hscroll .roles {
     display: flex;
     align-items: flex-start;
@@ -1113,7 +1139,7 @@ main:focus {
 }
 
 .hscroll .roles > .role {
-    flex: 0 0 min(34rem, 88%);
+    flex: 0 0 min(34rem, calc(var(--row-room) * 0.88));
     scroll-snap-align: start;
 }
 
@@ -1165,8 +1191,9 @@ main:focus {
     background: var(--ink);
 }
 
-/* The line runs through every dot and on across the gap to the next role,
-   and from the first role on out to the left end of the row. */
+/* The line runs from each dot across its role and the gap to the next,
+   newer role. It starts at the left end of the row and stops at the edge of
+   the newest role. */
 .hscroll .role-dates::after {
     content: '';
     position: absolute;
@@ -1178,11 +1205,11 @@ main:focus {
 }
 
 .hscroll .role:first-child .role-dates::after {
-    left: -100vw;
+    right: 0;
 }
 
 .hscroll .role:last-child .role-dates::after {
-    right: 0;
+    left: calc(-1 * var(--row-pad));
 }
 
 /* Projects: a row of cards. The whole card is the link. */
@@ -1196,7 +1223,7 @@ main:focus {
 #projects-list > .entry {
     display: flex;
     flex-direction: column;
-    flex: 0 0 min(19rem, 80%);
+    flex: 0 0 min(19rem, calc(var(--row-room) * 0.8));
     padding: 1.25rem 1.25rem 1.1rem;
     border: 1px solid var(--rule);
     scroll-snap-align: start;
@@ -1227,28 +1254,35 @@ main:focus {
     }
 }
 
-/* ---------- Skills ---------- */
+/* ---------- Skills ----------
+
+   Set a size up from the rest of the page: skills read at body size plus a
+   step, group titles a step above other third-level headings. */
+
+#skills {
+    --chip-text: calc(var(--text-base) + 0.0625rem);
+}
 
 .skill-group + .skill-group {
-    margin-top: 3rem;
+    margin-top: 3.5rem;
 }
 
 .skill-title {
-    font-size: var(--text-h3);
+    font-size: calc(var(--text-h3) * 1.17);
 }
 
 .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1rem;
+    gap: 0.625rem;
+    margin-top: 1.25rem;
 }
 
 .chips li {
-    padding: 0.25rem 0.65rem;
+    padding: 0.4rem 0.85rem;
     border: 1px solid var(--rule);
     color: var(--graphite);
-    font-size: var(--text-small);
+    font-size: var(--chip-text, var(--text-small));
 }
 
 /* A skill that is tied to roles or projects is a button; the rest stay labels. */
@@ -1258,14 +1292,15 @@ main:focus {
 }
 
 .chip-button {
-    min-height: 1.875rem;
-    padding: 0.25rem 0.65rem;
+    min-height: 2.375rem;
+    padding: 0.4rem 0.85rem;
     border: 1px solid var(--field);
     border-radius: 0;
     background: var(--paper);
     color: var(--ink);
     font: inherit;
-    font-size: var(--text-small);
+    font-size: var(--chip-text, var(--text-small));
+    line-height: 1.45;
     text-align: left;
     cursor: pointer;
 }
@@ -1292,14 +1327,14 @@ main:focus {
 
 @media (pointer: coarse) {
     .chip-button {
-        min-height: 2.5rem;
+        min-height: 2.75rem;
     }
 }
 
 /* Where the pressed skill was used: listed under its group. */
 .skill-results {
-    margin-top: 1.25rem;
-    padding: 1.25rem 1.5rem 1.5rem;
+    margin-top: 1.5rem;
+    padding: 1.5rem 1.75rem 1.75rem;
     border: 1px solid var(--ink);
 }
 
@@ -1311,7 +1346,7 @@ main:focus {
 }
 
 .skill-results-title {
-    font-size: var(--text-h3);
+    font-size: calc(var(--text-h3) * 1.17);
 }
 
 .skill-results-close {
@@ -1320,18 +1355,18 @@ main:focus {
     background: none;
     color: var(--ink);
     font: inherit;
-    font-size: var(--text-small);
+    font-size: var(--text-base);
     text-decoration: underline;
     text-underline-offset: 0.2em;
     cursor: pointer;
 }
 
 .skill-results-label {
-    margin-top: 1.25rem;
-    padding-bottom: 0.4rem;
+    margin-top: 1.5rem;
+    padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--rule);
     color: var(--graphite);
-    font-size: var(--text-small);
+    font-size: var(--text-base);
 }
 
 .skill-results-list > li {
@@ -1340,7 +1375,7 @@ main:focus {
 
 .skill-results-list > li > a {
     font-family: var(--serif);
-    font-size: 1.1875rem;
+    font-size: calc(var(--text-h3) * 0.92);
     font-weight: 600;
     line-height: 1.3;
 }
@@ -1348,12 +1383,12 @@ main:focus {
 .skill-results-org {
     display: block;
     color: var(--graphite);
-    font-size: var(--text-small);
+    font-size: var(--text-base);
 }
 
 .skill-results .points {
     margin-top: 0.6rem;
-    font-size: var(--text-small);
+    font-size: var(--text-base);
 }
 
 .skill-results .points li + li {
@@ -1965,6 +2000,15 @@ main:focus {
         margin: 0;
         padding: 0 var(--gutter);
         mask-image: none;
+    }
+
+    #experience-row {
+        direction: ltr;
+    }
+
+    .hscroll-view > ol {
+        width: auto;
+        min-width: 0;
     }
 
     .hscroll .roles,

@@ -731,7 +731,9 @@
 
     // Each row scrolls sideways on its own (assets/site.css). The two arrow
     // buttons above it move by as many whole cards as fit, and grey out at
-    // either end; they only show when the row is wider than the space.
+    // either end; they only show when the row is wider than the space. The
+    // left arrow always moves left: towards older roles in Experience, which
+    // opens at its right end, and back towards the first card in Projects.
     function setupRows() {
         const lessMotion = Boolean(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -758,12 +760,16 @@
                 // leave the arrows as they were so nothing shifts on the way back.
                 if (!view.clientWidth) return;
                 const max = view.scrollWidth - view.clientWidth;
+                // How far the row is from its left end. A right-to-left row (Experience)
+                // counts its scroll position from the right, from 0 down to -max.
+                const rtl = getComputedStyle(view).direction === 'rtl';
+                const fromLeft = rtl ? max + view.scrollLeft : view.scrollLeft;
                 steps.hidden = max <= 1;
                 // Lets the stylesheet fade a side only while there is more of the row that way.
-                view.toggleAttribute('data-more-before', view.scrollLeft > 1);
-                view.toggleAttribute('data-more-after', view.scrollLeft < max - 1);
+                view.toggleAttribute('data-more-left', fromLeft > 1);
+                view.toggleAttribute('data-more-right', fromLeft < max - 1);
                 for (const button of buttons) {
-                    const atEnd = Number(button.dataset.step) < 0 ? view.scrollLeft <= 1 : view.scrollLeft >= max - 1;
+                    const atEnd = Number(button.dataset.step) < 0 ? fromLeft <= 1 : fromLeft >= max - 1;
                     button.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
                 }
             }
