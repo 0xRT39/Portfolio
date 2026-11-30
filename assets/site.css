@@ -89,6 +89,7 @@
     --rule: #e0e0e0;
     --field: #767676;
     --header-bg: rgba(255, 255, 255, 0.94);
+    --glow: rgba(0, 0, 0, 0.28);          /* halo around the header link of the section being read */
     --count-on-ink: #cfcfcf;
 
     /* Type */
@@ -122,6 +123,7 @@
     --field: #8a8a8a;
     --header-bg: rgba(18, 18, 18, 0.94);
     --count-on-ink: #4a4a4a;
+    --glow: rgba(255, 255, 255, 0.55);
 }
 
 /* Dyslexia-friendly font: OpenDyslexic everywhere, a little smaller because
@@ -418,18 +420,25 @@ main:focus {
 .nav-list a {
     display: inline-block;
     padding-block: 0.6rem;
+    color: var(--graphite);
     font-size: 0.875rem;
     text-decoration: none;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 
 .nav-list a:hover,
 .nav-list a[aria-current] {
+    color: var(--ink);
     text-decoration: underline;
     text-decoration-thickness: 1px;
 }
 
+/* The link for the section being read (or the open project's section)
+   glows: full ink with a soft halo in the theme's ink colour, and a heavier
+   underline so it does not rely on the glow alone. */
 .nav-list a[aria-current] {
     text-decoration-thickness: 2px;
+    text-shadow: 0 0 0.45em var(--glow), 0 0 1.1em var(--glow);
 }
 
 .nav-toggle {
@@ -1225,24 +1234,25 @@ main:focus {
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* The dot, centred on the line */
+/* The marker for each role: a small square on the line, like the site's
+   square buttons, chips and cards. */
 .hscroll .role-dates::before {
     content: '';
     position: absolute;
     z-index: 1;
-    bottom: -4.5px;
+    bottom: -4px;
     left: 0;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+    width: 9px;
+    height: 9px;
     background: var(--ink);
 }
 
-/* The line runs through every dot and on across the gap to the next role,
-   and from the first role on out to the left end of the row. Between two
-   dots it is an arrow pointing left, from the older role to the newer one:
-   a stronger stretch of line with an arrowhead just short of the newer dot.
-   The ends beyond the first and last dots stay faint. */
+/* One hairline, like the rules between sections, runs from the left end of
+   the row through every marker. In the gap between two roles it breaks
+   around a small arrow pointing left, from the older role to the newer one:
+   the same arrow as between the dates and on the arrow buttons. The window
+   for the arrow is cut into the line's own background, measured from the
+   line's right end (the middle of the gap is 1.25rem in from it). */
 .hscroll .role-dates::after {
     content: '';
     position: absolute;
@@ -1250,31 +1260,32 @@ main:focus {
     left: 0;
     right: -2.5rem;
     height: 1px;
-    background: var(--field);
+    background: linear-gradient(to right,
+        var(--field) calc(100% - 1.25rem - 14px),
+        transparent calc(100% - 1.25rem - 14px) calc(100% - 1.25rem + 14px),
+        var(--field) calc(100% - 1.25rem + 14px));
 }
 
 .hscroll .role:first-child .role-dates::after {
     left: -100vw;
-    background: linear-gradient(to right, var(--rule) 100vw, var(--field) 100vw);
 }
 
 .hscroll .role:last-child .role-dates::after {
     right: 0;
-    background: var(--rule);
+    background: var(--field);
 }
 
-/* The arrowhead: drawn like the head of the arrow buttons' arrows, its tip
-   6px clear of the dot, a shade brighter than the line. */
+/* The arrow, centred in the gap after each role but the last. */
 .hscroll .role-dates > time:first-of-type::after {
     content: '';
     position: absolute;
-    left: 14px;
+    left: calc(100% + 1.25rem - 8px);
     bottom: -7.5px;
-    width: 10px;
+    width: 16px;
     height: 16px;
     background: var(--graphite);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M8.5 1.5 2 8 8.5 14.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M8.5 1.5 2 8 8.5 14.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .hscroll .role:last-child .role-dates > time:first-of-type::after {
@@ -1283,9 +1294,9 @@ main:focus {
 
 /* Internships: a separate, quieter track under the work timeline. It sits
    on a faint band across the page under its own heading, and its timeline
-   is drawn more lightly: a dashed line, hollow dots, dates in the secondary
-   text colour, slightly narrower cards and smaller role titles. The arrows
-   between dots point the same way as on the work timeline. */
+   is drawn more lightly: a dotted line, hollow markers, dates in the
+   secondary text colour, slightly narrower cards and smaller role titles.
+   The arrows between roles point the same way as on the work timeline. */
 /* The band closes the Experience section, so the section adds no space of
    its own below it. */
 #experience {
@@ -1321,15 +1332,21 @@ main:focus {
 
 .track-internships .role-dates::before {
     box-sizing: border-box;
-    border: 1.5px solid var(--graphite);
+    border: 1px solid var(--graphite);
     background: var(--wash);
 }
 
+/* A dotted hairline; the window for the arrow is painted in the band's colour. */
 .track-internships .role-dates::after,
 .track-internships .role:first-child .role-dates::after {
     left: 0;
     right: -2.5rem;
-    background: repeating-linear-gradient(to right, var(--field) 0 4px, transparent 4px 9px);
+    background:
+        linear-gradient(to right,
+            transparent calc(100% - 1.25rem - 14px),
+            var(--wash) calc(100% - 1.25rem - 14px) calc(100% - 1.25rem + 14px),
+            transparent calc(100% - 1.25rem + 14px)),
+        repeating-linear-gradient(to right, var(--field) 0 2px, transparent 2px 6px);
 }
 
 /* Nothing older to point from, so the oldest internship has no line. */
@@ -1987,7 +2004,8 @@ main:focus {
 @media (prefers-reduced-motion: reduce) {
     .btn,
     .brand,
-    .js.name-in-view .brand {
+    .js.name-in-view .brand,
+    .nav-list a {
         transition: none;
     }
 }

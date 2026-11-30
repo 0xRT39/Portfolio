@@ -793,6 +793,44 @@
         });
     }
 
+    // ---------- Header links follow the reading position ----------
+
+    // On the main page, the header link for the section being read is marked
+    // current (aria-current="location"), which the stylesheet makes glow. The
+    // section being read is the one crossing a line a quarter of the way down
+    // the window, below the header; at the very bottom of the page it is the
+    // last section. A project or post page marks its own section instead.
+    function setupSectionNav() {
+        const header = document.querySelector('.site-header');
+        const entries = [...document.querySelectorAll('#nav-list a[href^="#"]')]
+            .map(link => ({ link, section: byId(link.getAttribute('href').slice(1)) }))
+            .filter(entry => entry.section);
+        if (!homeView || !entries.length) return;
+
+        let frame = 0;
+        function update() {
+            frame = 0;
+            if (homeView.hidden) return;
+            const line = (header ? header.getBoundingClientRect().bottom : 0) + window.innerHeight * 0.25;
+            const shown = entries.filter(({ section }) => !section.hidden);
+            let current = shown.find(({ section }) => {
+                const box = section.getBoundingClientRect();
+                return box.top <= line && box.bottom > line;
+            });
+            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+            if (atBottom && shown.length && window.scrollY > 0) current = shown[shown.length - 1];
+            for (const { link } of entries) {
+                if (current && link === current.link) link.setAttribute('aria-current', 'location');
+                else if (link.getAttribute('aria-current') === 'location') link.removeAttribute('aria-current');
+            }
+        }
+        const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        window.addEventListener('hashchange', schedule);   // runs after the page has switched views
+        update();
+    }
+
     // ---------- Skip link ----------
 
     // Moves focus to the content without changing the address (which would
@@ -869,5 +907,6 @@
     start('the sideways rows', setupRows);
     start('the skills', setupSkills);
     start('page navigation', setupRouting);
+    start('the section links in the header', setupSectionNav);
     setupLikes();
 })();
