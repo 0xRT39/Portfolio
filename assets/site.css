@@ -1512,13 +1512,185 @@ main:focus {
     }
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer (at the end of the Contact panel) ---------- */
 
 .site-footer {
-    padding-block: 2.5rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
     border-top: 1px solid var(--rule);
     color: var(--graphite);
     font-size: var(--text-small);
+}
+
+/* ---------- Sections side by side ----------
+
+   On screen, the main page is a row of full-screen panels, one per section,
+   that slide sideways: with the arrows at the bottom right, the menu, the
+   left and right arrow keys, a sideways swipe or trackpad gesture, or the
+   mouse wheel once a panel has been read to its end (assets/site.js).
+   A panel longer than the screen scrolls down inside itself. Printing, and
+   a single project or post page, keep the ordinary top-to-bottom layout. */
+
+@media screen {
+    :root {
+        --panel-pad: clamp(2.5rem, 6vw, 4rem);
+    }
+
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    .site-header {
+        flex: none;
+    }
+
+    /* Header, then the panels, then the bar that moves between them. */
+    main {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    #home-view {
+        position: relative;
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior: contain;   /* no accidental "back" from a sideways swipe */
+        scrollbar-width: none;
+    }
+
+    #home-view::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* position: relative keeps anything positioned inside a panel (such as
+       screen-reader-only labels) inside that panel's own scrolling. */
+    #home-view > .panel {
+        position: relative;
+        flex: 0 0 100%;
+        min-width: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;       /* one panel per swipe */
+        padding-block: var(--panel-pad);
+        border-top: 0;
+        scroll-margin-top: 0;
+    }
+
+    /* The intro sits in the middle of its panel when there is room. */
+    #home-view > .hero {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #home-view > .hero > .wrap {
+        margin-block: auto;
+    }
+
+    /* Titles stay level with the content beside them while a long panel
+       scrolls. The offset is measured inside the panel's own padding. */
+    .section-title,
+    .detail-aside {
+        top: 0;
+    }
+
+    #detail-view {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        padding-block: var(--panel-pad);
+    }
+
+    .panel:focus-visible,
+    #detail-view:focus-visible {
+        outline: 2px solid var(--field);
+        outline-offset: -2px;
+    }
+
+    .panel:focus:not(:focus-visible),
+    #detail-view:focus:not(:focus-visible) {
+        outline: none;
+    }
+}
+
+/* The bar along the bottom: previous section, where you are, next section. */
+.panel-nav {
+    flex: none;
+    border-top: 1px solid var(--rule);
+    background: var(--paper);
+}
+
+.panel-nav-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
+    min-height: 3.25rem;
+}
+
+.panel-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.panel-step-prev {
+    justify-self: start;
+}
+
+.panel-step-next {
+    justify-self: end;
+}
+
+.panel-step-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.panel-step:hover .panel-step-name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.panel-step[aria-disabled='true'] {
+    color: var(--field);
+    cursor: default;
+}
+
+.panel-count {
+    color: var(--graphite);
+    font-size: var(--text-small);
+    white-space: nowrap;
 }
 
 /* ---------- Preferences ---------- */
@@ -1592,6 +1764,7 @@ main:focus {
     }
 
     .skill-results,
+    .panel-nav,
     .site-header,
     .site-footer,
     .skip-link,
