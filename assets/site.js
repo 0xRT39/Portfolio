@@ -159,6 +159,52 @@
         return row;
     }
 
+    // ---------- Projects: a grid with filters and a sort order ----------
+
+    // Newest: the latest finish first (then the latest start). Oldest: the
+    // earliest start first (then the earliest finish). A–Z: by title. Ties keep
+    // the order set in content/projects. The choice is remembered.
+    const SORTS = {
+        newest: {
+            label: 'Newest', spoken: 'newest first',
+            compare: (a, b) => cmp(b.dates && b.dates.end, a.dates && a.dates.end) || cmp(b.dates && b.dates.start, a.dates && a.dates.start)
+        },
+        oldest: {
+            label: 'Oldest', spoken: 'oldest first',
+            compare: (a, b) => cmp(a.dates && a.dates.start, b.dates && b.dates.start) || cmp(a.dates && a.dates.end, b.dates && b.dates.end)
+        },
+        title: {
+            label: 'A–Z', spoken: 'A to Z', name: 'A to Z',
+            compare: (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base', numeric: true })
+        }
+    };
+    const DEFAULT_SORT = 'newest';
+
+    // Dates are "YYYY-MM" strings, so they compare as text; a missing date sorts last.
+    function cmp(a, b) {
+        if (a === b) return 0;
+        if (!a) return 1;
+        if (!b) return -1;
+        return a < b ? -1 : 1;
+    }
+
+    function readSort() {
+        try {
+            const saved = localStorage.getItem('projectSort');
+            return saved && SORTS[saved] ? saved : DEFAULT_SORT;
+        } catch (error) {
+            return DEFAULT_SORT;
+        }
+    }
+
+    function sortedProjects(key) {
+        const sort = SORTS[key] || SORTS[DEFAULT_SORT];
+        return projects
+            .map((project, index) => ({ project, index }))
+            .sort((a, b) => sort.compare(a.project, b.project) || a.index - b.index)
+            .map(entry => entry.project);
+    }
+
     function setupProjects() {
         const list = byId('projects-list');
         if (!list) return;
@@ -171,18 +217,61 @@
             return;
         }
 
-        const rows = projects.map(project => ({ project, node: entryNode('project', project) }));
-        list.append(...rows.map(row => row.node));
-        setupFilters(rows);
+        const nodes = new Map(projects.map(project => [project.slug, entryNode('project', project)]));
+        const status = byId('projects-status');
+        const state = { sort: readSort(), tag: null };
+
+        function show({ announce = false } = {}) {
+            const order = sortedProjects(state.sort);
+            // Previous / next on a project page follow the same order.
+            LISTS.project = order;
+            let visible = 0;
+            for (const project of order) {
+                const node = nodes.get(project.slug);
+                const match = state.tag === null || (project.tags || []).includes(state.tag);
+                node.hidden = !match;
+                if (match) visible += 1;
+            }
+            list.append(...order.map(project => nodes.get(project.slug)));   // moves the cards, keeping them
+            if (announce && status) {
+                const what = state.tag === null
+                    ? `all ${projects.length} projects`
+                    : `${visible} of ${projects.length} projects: ${state.tag}`;
+                status.textContent = `Showing ${what}, ${SORTS[state.sort].spoken}`;
+            }
+        }
+
+        setupSort(state, () => show({ announce: true }));
+        setupFilters(state, () => show({ announce: true }));
+        show();
     }
 
-    function setupFilters(rows) {
+    function setupSort(state, changed) {
+        const box = byId('projects-sort');
+        if (!box || projects.length < 2) return;
+        const buttons = Object.entries(SORTS).map(([key, sort]) => {
+            const button = el('button', { type: 'button', class: 'sort-option', 'aria-pressed': key === state.sort ? 'true' : 'false' },
+                sort.name ? el('span', { 'aria-hidden': 'true' }, sort.label) : sort.label,
+                sort.name ? hiddenText(sort.name) : null);
+            button.addEventListener('click', () => {
+                if (state.sort === key) return;
+                state.sort = key;
+                try { localStorage.setItem('projectSort', key); } catch (error) { /* not kept: fine */ }
+                for (const entry of buttons) entry.button.setAttribute('aria-pressed', entry.key === key ? 'true' : 'false');
+                changed();
+            });
+            return { key, button };
+        });
+        box.append(el('span', { class: 'sort-options' }, ...buttons.map(entry => entry.button)));
+        box.hidden = false;
+    }
+
+    function setupFilters(state, changed) {
         const box = byId('projects-filters');
-        const status = byId('projects-status');
         if (!box) return;
 
         const counts = new Map();
-        for (const { project } of rows) {
+        for (const project of projects) {
             for (const tag of project.tags || []) counts.set(tag, (counts.get(tag) || 0) + 1);
         }
         if (counts.size < 2) return;   // nothing worth filtering
@@ -191,33 +280,14 @@
         const buttons = [null, ...tags].map(tag => {
             const button = el('button', { type: 'button', class: 'filter', 'aria-pressed': tag === null ? 'true' : 'false' },
                 tag === null ? 'All' : tag,
-                el('span', { class: 'count' }, hiddenText('('), String(tag === null ? rows.length : counts.get(tag)), hiddenText(')')));
-            button.addEventListener('click', () => apply(tag));
+                el('span', { class: 'count' }, hiddenText('('), String(tag === null ? projects.length : counts.get(tag)), hiddenText(')')));
+            button.addEventListener('click', () => {
+                state.tag = tag;
+                for (const entry of buttons) entry.button.setAttribute('aria-pressed', entry.tag === tag ? 'true' : 'false');
+                changed();
+            });
             return { tag, button };
         });
-
-        function apply(tag) {
-            let visible = 0;
-            for (const { project, node } of rows) {
-                const match = tag === null || (project.tags || []).includes(tag);
-                node.hidden = !match;
-                if (match) visible += 1;
-            }
-            // The row of cards starts again from the first match.
-            const row = byId('projects-list') && byId('projects-list').closest('.hscroll-view');
-            if (row) {
-                row.scrollLeft = 0;
-                row.dispatchEvent(new Event('scroll'));
-            }
-            for (const entry of buttons) {
-                entry.button.setAttribute('aria-pressed', entry.tag === tag ? 'true' : 'false');
-            }
-            if (status) {
-                status.textContent = tag === null
-                    ? `Showing all ${rows.length} projects`
-                    : `Showing ${visible} of ${rows.length} projects: ${tag}`;
-            }
-        }
 
         box.append(...buttons.map(entry => entry.button));
         box.hidden = false;

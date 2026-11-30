@@ -40,9 +40,9 @@
             });
         }
     </script>
-    <link rel="stylesheet" href="assets/site.css?v=0a6c2be678">
+    <link rel="stylesheet" href="assets/site.css?v=11f6afde19">
     <script src="content/site-content.js?v=f9631aab2d" defer></script>
-    <script src="assets/site.js?v=ed4d68bbd6" defer></script>
+    <script src="assets/site.js?v=ce190752b0" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -97,7 +97,7 @@
                                 insurance, e-commerce, and AI.
                             </p>
                             <div class="hero-actions">
-                                <a class="btn btn-primary" href="#projects">View projects</a>
+                                <a class="btn" href="#projects">View projects</a>
                                 <a class="btn" href="#contact">Get in touch</a>
                             </div>
                         </div>
@@ -304,27 +304,20 @@
             </section>
 
             <!-- Projects: the list is filled in from content/projects/*.md -->
-            <section id="projects" class="section hscroll" aria-labelledby="projects-title">
-                <div class="wrap section-head">
-                    <h2 id="projects-title" class="section-title">Projects</h2>
-                    <div class="hscroll-bar">
-                        <div id="projects-filters" class="filters" role="group" aria-label="Filter projects by discipline" hidden></div>
-                        <div class="hscroll-steps" hidden>
-                            <button type="button" class="hscroll-step" data-step="-1" aria-controls="projects-row" aria-label="Show previous projects" title="Previous projects">
-                                <svg class="icon icon-left" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 3.5 3 8l4.5 4.5M3.5 8H13"/></svg>
-                            </button>
-                            <button type="button" class="hscroll-step" data-step="1" aria-controls="projects-row" aria-label="Show more projects" title="More projects">
-                                <svg class="icon icon-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M8.5 3.5 13 8l-4.5 4.5M12.5 8H3"/></svg>
-                            </button>
+            <section id="projects" class="section" aria-labelledby="projects-title">
+                <div class="wrap">
+                    <div class="section-head projects-head">
+                        <h2 id="projects-title" class="section-title">Projects</h2>
+                        <div id="projects-sort" class="sort" role="group" aria-labelledby="projects-sort-label" hidden>
+                            <span id="projects-sort-label" class="sort-label">Sort</span>
                         </div>
                     </div>
+                    <div id="projects-filters" class="filters" role="group" aria-label="Filter projects by discipline" hidden></div>
                     <p id="projects-status" class="visually-hidden" role="status"></p>
                     <noscript>
                         <p class="notice">The project list needs JavaScript to load. Everything else on this page works without it.</p>
                     </noscript>
-                </div>
-                <div class="hscroll-view" id="projects-row" data-label="Projects" role="region" aria-label="Projects. Scrolls sideways." tabindex="0">
-                    <ol id="projects-list" class="entries" role="list"></ol>
+                    <ol id="projects-list" class="entries project-grid" role="list"></ol>
                 </div>
             </section>
 

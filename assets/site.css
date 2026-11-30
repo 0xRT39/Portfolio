@@ -1102,13 +1102,12 @@ main:focus {
     }
 }
 
-/* ---------- Sideways rows: Experience and Projects ----------
+/* ---------- Sideways rows: Experience ----------
 
-   Both lists run across nearly the full width of the window and scroll
-   sideways: with a trackpad or a swipe, Shift + mouse wheel, the arrow
+   The work and internship timelines run across nearly the full width of
+   the window and scroll sideways: with a trackpad or a swipe, Shift + mouse wheel, the arrow
    buttons above each row, the left and right arrow keys once the row has
-   focus, or by tabbing through it. At rest the Projects cards start just
-   inside the left margin, and the first Experience role lines up with the
+   focus, or by tabbing through it. At rest the first role lines up with the
    section title. Each row stops a short margin from the window edges, where
    cut-off cards fade. Print keeps the ordinary top-to-bottom lists. */
 
@@ -1260,15 +1259,6 @@ main:focus {
     scroll-snap-type: x mandatory;     /* a swipe, drag or arrow press always comes to rest on a card */
     scrollbar-width: thin;
     scrollbar-color: var(--field) transparent;
-}
-
-/* The Projects track is exactly as wide as its cards plus the same space
-   after the last card as before the first, so scrolling stops as soon as
-   the last card is fully in view. */
-#projects-list {
-    width: max-content;
-    min-width: 100%;
-    padding-right: var(--row-pad);
 }
 
 /* The left fade stays within the margin before the cards, so it never dims
@@ -1571,45 +1561,179 @@ main:focus {
     content: none;
 }
 
-/* Projects: a row of cards. The whole card is the link. */
-#projects-list {
-    display: flex;
-    align-items: stretch;
-    gap: 1rem;
+/* Projects: a grid of cards, seven across on a laptop or wider, fewer on
+   smaller screens; it grows a row at a time as projects are added. Every
+   card in a row is as tall as the tallest, and the whole card is the link. */
+.projects-head {
+    row-gap: 1rem;
+}
+
+.project-grid {
+    --project-cols: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--project-cols), minmax(0, 1fr));
+    gap: clamp(0.625rem, 1vw, 1rem);
     border-top: 0;
 }
 
-/* Each card has an explicit width, not just a flex size: some browsers
-   (Firefox among them) size a max-content track from its cards' own
-   unwrapped text width otherwise, which would leave the track far longer
-   than the cards and let the row scroll on past the last one. */
-#projects-list > .entry {
-    display: flex;
-    flex-direction: column;
-    flex: none;
-    width: min(21rem, calc(var(--row-room) * 0.8));
-    padding: 1.25rem 1.25rem 1.1rem;
+@media (min-width: 40rem) { .project-grid { --project-cols: 3; } }
+@media (min-width: 52rem) { .project-grid { --project-cols: 4; } }
+@media (min-width: 64rem) { .project-grid { --project-cols: 5; } }
+@media (min-width: 75rem) { .project-grid { --project-cols: 7; } }
+
+/* OpenDyslexic runs much wider, so its cards stay wide enough for whole words. */
+:root[data-font='dyslexic'] .project-grid { --project-cols: 1; }
+@media (min-width: 30rem) { :root[data-font='dyslexic'] .project-grid { --project-cols: 2; } }
+@media (min-width: 52rem) { :root[data-font='dyslexic'] .project-grid { --project-cols: 3; } }
+@media (min-width: 64rem) { :root[data-font='dyslexic'] .project-grid { --project-cols: 4; } }
+@media (min-width: 80rem) { :root[data-font='dyslexic'] .project-grid { --project-cols: 5; } }
+
+/* Each card spans four of the grid's row tracks and shares them with the
+   other cards in its row (subgrid), so dates, titles and tags line up across
+   a row: date, title with its subtitle, a one-line summary when a project
+   has no subtitle, and the tags along the bottom. */
+.project-grid > .entry {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    align-items: stretch;
+    row-gap: 0;
+    min-width: 0;
+    padding: clamp(0.875rem, 1.1vw, 1.125rem);
     border: 1px solid var(--rule);
-    scroll-snap-align: start;
+    background: var(--paper);
 }
 
-#projects-list > .entry:hover {
+/* Browsers without subgrid: a plain column, tags at the bottom. */
+@supports not (grid-template-rows: subgrid) {
+    .project-grid > .entry {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.project-grid > .entry:hover {
     border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
 }
 
-#projects-list .entry-date {
+.project-grid > .entry[hidden] {
+    display: none;
+}
+
+.project-grid .entry-date {
+    grid-area: auto;
+    grid-row: 1;
     order: -1;
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+    white-space: normal;
 }
 
-#projects-list .entry-tags {
+.project-grid .entry-title {
+    grid-area: auto;
+    grid-row: 2;
+    font-size: calc(var(--text-h3) * 0.8);
+    line-height: 1.15;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.project-grid .entry-subtitle,
+.project-grid .entry-summary {
+    margin-top: 0.5rem;
+    font-size: var(--text-base);
+    line-height: 1.35;
+}
+
+.project-grid .entry-summary {
+    grid-area: auto;
+    grid-row: 3;
+    max-width: none;
+}
+
+.project-grid .entry-tags {
+    grid-area: auto;
+    grid-row: 4;
+    align-self: end;
     margin-top: auto;
     padding-top: 1rem;
+    line-height: 1.4;
+    overflow-wrap: break-word;
 }
 
-/* Keep the focus ring inside the card, where the row cannot clip it. */
-#projects-list .entry-title a:focus-visible::after {
+/* One tag per line, so a tag stays in one piece in a narrow card. */
+.project-grid .entry-tags {
+    flex-direction: column;
+}
+
+.project-grid .entry-tags li:not(:last-child)::after {
+    content: none;
+}
+
+/* Keep the focus ring inside the card. */
+.project-grid .entry-title a:focus-visible::after {
     outline-offset: -2px;
+}
+
+/* Sort: one joined set of buttons, at the right of the title's line. */
+.sort {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sort-label {
+    color: var(--graphite);
+    font-size: var(--text-small);
+}
+
+.sort-options {
+    display: inline-flex;
+}
+
+.sort-option {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--field);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-small);
+    cursor: pointer;
+}
+
+.sort-option + .sort-option {
+    margin-left: -1px;
+}
+
+.sort-option:hover {
+    position: relative;
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.sort-option:focus-visible {
+    position: relative;
+    z-index: 1;
+}
+
+.sort-option[aria-pressed='true'] {
+    position: relative;
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+}
+
+@media (pointer: coarse) {
+    .sort-option {
+        min-height: 2.75rem;
+        padding-inline: 1rem;
+    }
 }
 
 @media (pointer: coarse) {
@@ -2416,6 +2540,7 @@ a.result-title {
     }
 
     .filter[aria-pressed='true'],
+    .sort-option[aria-pressed='true'],
     .track-toggle[aria-expanded='true'],
     .btn-primary,
     .like .btn[aria-pressed='true'] {
@@ -2465,6 +2590,7 @@ a.result-title {
     .skip-link,
     .hero-actions,
     .filters,
+    .sort,
     .contact-form,
     .back-link,
     .like,
@@ -2666,14 +2792,8 @@ a.result-title {
         mask-image: none;
     }
 
-    #projects-list {
-        width: auto;
-        min-width: 0;
-        padding-right: 0;
-    }
-
     .hscroll .roles,
-    #projects-list {
+    .project-grid {
         display: block;
         padding-top: 0;
     }
@@ -2698,7 +2818,7 @@ a.result-title {
         padding-bottom: 0;
     }
 
-    #projects-list > .entry {
+    .project-grid > .entry {
         padding: 0.5rem 0;
         border: 0;
         border-bottom: 1px solid var(--rule);
