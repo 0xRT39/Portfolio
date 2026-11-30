@@ -759,6 +759,9 @@
                 if (!view.clientWidth) return;
                 const max = view.scrollWidth - view.clientWidth;
                 steps.hidden = max <= 1;
+                // Lets the stylesheet fade a side only while there is more of the row that way.
+                view.toggleAttribute('data-more-before', view.scrollLeft > 1);
+                view.toggleAttribute('data-more-after', view.scrollLeft < max - 1);
                 for (const button of buttons) {
                     const atEnd = Number(button.dataset.step) < 0 ? view.scrollLeft <= 1 : view.scrollLeft >= max - 1;
                     button.setAttribute('aria-disabled', atEnd ? 'true' : 'false');

@@ -537,7 +537,6 @@ main:focus {
 
 /* The four roles run as one centred line under the name. */
 .hero-roles {
-    margin-bottom: 1.75rem;
     color: var(--graphite);
     font-size: 1rem;
     line-height: 1.7;
@@ -566,14 +565,20 @@ main:focus {
     margin-top: 2.25rem;
 }
 
+/* Email and location, on one line under the roles. */
 .hero-contact {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: baseline;
-    gap: 0.5rem 1.75rem;
-    margin-top: 1.75rem;
-    font-size: 0.875rem;
+    gap: 0.25rem 1.75rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1.75rem;
+    font-size: var(--text-base);
+}
+
+.hero-contact span {
+    color: var(--graphite);
 }
 
 .hero-contact a {
@@ -989,12 +994,13 @@ main:focus {
    scroll sideways: with a trackpad or a swipe, Shift + mouse wheel, the arrow
    buttons above each row, the left and right arrow keys once the row has
    focus, or by tabbing through it. At rest the first card lines up with the
-   section title; scrolled, the cards run to both edges of the window. Print
+   section title; scrolled, the cards run out towards both sides of the
+   window, stopping a short margin from its edges, where they fade. Print
    keeps the ordinary top-to-bottom lists. */
 
-:root {
-    /* Distance from the window edge to the page's content edge. */
-    --row-inset: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
+/* Row widths are measured against the section, which spans the window. */
+.hscroll {
+    container-type: inline-size;
 }
 
 .hscroll-bar {
@@ -1050,9 +1056,25 @@ main:focus {
    padding, keep the first card and every card it settles on in line with
    the content above. */
 .hscroll-view {
-    margin-top: 0.5rem;
-    padding: 0 var(--row-inset) 1rem;   /* bottom: room between the cards and the scrollbar */
-    scroll-padding-inline: var(--row-inset);
+    /* From the window edge: where the page's content starts (inset), and the
+       clear margin kept before the row is cut off (edge). */
+    --row-inset: max(var(--gutter), calc((100cqi - var(--wrap)) / 2 + var(--gutter)));
+    --row-edge: min(var(--row-inset), max(var(--gutter), min(4cqi, 4rem)));
+    --row-pad: calc(var(--row-inset) - var(--row-edge));
+    --fade-before: 0px;
+    --fade-after: 0px;
+    margin: 0.5rem var(--row-edge) 0;
+    padding: 0 var(--row-pad) 1rem;     /* bottom: room between the cards and the scrollbar */
+    scroll-padding-inline: var(--row-pad);
+    /* Cards fade out at a side only while there is more of the row that way
+       (the script sets data-more-before / data-more-after). The second layer
+       keeps the scrollbar along the bottom fully visible. */
+    mask-image:
+        linear-gradient(to right, transparent, #000 var(--fade-before), #000 calc(100% - var(--fade-after)), transparent),
+        linear-gradient(#000, #000);
+    mask-size: 100% calc(100% - 1rem), 100% 1rem;
+    mask-position: top, bottom;
+    mask-repeat: no-repeat;
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;    /* no accidental "back" from a sideways swipe */
@@ -1061,9 +1083,21 @@ main:focus {
     scrollbar-color: var(--field) transparent;
 }
 
+/* The left fade stays within the margin before the cards, so it never dims
+   the card the row has stopped on (on a phone there is no margin, so no fade). */
+.hscroll-view[data-more-before] {
+    --fade-before: min(2rem, var(--row-pad));
+}
+
+.hscroll-view[data-more-after] {
+    --fade-after: 2rem;
+}
+
+/* A focused row drops its fades so the focus ring shows on every side. */
 .hscroll-view:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: -2px;
+    mask-image: none;
 }
 
 /* Experience: a timeline from left (newest) to right (oldest). Each role has
@@ -1092,7 +1126,7 @@ main:focus {
 }
 
 /* The line runs through every dot and on across the gap to the next role,
-   and from the first role on out to the left edge of the window. */
+   and from the first role on out to the left end of the row. */
 .hscroll .role::after {
     content: '';
     position: absolute;
@@ -1119,8 +1153,15 @@ main:focus {
         'org';
 }
 
+/* The dates sit under each dot and carry the timeline, so they are the
+   largest mono text on the page: bigger, in ink, in the medium weight. */
 .hscroll .role-dates {
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+    font-size: calc(var(--text-base) * 1.2);
+    font-weight: 500;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
 }
 
 .hscroll .role-org {
@@ -1899,8 +1940,9 @@ main:focus {
 
     .hscroll-view {
         overflow: visible;
-        margin-top: 0;
+        margin: 0;
         padding: 0 var(--gutter);
+        mask-image: none;
     }
 
     .hscroll .role:first-child::after {
