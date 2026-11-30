@@ -1156,6 +1156,11 @@ main:focus {
    in every browser. */
 .hscroll .roles {
     --role-gap: 3rem;
+    --mark: 21px;                                          /* the square on the line for each role */
+    --tile: 26px;                                          /* the bordered arrow tiles */
+    --tile-inset: calc((var(--role-gap) - var(--tile)) / 2);   /* line showing either side of a tile */
+    --tl-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+    --tl-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M.75.75h15.5v15.5H.75z' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M1 1l15 15M16 1 1 16' stroke='%23000' stroke-width='1.25'/%3E%3C/svg%3E");
     display: flex;
     align-items: flex-start;
     gap: var(--role-gap);
@@ -1229,30 +1234,34 @@ main:focus {
     overflow: hidden;
     color: transparent;
     background: var(--ink);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    -webkit-mask: var(--tl-arrow) center / contain no-repeat;
+    mask: var(--tl-arrow) center / contain no-repeat;
 }
 
-/* The marker for each role: a square on the line, like the site's square
-   buttons, chips and cards. */
+/* The marker for each role: a square on the line with an X drawn corner to
+   corner, the drafting mark for a fixed point, in the same hairline weight
+   as the site's square buttons, chips and cards. */
 .hscroll .role-dates::before {
     content: '';
     position: absolute;
     z-index: 1;
-    bottom: -5px;
+    bottom: calc(0.5px - var(--mark) / 2);     /* centred on the 1px line */
     left: 0;
-    width: 11px;
-    height: 11px;
+    width: var(--mark);
+    height: var(--mark);
     background: var(--ink);
+    -webkit-mask: var(--tl-mark) center / contain no-repeat;
+    mask: var(--tl-mark) center / contain no-repeat;
 }
 
 /* One hairline joins the markers, from the most recent role to the oldest,
-   and stops at both: no tails beyond either end. */
+   and stops at both: no tails beyond either end. It starts at the right
+   edge of the marker, so it never shows through the square. */
 .hscroll .role-dates::after {
     content: '';
     position: absolute;
     bottom: 0;
-    left: 0;
+    left: var(--mark);
     right: calc(-1 * var(--role-gap));
     height: 1px;
     background: var(--field);
@@ -1262,38 +1271,60 @@ main:focus {
     content: none;
 }
 
-/* In each gap between two roles sits an arrow tile pointing left, from the
-   older role to the newer one: a small bordered square, like a miniature of
-   the arrow buttons, with the same arrow icon in full ink. The tile is the
-   first date's ::after, the arrow inside it the second date's ::after. */
-.hscroll .role-dates > time:first-of-type::after,
-.hscroll .role-dates > time:last-of-type::after {
+/* Two arrow tiles on each stretch of line, both pointing left, from the
+   older role to the newer one: one just after the newer role's marker,
+   leading into it (where Raj moved on to), and one in the gap just before
+   the older role's marker, leading out of it (where he moved on from).
+   Each tile is a small bordered square, like a miniature of the arrow
+   buttons, with the same arrow icon in full ink. The tiles are the first
+   date's ::before and ::after, the arrows inside them the second date's. */
+.hscroll .role-dates > time::before,
+.hscroll .role-dates > time::after {
     content: '';
     position: absolute;
     z-index: 1;
 }
 
+.hscroll .role-dates > time:first-of-type::before,
 .hscroll .role-dates > time:first-of-type::after {
-    left: calc(100% + var(--role-gap) / 2 - 13px);
-    bottom: -12.5px;
-    width: 26px;
-    height: 26px;
+    bottom: calc(0.5px - var(--tile) / 2);
+    width: var(--tile);
+    height: var(--tile);
     box-sizing: border-box;
     border: 1px solid var(--field);
     background: var(--paper);
 }
 
+.hscroll .role-dates > time:last-of-type::before,
 .hscroll .role-dates > time:last-of-type::after {
     z-index: 2;
-    left: calc(100% + var(--role-gap) / 2 - 8px);
     bottom: -7.5px;
     width: 16px;
     height: 16px;
     background: var(--ink);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3 2.5 8 7 13M3 8h11' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    -webkit-mask: var(--tl-arrow) center / contain no-repeat;
+    mask: var(--tl-arrow) center / contain no-repeat;
 }
 
+/* Into the newer role: just after its marker. */
+.hscroll .role-dates > time:first-of-type::before {
+    left: calc(var(--mark) + var(--tile-inset));
+}
+
+.hscroll .role-dates > time:last-of-type::before {
+    left: calc(var(--mark) + var(--tile-inset) + (var(--tile) - 16px) / 2);
+}
+
+/* Out of the older role: in the gap, just before its marker. */
+.hscroll .role-dates > time:first-of-type::after {
+    left: calc(100% + var(--tile-inset));
+}
+
+.hscroll .role-dates > time:last-of-type::after {
+    left: calc(100% + var(--tile-inset) + (var(--tile) - 16px) / 2);
+}
+
+.hscroll .role:last-child .role-dates > time::before,
 .hscroll .role:last-child .role-dates > time::after {
     content: none;
 }
@@ -1390,17 +1421,14 @@ main:focus {
     font-size: calc(var(--text-h3) * 0.85);
 }
 
-.track-internships .role-dates::before {
-    box-sizing: border-box;
-    border: 1.5px solid var(--graphite);
-    background: var(--wash);
-}
-
+.track-internships .role-dates::before,
 .track-internships .role-dates-arrow,
+.track-internships .role-dates > time:last-of-type::before,
 .track-internships .role-dates > time:last-of-type::after {
     background: var(--graphite);
 }
 
+.track-internships .role-dates > time:first-of-type::before,
 .track-internships .role-dates > time:first-of-type::after {
     background: var(--wash);
 }
@@ -2107,19 +2135,17 @@ main:focus {
         background: GrayText;
     }
 
+    .hscroll .role-dates > time:first-of-type::before,
     .hscroll .role-dates > time:first-of-type::after {
         border-color: CanvasText;
         background: Canvas;
     }
 
+    .hscroll .role-dates > time:last-of-type::before,
     .hscroll .role-dates > time:last-of-type::after,
-    .hscroll .role-dates-arrow {
-        background: CanvasText;
-    }
-
+    .hscroll .role-dates-arrow,
     .track-internships .role-dates::before {
-        border-color: CanvasText;
-        background: Canvas;
+        background: CanvasText;
     }
 
     .filter[aria-pressed='true'],
@@ -2344,6 +2370,7 @@ main:focus {
 
     .hscroll .role-dates::before,
     .hscroll .role-dates::after,
+    .hscroll .role-dates > time::before,
     .hscroll .role-dates > time::after {
         display: none;
     }
