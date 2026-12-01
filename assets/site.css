@@ -2371,9 +2371,7 @@ a.result-title {
 /* A picture beside the text it illustrates (pairPictures in site.js). The
    picture sits at the top of its text; on wide screens it floats right, so
    the text and what follows wrap beside it and then under it, with no gap
-   between paragraphs. Text lines keep their usual length (--measure); the
-   page column is held to about two text measures so the picture sits near
-   the text. On narrow screens and in print it comes before its text. */
+   between paragraphs and no empty band beside text without a picture. On narrow screens and in print it comes before its text. */
 .side-figure > p:has(> img, > a > img) {
     margin-top: 0;
 }
@@ -2383,9 +2381,18 @@ a.result-title {
 }
 
 @media (min-width: 80rem) {
+    /* Text fills the page column, narrowing beside a picture and widening
+       again under it, so no blank band is left beside text that has no
+       picture next to it. The column is held to 1.7 text measures so full
+       lines stay readable. */
     .prose {
         display: flow-root;   /* the last picture stays inside the page */
-        max-width: calc(var(--measure) * 2.15);
+        max-width: calc(var(--measure) * 1.7);
+        line-height: 1.65;
+    }
+
+    .prose > :is(p, ul, ol, h2, h3, h4, blockquote, dl, hr) {
+        max-width: none;
     }
 
     .prose > .side-figure {
