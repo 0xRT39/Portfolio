@@ -2418,6 +2418,24 @@ a.result-title {
     }
 }
 
+/* Pictures drawn on white (markLightArt in site.js) turn dark in dark
+   mode: inverted, then turned back round the colour wheel so greens stay
+   green and reds red. White becomes a near-black just off the page colour,
+   black text becomes light. Light mode and printing show them as they are. */
+:root[data-theme='dark'] img.is-light-art {
+    filter: invert(0.93) hue-rotate(180deg);
+}
+
+:root[data-theme='dark'] .viewer-image.is-light-art {
+    background: #fff;   /* inverted along with the picture */
+}
+
+@media print {
+    :root[data-theme='dark'] img.is-light-art {
+        filter: none;
+    }
+}
+
 /* ---------- The picture viewer ---------- */
 
 .viewer {

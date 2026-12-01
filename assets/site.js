@@ -409,6 +409,8 @@
         detail.body.innerHTML = item.html || '';
         for (const image of detail.body.querySelectorAll('a > img')) image.parentElement.setAttribute('aria-haspopup', 'dialog');   // opens the picture viewer
         pairPictures(detail.body);
+        markLightArt(detail.body);
+        markLightArt(detail.figure);
 
         const previous = list[index - 1];
         const next = list[index + 1];
@@ -1215,6 +1217,50 @@
         if (year) year.textContent = String(new Date().getFullYear());
     }
 
+    // ---------- Pictures follow the theme ----------
+
+    // Diagrams, charts and app screens drawn on white are shown inverted in
+    // dark mode (see img.is-light-art in site.css), so they sit in the page
+    // instead of glaring out of it; light mode shows them as they are.
+    // Photos, game screenshots and pictures that are already dark are left
+    // alone. Which is which is measured from the picture itself: drawn small
+    // onto a canvas, a picture counts as light art when at least 60% of it
+    // is light (measured on the case-study pictures: diagrams and screens
+    // come out at 0.63 to 1, photos and dark screens at 0.58 or less).
+    const LIGHT_ART = 0.6;
+    const lightArt = new Map();   // picture address -> true / false
+
+    function measureLightArt(image) {
+        const key = image.currentSrc || image.src;
+        if (lightArt.has(key)) return lightArt.get(key);
+        let light = false;
+        try {
+            const size = 48;
+            const canvas = document.createElement('canvas');
+            canvas.width = size; canvas.height = size;
+            const context = canvas.getContext('2d', { willReadFrequently: true });
+            context.drawImage(image, 0, 0, size, size);
+            const data = context.getImageData(0, 0, size, size).data;
+            let count = 0;
+            for (let i = 0; i < data.length; i += 4) {
+                if ((data[i] + data[i + 1] + data[i + 2]) / 3 > 200) count += 1;
+            }
+            light = count / (size * size) >= LIGHT_ART;
+        } catch (error) {
+            light = false;   // a picture that can't be read is shown as it is
+        }
+        lightArt.set(key, light);
+        return light;
+    }
+
+    function markLightArt(root) {
+        for (const image of root.querySelectorAll('img')) {
+            const mark = () => image.classList.toggle('is-light-art', measureLightArt(image));
+            if (image.complete && image.naturalWidth) mark();
+            else image.addEventListener('load', mark, { once: true });
+        }
+    }
+
     // ---------- Pictures beside the text they illustrate ----------
 
     // In a case study each picture (with the italic caption under it) is
@@ -1323,6 +1369,7 @@
             if (!image || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             opener = link;
+            picture.classList.toggle('is-light-art', image.classList.contains('is-light-art'));
             picture.src = link.getAttribute('href');
             picture.alt = image.alt;
             const paragraph = link.closest('p');
