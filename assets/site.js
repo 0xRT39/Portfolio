@@ -408,6 +408,7 @@
         // Rendered from this repository's own Markdown by scripts/build.js.
         detail.body.innerHTML = item.html || '';
         for (const image of detail.body.querySelectorAll('a > img')) image.parentElement.setAttribute('aria-haspopup', 'dialog');   // opens the picture viewer
+        pairPictures(detail.body);
 
         const previous = list[index - 1];
         const next = list[index + 1];
@@ -1212,6 +1213,71 @@
     function setupFooter() {
         const year = byId('footer-year');
         if (year) year.textContent = String(new Date().getFullYear());
+    }
+
+    // ---------- Pictures beside the text they illustrate ----------
+
+    // In a case study each picture (with the italic caption under it) is
+    // paired with the text it belongs to: the paragraphs and lists just
+    // before it in the same section, or, when it opens a section, the text
+    // right after it. On wide screens a pair shows the text and the picture
+    // side by side (see .pair in site.css); on narrow screens and in print
+    // it reads as before. Pictures stay full width under the text where
+    // they need the room: long strips and wide diagrams (wider than 2.2:1),
+    // and pictures with no text of their own around them, such as the lead
+    // picture under a project's facts. A picture that follows a paired
+    // picture straight away joins it, under the first one.
+    const PAIR_TEXT = new Set(['P', 'UL', 'OL', 'BLOCKQUOTE', 'DL']);
+
+    function isPicture(node) {
+        return node.matches('p') && node.querySelector(':scope > img, :scope > a > img') !== null && node.textContent.trim() === '';
+    }
+
+    function isCaption(node) {
+        return node.matches('p') && node.children.length === 1 && node.firstElementChild.matches('em')
+            && node.textContent.trim() === node.firstElementChild.textContent.trim();
+    }
+
+    function isPairText(node) {
+        return node && PAIR_TEXT.has(node.tagName) && !isPicture(node) && !node.classList.contains('caption');
+    }
+
+    function pairPictures(body) {
+        for (const picture of [...body.children].filter(isPicture)) {
+            const next = picture.nextElementSibling;
+            const caption = next && isCaption(next) ? next : null;
+            if (caption) caption.classList.add('caption');
+
+            const image = picture.querySelector('img');
+            const w = Number(image.getAttribute('width')), h = Number(image.getAttribute('height'));
+            if (w && h && w / h > 2.2) { picture.classList.add('is-wide'); continue; }
+
+            // A second picture straight after a pair joins that pair, under the first.
+            const previous = picture.previousElementSibling;
+            if (previous && previous.classList.contains('pair')) {
+                const figure = previous.querySelector('.pair-figure');
+                figure.append(picture);
+                if (caption) figure.append(caption);
+                previous.classList.add('is-stacked');
+                continue;
+            }
+
+            const text = [];
+            for (let node = picture.previousElementSibling; isPairText(node); node = node.previousElementSibling) text.unshift(node);
+            if (!text.length) {
+                for (let node = (caption || picture).nextElementSibling; isPairText(node); node = node.nextElementSibling) text.push(node);
+            }
+            if (!text.length) { picture.classList.add('is-wide'); continue; }
+
+            const textBox = el('div', { class: 'pair-text' });
+            const figure = el('div', { class: 'pair-figure' });
+            const pair = el('div', { class: 'pair' }, textBox, figure);
+            const before = text[0].compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_FOLLOWING;
+            (before ? text[0] : picture).before(pair);
+            textBox.append(...text);
+            figure.append(picture);
+            if (caption) figure.append(caption);
+        }
     }
 
     // ---------- Pictures in projects and posts open in a viewer ----------
