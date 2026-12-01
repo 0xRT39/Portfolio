@@ -1218,15 +1218,17 @@
     // ---------- Pictures beside the text they illustrate ----------
 
     // In a case study each picture (with the italic caption under it) is
-    // paired with the text it belongs to: the paragraphs and lists just
-    // before it in the same section, or, when it opens a section, the text
-    // right after it. On wide screens a pair shows the text and the picture
-    // side by side (see .pair in site.css); on narrow screens and in print
-    // it reads as before. Pictures stay full width under the text where
-    // they need the room: long strips and wide diagrams (wider than 2.2:1),
-    // and pictures with no text of their own around them, such as the lead
-    // picture under a project's facts. A picture that follows a paired
-    // picture straight away joins it, under the first one.
+    // set beside the text it belongs to: the paragraphs and lists just
+    // before it in its section, or, when it opens a section, the text right
+    // after it. The picture is moved to the top of that text in a
+    // .side-figure, which floats right on wide screens, so the text (and
+    // whatever follows) wraps beside and then under it, leaving no gap
+    // between paragraphs. On narrow screens and in print it simply comes
+    // before its text. Pictures stay full width where they need the room:
+    // long strips and wide diagrams (wider than 2.2:1), and pictures with no
+    // text of their own around them, such as the lead picture under a
+    // project's facts. A picture that follows a placed picture straight
+    // away joins it, under the first one.
     const PAIR_TEXT = new Set(['P', 'UL', 'OL', 'BLOCKQUOTE', 'DL']);
 
     function isPicture(node) {
@@ -1243,6 +1245,7 @@
     }
 
     function pairPictures(body) {
+        let last = null;   // the .side-figure placed most recently, and what came right after its picture
         for (const picture of [...body.children].filter(isPicture)) {
             const next = picture.nextElementSibling;
             const caption = next && isCaption(next) ? next : null;
@@ -1250,34 +1253,36 @@
 
             const image = picture.querySelector('img');
             const w = Number(image.getAttribute('width')), h = Number(image.getAttribute('height'));
-            if (w && h && w / h > 2.2) { picture.classList.add('is-wide'); continue; }
+            if (w && h && w / h > 2.2) { picture.classList.add('is-wide'); last = null; continue; }
 
-            // A second picture straight after a pair joins that pair, under the first.
-            const previous = picture.previousElementSibling;
-            if (previous && previous.classList.contains('pair')) {
-                const figure = previous.querySelector('.pair-figure');
-                figure.append(picture);
-                if (caption) figure.append(caption);
-                previous.classList.add('is-stacked');
+            // Straight after a placed picture (nothing between): stack under it.
+            if (last && last.after === picture) {
+                last.figure.append(picture);
+                if (caption) last.figure.append(caption);
+                last.figure.classList.add('is-stacked');
+                last.after = nextAfter(picture, caption);
                 continue;
             }
 
             const text = [];
             for (let node = picture.previousElementSibling; isPairText(node); node = node.previousElementSibling) text.unshift(node);
+            const after = nextAfter(picture, caption);
             if (!text.length) {
                 for (let node = (caption || picture).nextElementSibling; isPairText(node); node = node.nextElementSibling) text.push(node);
             }
-            if (!text.length) { picture.classList.add('is-wide'); continue; }
+            if (!text.length) { picture.classList.add('is-wide'); last = null; continue; }
 
-            const textBox = el('div', { class: 'pair-text' });
-            const figure = el('div', { class: 'pair-figure' });
-            const pair = el('div', { class: 'pair' }, textBox, figure);
-            const before = text[0].compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_FOLLOWING;
-            (before ? text[0] : picture).before(pair);
-            textBox.append(...text);
+            const figure = el('div', { class: 'side-figure' });
+            text[0].before(figure);
             figure.append(picture);
             if (caption) figure.append(caption);
+            last = { figure, after };
         }
+    }
+
+    // The element that followed a picture (and its caption) before it moved.
+    function nextAfter(picture, caption) {
+        return (caption || picture).nextElementSibling;
     }
 
     // ---------- Pictures in projects and posts open in a viewer ----------
