@@ -85,9 +85,9 @@ I interviewed 5 beginners about how they thought Live records, then watched them
 
 *The two views beginners have to connect.*
 
-[![Three screens from the clickable Ableton Live prototype: the hint after a silent first Play, the labeled Record to Arrangement button while clips play, and the labeled Back to Arrangement state with a one-click fix.](assets/projects/applied-cognition-research-series/prototype-ableton.webp)](prototypes/ableton-jam-to-song/)
+[![Three screens from the redesigned Ableton Live interface: the hint after a silent first Play, the labeled Record to Arrangement button while clips play, and the labeled Back to Arrangement state with a one-click fix.](assets/projects/applied-cognition-research-series/prototype-ableton.webp)](assets/projects/applied-cognition-research-series/prototype-ableton.webp)
 
-*The redesign, in Live’s own interface. [Try the clickable prototype](prototypes/ableton-jam-to-song/).*
+*The redesign, in Live’s own interface.*
 
 ## 4. Exporting and merging in GIMP 3.0
 
@@ -108,9 +108,9 @@ The redesign made three changes:
 
 *The GIMP 3.0 workspace used in the sessions.*
 
-[![Three screens from the clickable GIMP 3.0 prototype: the File menu with Save a copy as PNG/JPG under Save, the plain PNG options dialog with More options, and the Layers panel menu with Merge all layers and a preview.](assets/projects/applied-cognition-research-series/prototype-gimp.webp)](prototypes/gimp-export-and-merge/)
+[![Three screens from the redesigned GIMP 3.0 interface: the File menu with Save a copy as PNG/JPG under Save, the plain PNG options dialog with More options, and the Layers panel menu with Merge all layers and a preview.](assets/projects/applied-cognition-research-series/prototype-gimp.webp)](assets/projects/applied-cognition-research-series/prototype-gimp.webp)
 
-*The redesign: a plain export path and Merge all layers where people looked for it. [Try the clickable prototype](prototypes/gimp-export-and-merge/).*
+*The redesign: a plain export path and Merge all layers where people looked for it.*
 
 ## 5. Installing and launching a game in the EA app
 
@@ -130,9 +130,9 @@ Six adults went through the flow twice: once in the current app, with a launch e
 
 *The current error and its only recovery path.*
 
-[![Three screens from the clickable EA app prototype: the Install, Verify, Play progress card while installing, the rewritten launch error with Repair, Reinstall and Cancel, and the repair running inside the same card.](assets/projects/applied-cognition-research-series/prototype-ea.webp)](prototypes/ea-install-and-play/)
+[![Three screens from the redesigned EA app interface: the Install, Verify, Play progress card while installing, the rewritten launch error with Repair, Reinstall and Cancel, and the repair running inside the same card.](assets/projects/applied-cognition-research-series/prototype-ea.webp)](assets/projects/applied-cognition-research-series/prototype-ea.webp)
 
-*The redesign: one progress card, and an error that names the fix. [Try the clickable prototype](prototypes/ea-install-and-play/).*
+*The redesign: one progress card, and an error that names the fix.*
 
 ## What tied them together
 
