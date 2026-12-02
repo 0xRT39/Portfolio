@@ -2177,6 +2177,42 @@ a.result-title {
    similar projects and the way on. */
 .detail-page {
     --wide: calc(var(--measure) * 1.8);
+    /* One column for the whole page, centred in the window: as wide as the
+       text column of the sections (1.7 text measures at reading size), so
+       the header, pictures, sections, similar projects and the way on all
+       line up with each other and leave the same space at either side. */
+    --read: clamp(1.0625rem, calc(var(--text-read) * 1.12), 1.375rem);
+    --column: calc(36 * 1.7 * var(--read));
+    max-width: calc(var(--column) + 2 * var(--frame));
+    margin-inline: auto;
+}
+
+/* Pictures, their captions and text set narrower than the column sit in
+   its middle. */
+.detail-figure img,
+.detail-image,
+.detail-page .prose img {
+    margin-inline: auto;
+}
+
+.detail-figure,
+.detail-page .prose p:has(> img, > a > img) {
+    text-align: center;   /* a picture inside a link, too */
+}
+
+.detail-figure .caption,
+.detail-page .prose > p:has(> img, > a > img) + p:has(> em:only-child),
+.detail-page .prose .caption {
+    margin-inline: auto;
+    text-align: center;
+}
+
+.detail-page .prose > :is(p, ul, ol, h2, h3, h4, blockquote, dl, hr, table, pre) {
+    margin-inline: auto;
+}
+
+.detail-page .related-list {
+    margin-inline: auto;
 }
 
 .detail-hero {
