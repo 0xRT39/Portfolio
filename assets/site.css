@@ -115,8 +115,11 @@
        the window-wide section, so --frame works as padding on any block that
        spans the window. */
     --gutter: clamp(1.25rem, 5vw, 2rem);
-    --frame-edge: max(var(--gutter), min(4%, 4rem));
-    --frame: calc(var(--frame-edge) + clamp(0px, var(--frame-edge) - var(--gutter), 2rem));
+    /* The page's side padding, the same everywhere: narrow, so content
+       uses the width of the window (20px on phones, 3% of the width on
+       wider screens, 56px at most). */
+    --frame-edge: clamp(1.25rem, 3vw, 3.5rem);
+    --frame: var(--frame-edge);
     --measure: 36em;                    /* longest comfortable line for reading text */
     --label-col: 16rem;
     --header-h: 4.25rem;
@@ -692,7 +695,7 @@ main:focus {
 
 .hero-summary {
     margin-inline: auto;
-    max-width: 32em;
+    max-width: 42em;
     font-family: var(--serif);
     font-size: var(--text-lede);
     line-height: 1.45;
@@ -771,17 +774,15 @@ main:focus {
 /* ---------- About ---------- */
 
 /* The statement and the measured results side by side, so the section
-   uses the full width; stacked on narrower screens. The statement keeps a
-   comfortable line length however wide the window. */
+   uses the full width; stacked on narrower screens. */
 .about-body {
     display: grid;
-    grid-template-columns: minmax(0, min(43%, calc(var(--text-lede) * 30))) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     column-gap: clamp(2.5rem, 5vw, 6rem);
     align-items: start;
 }
 
 .statement {
-    max-width: 30em;
     font-family: var(--serif);
     font-size: var(--text-lede);
     line-height: 1.5;
@@ -1227,13 +1228,13 @@ main:focus {
     text-transform: uppercase;
 }
 
-/* The row is wider than the page column. It stops a clear margin short of
-   each window edge (edge), and its cards come to rest a little further in
-   (pad), which leaves room for the fades. Both are measured from the window
-   edge; on phones the row lines up with the page margins. */
+/* The row is a little wider than the page column. It stops short of each
+   window edge (edge), and its cards come to rest on the page's side padding
+   (edge + pad), which leaves room for the fades. On phones the row lines up
+   with the page margins. */
 .hscroll-view {
-    --row-edge: max(var(--gutter), min(4cqi, 4rem));
-    --row-pad: clamp(0px, var(--row-edge) - var(--gutter), 2rem);
+    --row-pad: clamp(0px, var(--frame) - 1.25rem, 1.5rem);
+    --row-edge: calc(var(--frame) - var(--row-pad));   /* cards rest on the page's side padding */
     --row-room: calc(100cqi - 2 * (var(--row-edge) + var(--row-pad)));   /* where the cards rest */
     --fade-before: 0px;
     --fade-after: 0px;
@@ -2114,7 +2115,6 @@ a.result-title {
 }
 
 .form-hint {
-    max-width: 60ch;
     margin-top: 0.5rem;
     color: var(--graphite);
 }
@@ -2176,19 +2176,26 @@ a.result-title {
    Tools, Discipline); the lead picture across the page; the sections; then
    the way on. */
 .detail-page {
-    --wide: calc(var(--measure) * 1.8);
-    /* One column for the whole page, centred in the window: as wide as the
-       text column of the sections (1.7 text measures at reading size), so
-       the header, pictures, sections, and the way on all
-       line up with each other and leave the same space at either side. */
-    --read: clamp(1.0625rem, calc(var(--text-read) * 1.12), 1.375rem);
-    --column: calc(36 * 1.7 * var(--read));
-    max-width: calc(var(--column) + 2 * var(--frame));
-    margin-inline: auto;
+    /* Pictures may use the whole width of the page, up to their own size. */
+    --wide: 100%;
 }
 
-/* Pictures, their captions and text set narrower than the column sit in
-   its middle. */
+/* Landscape pictures across the page fill its width (markFillPictures). */
+.detail-figure img.fill,
+.detail-page .prose > p > img.fill,
+.detail-page .prose > p > a > img.fill,
+.detail-page .prose > .side-figure.is-across img.fill {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+}
+
+.detail-page .prose > p > a:has(> img.fill),
+.detail-page .prose > .side-figure.is-across a:has(> img.fill) {
+    display: block;
+}
+
+/* Pictures narrower than the page, and their captions, sit in its middle. */
 .detail-figure img,
 .detail-image,
 .detail-page .prose img {
@@ -2205,10 +2212,6 @@ a.result-title {
 .detail-page .prose .caption {
     margin-inline: auto;
     text-align: center;
-}
-
-.detail-page .prose > :is(p, ul, ol, h2, h3, h4, blockquote, dl, hr, table, pre) {
-    margin-inline: auto;
 }
 
 .detail-hero {
@@ -2228,9 +2231,6 @@ a.result-title {
     line-height: 1.6;
 }
 
-.detail-intro-text > * {
-    max-width: var(--measure);
-}
 
 .detail-intro-text > * + * {
     margin-top: 1rem;
@@ -2335,7 +2335,6 @@ a.result-title {
 }
 
 .detail-subtitle {
-    max-width: var(--measure);
     margin-top: 0.75rem;
     color: var(--graphite);
     font-family: var(--serif);
@@ -2370,15 +2369,13 @@ a.result-title {
     border: 1px solid var(--rule);
 }
 
-/* Case studies and posts: the serif at reading size. Text keeps a
-   comfortable line length; pictures, tables and code may use the full
-   width of the column. */
+/* Case studies and posts: the serif at reading size, across the full
+   width of the page like every other section; pictures, tables and code
+   too, up to their own size. */
 .prose {
     /* Long reading is set a step larger than the rest of the page (17px
-       to 22px). Text stops at --measure; pictures and tables at --wide,
-       about 1.8 text lines across, so they sit with the text instead of
-       filling a very wide screen. */
-    --wide: calc(var(--measure) * 1.8);
+       to 22px). */
+    --wide: 100%;
     margin-top: 2rem;
     color: var(--graphite);
     font-family: var(--serif);
@@ -2390,10 +2387,6 @@ a.result-title {
 
 
 .prose > :is(p, ul, ol, h2, h3, h4, blockquote, dl, hr) {
-    max-width: var(--measure);
-}
-
-.prose > p:has(> img, > a > img) {
     max-width: none;
 }
 
@@ -2497,16 +2490,10 @@ a.result-title {
 @media (min-width: 80rem) {
     /* Text fills the page column, narrowing beside a picture and widening
        again under it, so no blank band is left beside text that has no
-       picture next to it. The column is held to 1.7 text measures so full
-       lines stay readable. */
+       picture next to it. */
     .prose {
         display: flow-root;   /* the last picture stays inside the page */
-        max-width: calc(var(--measure) * 1.7);
         line-height: 1.65;
-    }
-
-    .prose > :is(p, ul, ol, h2, h3, h4, blockquote, dl, hr) {
-        max-width: none;
     }
 
     .prose > .side-figure {
@@ -2514,7 +2501,7 @@ a.result-title {
         z-index: 1;   /* above list items beside it, so the picture can be clicked */
         float: right;
         clear: right;
-        width: min(52%, calc(var(--measure) * 1.05));
+        width: 48%;
         margin: 0.35rem 0 1.5rem clamp(1.75rem, 2.5vw, 3rem);
     }
 

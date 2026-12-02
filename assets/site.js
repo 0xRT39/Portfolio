@@ -459,6 +459,7 @@
         }
 
         for (const image of detailView.querySelectorAll('#detail-figure a > img, #detail-body a > img')) image.parentElement.setAttribute('aria-haspopup', 'dialog');   // opens the picture viewer
+        markFillPictures(detailView);
         pairPictures(detail.body);
         // Measured once the page is showing, again when it has settled, and as
         // each picture arrives.
@@ -1348,6 +1349,16 @@
         return node && PAIR_TEXT.has(node.tagName) && !isPicture(node) && !node.classList.contains('caption');
     }
 
+    // Landscape pictures (1.3:1 or wider) with enough pixels fill the page's
+    // width when they sit across it, so no empty band is left at either side.
+    // Squarer and smaller pictures keep their own size.
+    function markFillPictures(root) {
+        for (const image of root.querySelectorAll('#detail-figure img, #detail-body img')) {
+            const w = Number(image.getAttribute('width')) || image.naturalWidth, h = Number(image.getAttribute('height')) || image.naturalHeight;
+            image.classList.toggle('fill', Boolean(w && h && w / h >= FILL_RATIO && w >= 1000));
+        }
+    }
+
     function isWidePicture(picture) {
         const image = picture.querySelector('img');
         const w = Number(image.getAttribute('width')), h = Number(image.getAttribute('height'));
@@ -1424,13 +1435,17 @@
         return (caption || picture).nextElementSibling;
     }
 
-    // A picture beside text never runs past the end of its own section: if it
-    // would, it narrows (down to 34% of the column) until it ends with its
-    // text, so pictures don't drift into the next section or leave a blank
-    // patch beside them. A picture that would have to go smaller than that
-    // sits across the column above its text instead. Re-measured when the
-    // window or the font changes.
+    // A picture beside text tries to end with its own section: if it would
+    // run past it, it narrows (down to 34% of the column) until it ends with
+    // its text. If it would have to go smaller than that, a landscape picture
+    // sits across the column above its text at the full width, and a squarer
+    // one stays beside the text, which carries on into the next section,
+    // narrowing (down to 22%) to end before the next picture, so no empty
+    // band opens up either way. Re-measured when
+    // the window or the font changes.
     const SIDE_MIN = 0.34;
+    const SIDE_FLOOR = 0.22;
+    const FILL_RATIO = 1.3;
 
     function sectionEnd(figure) {
         let last = null;
@@ -1441,26 +1456,55 @@
         return last;
     }
 
+    // The last block of text a picture could sit beside if it carries on
+    // past its own section: everything up to the next picture, row or table.
+    function flowEnd(figure) {
+        let last = null;
+        for (let node = figure.nextElementSibling; node; node = node.nextElementSibling) {
+            if (node.matches('hr, .side-figure, .picture-row, .table-scroll, table') || isPicture(node)) break;
+            last = node;
+        }
+        return last;
+    }
+
     function fitSideFigures(body) {
         const figures = [...body.querySelectorAll(':scope > .side-figure')];
         for (const figure of figures) { figure.style.width = ''; figure.classList.remove('is-across'); }
         for (const figure of figures) {
             if (getComputedStyle(figure).float === 'none') continue;
-            const last = sectionEnd(figure);
-            if (!last) { figure.classList.add('is-across'); continue; }
-            const fits = () => figure.getBoundingClientRect().bottom <= last.getBoundingClientRect().bottom + 2;
-            if (fits()) continue;
             const column = body.getBoundingClientRect().width;
-            let high = figure.getBoundingClientRect().width;
-            let low = column * SIDE_MIN;
-            figure.style.width = `${low}px`;
-            if (!fits()) { figure.style.width = ''; figure.classList.add('is-across'); continue; }
-            for (let step = 0; step < 7; step += 1) {
-                const mid = (low + high) / 2;
-                figure.style.width = `${mid}px`;
-                if (fits()) low = mid; else high = mid;
+            const image = figure.querySelector('img');
+            const landscape = Boolean(image && image.classList.contains('fill'));
+            const across = () => { figure.style.width = ''; figure.classList.add('is-across'); };
+            // The widest width, between low and high, at which the picture ends
+            // no lower than the end of `last`; null when even low is too tall.
+            const widest = (last, low, high) => {
+                const fits = () => figure.getBoundingClientRect().bottom <= last.getBoundingClientRect().bottom + 2;
+                figure.style.width = `${high}px`;
+                if (fits()) return high;
+                figure.style.width = `${low}px`;
+                if (!fits()) return null;
+                for (let step = 0; step < 7; step += 1) {
+                    const mid = (low + high) / 2;
+                    figure.style.width = `${mid}px`;
+                    if (fits()) low = mid; else high = mid;
+                }
+                return Math.floor(low);
+            };
+            const full = figure.getBoundingClientRect().width;
+            const own = sectionEnd(figure);
+            let width = own ? widest(own, column * SIDE_MIN, full) : null;
+            if (width === full) { figure.style.width = ''; continue; }
+            if (width === null && !landscape) {
+                // A squarer or tall picture would leave wide empty bands beside
+                // it across the page, so it stays beside the text, which may
+                // carry on into the next section, narrowing (down to 22%) so it
+                // ends before the next picture or row.
+                const further = flowEnd(figure);
+                if (further) width = widest(further, column * SIDE_FLOOR, Math.min(full, column * SIDE_MIN));
             }
-            figure.style.width = `${Math.floor(low)}px`;
+            if (width === null) across();
+            else figure.style.width = `${width}px`;
         }
     }
 
