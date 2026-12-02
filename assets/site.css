@@ -2170,18 +2170,191 @@ a.result-title {
     border-top: 0;
 }
 
-/* A project or post: the way back and the facts in a column at the left,
-   the page itself across the rest of the frame. */
-.detail-grid {
-    display: grid;
-    grid-template-columns: var(--label-col) minmax(0, 1fr);
-    column-gap: clamp(2.5rem, 5vw, 5rem);
+/* A project or post. Every one follows the same frame: the way back; a
+   header with the title and subtitle at the left and the opening
+   paragraphs at the right, above a strip of facts (Role, Team, Timeline,
+   Tools, Discipline); the lead picture across the page; the sections; then
+   similar projects and the way on. */
+.detail-page {
+    --wide: calc(var(--measure) * 1.8);
 }
 
-.detail-aside {
-    position: sticky;
-    top: calc(var(--header-h) + 2rem);
-    align-self: start;
+.detail-hero {
+    margin-top: clamp(1.25rem, 2.5vw, 2.25rem);
+    padding-bottom: clamp(1.75rem, 3vw, 2.75rem);
+    border-bottom: 1px solid var(--rule);
+}
+
+.detail-intro {
+    margin-top: 1.75rem;
+}
+
+.detail-intro-text {
+    color: var(--graphite);
+    font-family: var(--serif);
+    font-size: clamp(1.0625rem, calc(var(--text-read) * 1.12), 1.375rem);
+    line-height: 1.6;
+}
+
+.detail-intro-text > * {
+    max-width: var(--measure);
+}
+
+.detail-intro-text > * + * {
+    margin-top: 1rem;
+}
+
+/* The facts strip: each fact a small label over its value, side by side. */
+.detail-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+    gap: 1.25rem 2rem;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: var(--text-small);
+    line-height: 1.5;
+}
+
+.detail-intro-text[hidden] + .detail-facts {
+    margin-top: 0;
+}
+
+.detail-facts dt {
+    margin-bottom: 0.3rem;
+    color: var(--graphite);
+}
+
+.detail-facts dd {
+    color: var(--ink);
+}
+
+@media (min-width: 64rem) {
+    .detail-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        column-gap: clamp(2.5rem, 5vw, 6rem);
+        align-items: start;
+    }
+
+    .detail-intro {
+        margin-top: 0.4rem;
+    }
+}
+
+/* Similar projects: two cards at the end, picture over title, summary and
+   a View project link. */
+.related {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(1.75rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--rule);
+}
+
+.related-title {
+    font-size: var(--text-h3);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.related-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    max-width: 64rem;
+    margin-top: 1.5rem;
+}
+
+.related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.related-picture {
+    display: block;
+    text-decoration: none;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 0.4rem;
+    border: 1px solid var(--rule);
+    background: var(--wash);
+}
+
+.related-picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.related-placeholder {
+    display: flex;
+    text-decoration: none;
+    align-items: flex-end;
+    height: 100%;
+    padding: 1.25rem;
+    color: var(--graphite);
+    font-family: var(--serif);
+    font-size: var(--text-h3);
+    line-height: 1.15;
+}
+
+.related-card:hover .related-picture {
+    border-color: var(--ink);
+}
+
+.related-name {
+    font-size: calc(var(--text-h3) * 0.8);
+    line-height: 1.2;
+}
+
+.related-name a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.related-name a:hover {
+    text-decoration: underline;
+}
+
+.related-summary {
+    color: var(--graphite);
+    font-family: var(--serif);
+    font-size: var(--text-read);
+    line-height: 1.45;
+}
+
+.related-view {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: flex-start;
+    margin-top: 0.4rem;
+}
+
+/* Pictures that come one after another: side by side across the page,
+   each with its caption under it. */
+.prose > .picture-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: 1.5rem clamp(1rem, 2vw, 1.75rem);
+    align-items: start;
+    clear: both;
+    margin-top: 2rem;
+}
+
+.picture-row-item > p:has(> img, > a > img) {
+    margin: 0;
+}
+
+.picture-row-item img {
+    max-width: 100%;
+    max-height: calc(100vh - var(--header-h) - 9rem);
+}
+
+.picture-row-item .caption {
+    max-width: none;
 }
 
 .back-link {
@@ -2239,14 +2412,15 @@ a.result-title {
 }
 
 .detail-figure {
-    margin-top: 2.5rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
     font-size: clamp(1.0625rem, calc(var(--text-read) * 1.12), 1.375rem);   /* --wide measured as in the text */
 }
 
 /* Never stretched beyond its own size, so small images stay sharp, and
    never taller than the window (less the header and a caption), so a
    picture can always be seen whole; nor wider than --wide. */
-.detail-image {
+.detail-image,
+.detail-figure img {
     display: block;
     max-width: min(100%, var(--wide));
     max-height: calc(100vh - var(--header-h) - 7rem);
@@ -2272,9 +2446,7 @@ a.result-title {
     overflow-wrap: break-word;
 }
 
-.detail-main {
-    --wide: calc(var(--measure) * 1.8);
-}
+
 
 .prose > :is(p, ul, ol, h2, h3, h4, blockquote, dl, hr) {
     max-width: var(--measure);
@@ -2359,6 +2531,7 @@ a.result-title {
 /* The line in italics right under a picture is its caption: smaller, in
    the secondary colour, close to the picture. */
 .prose .caption,
+.detail-figure .caption,
 .prose > p:has(> img, > a > img) + p:has(> em:only-child) {
     max-width: min(100%, calc(var(--wide) / 0.85));   /* as wide as the picture, in its own smaller type */
     margin-top: 0.75rem;
@@ -2396,10 +2569,20 @@ a.result-title {
     }
 
     .prose > .side-figure {
+        position: relative;
+        z-index: 1;   /* above list items beside it, so the picture can be clicked */
         float: right;
         clear: right;
         width: min(52%, calc(var(--measure) * 1.05));
         margin: 0.35rem 0 1.5rem clamp(1.75rem, 2.5vw, 3rem);
+    }
+
+    /* Too tall for its own text even at its narrowest (fitSideFigures):
+       across the column above the text instead. */
+    .prose > .side-figure.is-across {
+        float: none;
+        width: auto;
+        margin: 2rem 0 1.5rem;
     }
 
     /* The first thing beside the picture starts level with it. */
@@ -2647,28 +2830,6 @@ a.result-title {
     text-underline-offset: 0.18em;
 }
 
-@media (max-width: 56rem) {
-    .detail-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .detail-aside {
-        position: static;
-        margin-bottom: 2rem;
-    }
-
-    .meta-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem 2rem;
-        margin-top: 1rem;
-    }
-
-    .meta-list dd {
-        margin-bottom: 0;
-    }
-}
-
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -2885,6 +3046,7 @@ a.result-title {
     .filters,
     .sort,
     .contact-form,
+    .related,
     .back-link,
     .like,
     .pager {
@@ -2907,15 +3069,14 @@ a.result-title {
         font-size: var(--text-base);
     }
 
-    .detail-grid,
+    .detail-hero,
     .about-body,
     .contact-body {
         display: block;
     }
 
     .section-title,
-    .section-head,
-    .detail-aside {
+    .section-head {
         position: static;
         margin-bottom: 0.6rem;
     }

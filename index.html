@@ -40,9 +40,9 @@
             });
         }
     </script>
-    <link rel="stylesheet" href="assets/site.css?v=32ca057152">
-    <script src="content/site-content.js?v=82dc9322b8" defer></script>
-    <script src="assets/site.js?v=89205c884f" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=5aba0901b3">
+    <script src="content/site-content.js?v=8ecd2ddb95" defer></script>
+    <script src="assets/site.js?v=2fb8aefd8a" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -551,27 +551,33 @@
 
         <!-- A single project or blog post. Filled in by assets/site.js. -->
         <article id="detail-view" class="section detail" aria-labelledby="detail-title" hidden>
-            <div class="wrap detail-grid">
-                <div class="detail-aside">
-                    <a id="detail-back" class="back-link" href="#projects">
-                        <svg class="icon icon-left" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 3.5 3 8l4.5 4.5M3.5 8H13"/></svg>
-                        <span id="detail-back-label">All projects</span>
-                    </a>
-                    <dl id="detail-meta" class="meta-list"></dl>
-                </div>
-                <div class="detail-main">
-                    <h1 id="detail-title" class="detail-title" tabindex="-1">Project</h1>
-                    <p id="detail-subtitle" class="detail-subtitle" hidden></p>
-                    <p id="detail-summary" class="lede" hidden></p>
-                    <div id="detail-figure" class="detail-figure" hidden></div>
-                    <div id="detail-body" class="prose"></div>
-                    <div id="detail-like" class="like" hidden>
-                        <button type="button" id="like-button" class="btn" aria-pressed="false">Like</button>
-                        <span id="like-count" class="like-count"></span>
-                        <span id="like-status" class="visually-hidden" role="status"></span>
+            <div class="wrap detail-page">
+                <a id="detail-back" class="back-link" href="#projects">
+                    <svg class="icon icon-left" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 3.5 3 8l4.5 4.5M3.5 8H13"/></svg>
+                    <span id="detail-back-label">All projects</span>
+                </a>
+                <header class="detail-hero">
+                    <div class="detail-heading">
+                        <h1 id="detail-title" class="detail-title" tabindex="-1">Project</h1>
+                        <p id="detail-subtitle" class="detail-subtitle" hidden></p>
                     </div>
-                    <nav id="detail-pager" class="pager" aria-label="More to read" hidden></nav>
+                    <div class="detail-intro">
+                        <div id="detail-summary" class="detail-intro-text" hidden></div>
+                        <dl id="detail-meta" class="detail-facts"></dl>
+                    </div>
+                </header>
+                <div id="detail-figure" class="detail-figure" hidden></div>
+                <div id="detail-body" class="prose"></div>
+                <div id="detail-like" class="like" hidden>
+                    <button type="button" id="like-button" class="btn" aria-pressed="false">Like</button>
+                    <span id="like-count" class="like-count"></span>
+                    <span id="like-status" class="visually-hidden" role="status"></span>
                 </div>
+                <section id="detail-related" class="related" aria-labelledby="related-title" hidden>
+                    <h2 id="related-title" class="related-title">Similar projects</h2>
+                    <ul id="related-list" class="related-list" role="list"></ul>
+                </section>
+                <nav id="detail-pager" class="pager" aria-label="More to read" hidden></nav>
             </div>
         </article>
     </main>

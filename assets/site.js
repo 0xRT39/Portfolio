@@ -317,6 +317,8 @@
         summary: byId('detail-summary'),
         figure: byId('detail-figure'),
         body: byId('detail-body'),
+        related: byId('detail-related'),
+        relatedList: byId('related-list'),
         pager: byId('detail-pager')
     };
     const baseTitle = document.title;
@@ -346,6 +348,81 @@
         detail.meta.append(el('div', null, el('dt', null, label), el('dd', null, ...value)));
     }
 
+    // Every project page follows the same frame, whatever its Markdown holds:
+    // title and subtitle; the opening paragraphs beside them with a strip of
+    // facts (Role, Team, Timeline, Tools, Discipline, from the case study's
+    // facts table and the project's dates and tags); the lead picture across
+    // the page; the sections; then similar projects and the way on.
+    const FACT_LABELS = { role: 'Role', team: 'Team', when: 'Timeline', timeline: 'Timeline', tools: 'Tools' };
+
+    // Takes the opening paragraphs, the facts table and the lead picture out
+    // of a rendered case study, so they can sit in the page's own places.
+    function liftIntro(body) {
+        const intro = [];
+        while (body.firstElementChild && body.firstElementChild.matches('p, ul, ol') && !isPicture(body.firstElementChild)) {
+            intro.push(body.firstElementChild);
+            body.firstElementChild.remove();
+        }
+        const facts = [];
+        const first = body.firstElementChild;
+        const table = first && (first.matches('table') ? first : first.querySelector(':scope > table'));
+        const heads = table ? [...table.querySelectorAll('thead th')].map(th => th.textContent.trim().toLowerCase()) : [];
+        if (table && heads.length && heads.every(h => FACT_LABELS[h])) {
+            const cells = [...table.querySelectorAll('tbody tr:first-child td')];
+            heads.forEach((h, i) => { if (cells[i]) facts.push([FACT_LABELS[h], cells[i].textContent.trim()]); });
+            first.remove();
+        }
+        let lead = null;
+        const next = body.firstElementChild;
+        if (next && isPicture(next)) {
+            const caption = next.nextElementSibling && isCaption(next.nextElementSibling) ? next.nextElementSibling : null;
+            if (caption) caption.classList.add('caption');
+            lead = [next, caption].filter(Boolean);
+            lead.forEach(node => node.remove());
+        }
+        return { intro, facts, lead };
+    }
+
+    // Projects that share a discipline with this one, those with pictures
+    // first (they show better), then the most disciplines shared, then the
+    // nearest in the list.
+    // When too few share a discipline, the nearest others fill in.
+    function similarProjects(item, count = 2) {
+        const tags = new Set(item.tags || []);
+        const list = LISTS.project;
+        const at = list.indexOf(item);
+        return list
+            .filter(other => other !== item)
+            .map(other => ({
+                other,
+                shared: (other.tags || []).filter(tag => tags.has(tag)).length,
+                picture: /<img\b/.test(other.html || '') ? 1 : 0,
+                distance: Math.abs(list.indexOf(other) - at)
+            }))
+            .sort((a, b) => Math.sign(b.shared) - Math.sign(a.shared) || b.picture - a.picture || b.shared - a.shared || a.distance - b.distance)
+            .slice(0, count)
+            .map(entry => entry.other);
+    }
+
+    function firstPicture(item) {
+        const match = /<img\b[^>]*\bsrc="([^"]+)"[^>]*>/.exec(item.html || '');
+        if (!match) return null;
+        const alt = /\balt="([^"]*)"/.exec(match[0]);
+        return { src: match[1], alt: alt ? alt[1] : '' };
+    }
+
+    function relatedCard(item) {
+        const picture = firstPicture(item);
+        const href = `#project-${item.slug}`;
+        const image = el('img', { src: picture ? picture.src : '', alt: '', loading: 'lazy', decoding: 'async' });
+        return el('li', { class: 'related-card' },
+            el('a', { class: 'related-picture', href, tabindex: '-1', 'aria-hidden': 'true' },
+                picture ? image : el('span', { class: 'related-placeholder' }, item.title)),
+            el('h3', { class: 'related-name' }, el('a', { href }, item.title)),
+            el('p', { class: 'related-summary' }, item.summary || item.subtitle || ''),
+            el('a', { class: 'btn related-view', href, 'aria-hidden': 'true', tabindex: '-1' }, 'View project', icon('right')));
+    }
+
     function pagerLink(type, item, direction) {
         const label = `${direction === 'prev' ? 'Previous' : 'Next'} ${WORDS[type].one}`;
         return el('a', { class: `pager-${direction}`, href: `#${type}-${item.slug}` },
@@ -365,6 +442,10 @@
         detail.pager.hidden = true;
         fill(detail.figure);
         detail.figure.hidden = true;
+        fill(detail.summary);
+        detail.summary.hidden = true;
+        fill(detail.relatedList);
+        detail.related.hidden = true;
         hideLike();
 
         // With no posts the Blog section is hidden, so "back" goes to the top instead.
@@ -376,7 +457,6 @@
             const name = words.one.charAt(0).toUpperCase() + words.one.slice(1);
             detail.title.textContent = `${name} not found`;
             setText(detail.subtitle, '');
-            setText(detail.summary, '');
             fill(detail.body, el('p', null,
                 content
                     ? `This address does not match a ${words.one} on this site. It may have been renamed or removed.`
@@ -386,11 +466,25 @@
         }
 
         detail.title.textContent = item.title;
-        setText(detail.subtitle, item.subtitle);
-        setText(detail.summary, type === 'project' ? item.summary : '');
 
-        if (type === 'project' && item.dates) {
-            addMeta('Timeline', el('span', { 'aria-hidden': 'true' }, item.dates.label), hiddenText(item.dates.spoken));
+        // Rendered from this repository's own Markdown by scripts/build.js.
+        detail.body.innerHTML = item.html || '';
+        const { intro, facts, lead } = type === 'project' ? liftIntro(detail.body) : { intro: [], facts: [], lead: null };
+
+        // Title and subtitle at the left (a project without a subtitle uses its
+        // summary there); the opening paragraphs at the right, or the summary
+        // when the page has none of its own.
+        const subtitle = item.subtitle || (type === 'project' ? item.summary : '');
+        setText(detail.subtitle, subtitle);
+        if (intro.length) detail.summary.append(...intro);
+        else if (type === 'project' && item.summary && item.summary !== subtitle) detail.summary.append(el('p', null, item.summary));
+        detail.summary.hidden = !detail.summary.childElementCount;
+
+        if (type === 'project') {
+            for (const [label, value] of facts) addMeta(label, value);
+            if (item.dates && !facts.some(([label]) => label === 'Timeline')) {
+                addMeta('Timeline', el('span', { 'aria-hidden': 'true' }, item.dates.label), hiddenText(item.dates.spoken));
+            }
         }
         if (type === 'post' && item.date) {
             addMeta('Published', el('time', { datetime: item.date.iso }, item.date.label));
@@ -400,17 +494,34 @@
             addMeta(type === 'project' ? 'Discipline' : 'Topics', item.tags.join(', '));
         }
 
-        if (item.image) {
+        if (lead) {
+            detail.figure.append(...lead);
+            detail.figure.hidden = false;
+        } else if (item.image) {   // a cover picture named in the frontmatter
             detail.figure.append(el('img', { class: 'detail-image', src: item.image, alt: item.imageAlt || '' }));
             detail.figure.hidden = false;
         }
 
-        // Rendered from this repository's own Markdown by scripts/build.js.
-        detail.body.innerHTML = item.html || '';
-        for (const image of detail.body.querySelectorAll('a > img')) image.parentElement.setAttribute('aria-haspopup', 'dialog');   // opens the picture viewer
+        for (const image of detailView.querySelectorAll('#detail-figure a > img, #detail-body a > img')) image.parentElement.setAttribute('aria-haspopup', 'dialog');   // opens the picture viewer
         pairPictures(detail.body);
+        // Measured once the page is showing, again when it has settled, and as
+        // each picture arrives.
+        requestAnimationFrame(() => fitSideFigures(detail.body));
+        refitSideFigures();
+        for (const image of detail.body.querySelectorAll('img')) {
+            if (!image.complete) image.addEventListener('load', refitSideFigures, { once: true });
+        }
         markLightArt(detail.body);
         markLightArt(detail.figure);
+
+        if (type === 'project') {
+            const similar = similarProjects(item);
+            if (similar.length) {
+                detail.relatedList.append(...similar.map(relatedCard));
+                detail.related.hidden = false;
+                markLightArt(detail.relatedList);
+            }
+        }
 
         const previous = list[index - 1];
         const next = list[index + 1];
@@ -1290,7 +1401,42 @@
         return node && PAIR_TEXT.has(node.tagName) && !isPicture(node) && !node.classList.contains('caption');
     }
 
+    function isWidePicture(picture) {
+        const image = picture.querySelector('img');
+        const w = Number(image.getAttribute('width')), h = Number(image.getAttribute('height'));
+        return Boolean(w && h && w / h > 2.2);
+    }
+
+    // Pictures that follow one another with no text between them (each with
+    // its caption) sit side by side in one row across the page, each with its
+    // caption under it, instead of one under the other.
+    function rowPictures(body) {
+        let run = [];
+        const flush = () => {
+            if (run.length >= 2) {
+                const row = el('div', { class: 'picture-row', style: `--count: ${run.length}` });
+                run[0][0].before(row);
+                for (const [picture, caption] of run) {
+                    if (caption) caption.classList.add('caption');
+                    row.append(el('div', { class: 'picture-row-item' }, picture, caption));
+                }
+            }
+            run = [];
+        };
+        for (const node of [...body.children]) {
+            if (run.length && run[run.length - 1][1] === node) continue;   // the caption of the picture just taken
+            if (isPicture(node) && !isWidePicture(node)) {
+                const next = node.nextElementSibling;
+                run.push([node, next && isCaption(next) ? next : null]);
+            } else {
+                flush();
+            }
+        }
+        flush();
+    }
+
     function pairPictures(body) {
+        rowPictures(body);
         let last = null;   // the .side-figure placed most recently, and what came right after its picture
         for (const picture of [...body.children].filter(isPicture)) {
             const next = picture.nextElementSibling;
@@ -1331,6 +1477,57 @@
         return (caption || picture).nextElementSibling;
     }
 
+    // A picture beside text never runs past the end of its own section: if it
+    // would, it narrows (down to 34% of the column) until it ends with its
+    // text, so pictures don't drift into the next section or leave a blank
+    // patch beside them. A picture that would have to go smaller than that
+    // sits across the column above its text instead. Re-measured when the
+    // window or the font changes.
+    const SIDE_MIN = 0.34;
+
+    function sectionEnd(figure) {
+        let last = null;
+        for (let node = figure.nextElementSibling; node; node = node.nextElementSibling) {
+            if (node.matches('h2, h3, h4, hr, .side-figure, .picture-row, .table-scroll, table') || isPicture(node)) break;
+            last = node;
+        }
+        return last;
+    }
+
+    function fitSideFigures(body) {
+        const figures = [...body.querySelectorAll(':scope > .side-figure')];
+        for (const figure of figures) { figure.style.width = ''; figure.classList.remove('is-across'); }
+        for (const figure of figures) {
+            if (getComputedStyle(figure).float === 'none') continue;
+            const last = sectionEnd(figure);
+            if (!last) { figure.classList.add('is-across'); continue; }
+            const fits = () => figure.getBoundingClientRect().bottom <= last.getBoundingClientRect().bottom + 2;
+            if (fits()) continue;
+            const column = body.getBoundingClientRect().width;
+            let high = figure.getBoundingClientRect().width;
+            let low = column * SIDE_MIN;
+            figure.style.width = `${low}px`;
+            if (!fits()) { figure.style.width = ''; figure.classList.add('is-across'); continue; }
+            for (let step = 0; step < 7; step += 1) {
+                const mid = (low + high) / 2;
+                figure.style.width = `${mid}px`;
+                if (fits()) low = mid; else high = mid;
+            }
+            figure.style.width = `${Math.floor(low)}px`;
+        }
+    }
+
+    let fitTimer = 0;
+    function refitSideFigures() {
+        clearTimeout(fitTimer);
+        fitTimer = setTimeout(() => {
+            const body = byId('detail-body');
+            if (body && !byId('detail-view').hidden) fitSideFigures(body);
+        }, 120);
+    }
+    window.addEventListener('resize', refitSideFigures);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refitSideFigures);
+
     // ---------- Pictures in projects and posts open in a viewer ----------
 
     // Case-study pictures link to their full-size file. A plain click opens
@@ -1340,7 +1537,7 @@
     // Opening the link in a new tab (Ctrl, Cmd, Shift or middle click) works
     // as before.
     function setupImageViewer() {
-        const body = byId('detail-body');
+        const body = byId('detail-view');
         if (!body || typeof HTMLDialogElement !== 'function') return;
 
         const picture = el('img', { class: 'viewer-image', alt: '' });
@@ -1364,7 +1561,7 @@
 
         body.addEventListener('click', event => {
             const link = event.target.closest('a');
-            if (!link || !body.contains(link)) return;
+            if (!link || !link.closest('#detail-figure, #detail-body')) return;
             const image = link.querySelector('img');
             if (!image || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
