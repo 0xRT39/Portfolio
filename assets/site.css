@@ -2174,12 +2174,12 @@ a.result-title {
    header with the title and subtitle at the left and the opening
    paragraphs at the right, above a strip of facts (Role, Team, Timeline,
    Tools, Discipline); the lead picture across the page; the sections; then
-   similar projects and the way on. */
+   the way on. */
 .detail-page {
     --wide: calc(var(--measure) * 1.8);
     /* One column for the whole page, centred in the window: as wide as the
        text column of the sections (1.7 text measures at reading size), so
-       the header, pictures, sections, similar projects and the way on all
+       the header, pictures, sections, and the way on all
        line up with each other and leave the same space at either side. */
     --read: clamp(1.0625rem, calc(var(--text-read) * 1.12), 1.375rem);
     --column: calc(36 * 1.7 * var(--read));
@@ -2208,10 +2208,6 @@ a.result-title {
 }
 
 .detail-page .prose > :is(p, ul, ol, h2, h3, h4, blockquote, dl, hr, table, pre) {
-    margin-inline: auto;
-}
-
-.detail-page .related-list {
     margin-inline: auto;
 }
 
@@ -2276,97 +2272,6 @@ a.result-title {
     .detail-intro {
         margin-top: 0.4rem;
     }
-}
-
-/* Similar projects: two cards at the end, picture over title, summary and
-   a View project link. */
-.related {
-    margin-top: clamp(3rem, 6vw, 5rem);
-    padding-top: clamp(1.75rem, 3vw, 2.5rem);
-    border-top: 1px solid var(--rule);
-}
-
-.related-title {
-    font-size: var(--text-h3);
-    text-transform: none;
-    letter-spacing: 0;
-}
-
-.related-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
-    gap: clamp(1.25rem, 2.5vw, 2.5rem);
-    max-width: 64rem;
-    margin-top: 1.5rem;
-}
-
-.related-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-}
-
-.related-picture {
-    display: block;
-    text-decoration: none;
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    margin-bottom: 0.4rem;
-    border: 1px solid var(--rule);
-    background: var(--wash);
-}
-
-.related-picture img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-}
-
-.related-placeholder {
-    display: flex;
-    text-decoration: none;
-    align-items: flex-end;
-    height: 100%;
-    padding: 1.25rem;
-    color: var(--graphite);
-    font-family: var(--serif);
-    font-size: var(--text-h3);
-    line-height: 1.15;
-}
-
-.related-card:hover .related-picture {
-    border-color: var(--ink);
-}
-
-.related-name {
-    font-size: calc(var(--text-h3) * 0.8);
-    line-height: 1.2;
-}
-
-.related-name a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.related-name a:hover {
-    text-decoration: underline;
-}
-
-.related-summary {
-    color: var(--graphite);
-    font-family: var(--serif);
-    font-size: var(--text-read);
-    line-height: 1.45;
-}
-
-.related-view {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    align-self: flex-start;
-    margin-top: 0.4rem;
 }
 
 /* Pictures that come one after another: side by side across the page,
@@ -3082,7 +2987,6 @@ a.result-title {
     .filters,
     .sort,
     .contact-form,
-    .related,
     .back-link,
     .like,
     .pager {

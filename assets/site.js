@@ -317,8 +317,6 @@
         summary: byId('detail-summary'),
         figure: byId('detail-figure'),
         body: byId('detail-body'),
-        related: byId('detail-related'),
-        relatedList: byId('related-list'),
         pager: byId('detail-pager')
     };
     const baseTitle = document.title;
@@ -352,7 +350,7 @@
     // title and subtitle; the opening paragraphs beside them with a strip of
     // facts (Role, Team, Timeline, Tools, Discipline, from the case study's
     // facts table and the project's dates and tags); the lead picture across
-    // the page; the sections; then similar projects and the way on.
+    // the page; the sections; then the way on.
     const FACT_LABELS = { role: 'Role', team: 'Team', when: 'Timeline', timeline: 'Timeline', tools: 'Tools' };
 
     // Takes the opening paragraphs, the facts table and the lead picture out
@@ -383,46 +381,6 @@
         return { intro, facts, lead };
     }
 
-    // Projects that share a discipline with this one, those with pictures
-    // first (they show better), then the most disciplines shared, then the
-    // nearest in the list.
-    // When too few share a discipline, the nearest others fill in.
-    function similarProjects(item, count = 2) {
-        const tags = new Set(item.tags || []);
-        const list = LISTS.project;
-        const at = list.indexOf(item);
-        return list
-            .filter(other => other !== item)
-            .map(other => ({
-                other,
-                shared: (other.tags || []).filter(tag => tags.has(tag)).length,
-                picture: /<img\b/.test(other.html || '') ? 1 : 0,
-                distance: Math.abs(list.indexOf(other) - at)
-            }))
-            .sort((a, b) => Math.sign(b.shared) - Math.sign(a.shared) || b.picture - a.picture || b.shared - a.shared || a.distance - b.distance)
-            .slice(0, count)
-            .map(entry => entry.other);
-    }
-
-    function firstPicture(item) {
-        const match = /<img\b[^>]*\bsrc="([^"]+)"[^>]*>/.exec(item.html || '');
-        if (!match) return null;
-        const alt = /\balt="([^"]*)"/.exec(match[0]);
-        return { src: match[1], alt: alt ? alt[1] : '' };
-    }
-
-    function relatedCard(item) {
-        const picture = firstPicture(item);
-        const href = `#project-${item.slug}`;
-        const image = el('img', { src: picture ? picture.src : '', alt: '', loading: 'lazy', decoding: 'async' });
-        return el('li', { class: 'related-card' },
-            el('a', { class: 'related-picture', href, tabindex: '-1', 'aria-hidden': 'true' },
-                picture ? image : el('span', { class: 'related-placeholder' }, item.title)),
-            el('h3', { class: 'related-name' }, el('a', { href }, item.title)),
-            el('p', { class: 'related-summary' }, item.summary || item.subtitle || ''),
-            el('a', { class: 'btn related-view', href, 'aria-hidden': 'true', tabindex: '-1' }, 'View project', icon('right')));
-    }
-
     function pagerLink(type, item, direction) {
         const label = `${direction === 'prev' ? 'Previous' : 'Next'} ${WORDS[type].one}`;
         return el('a', { class: `pager-${direction}`, href: `#${type}-${item.slug}` },
@@ -444,8 +402,6 @@
         detail.figure.hidden = true;
         fill(detail.summary);
         detail.summary.hidden = true;
-        fill(detail.relatedList);
-        detail.related.hidden = true;
         hideLike();
 
         // With no posts the Blog section is hidden, so "back" goes to the top instead.
@@ -513,15 +469,6 @@
         }
         markLightArt(detail.body);
         markLightArt(detail.figure);
-
-        if (type === 'project') {
-            const similar = similarProjects(item);
-            if (similar.length) {
-                detail.relatedList.append(...similar.map(relatedCard));
-                detail.related.hidden = false;
-                markLightArt(detail.relatedList);
-            }
-        }
 
         const previous = list[index - 1];
         const next = list[index + 1];
