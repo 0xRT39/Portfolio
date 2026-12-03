@@ -19,7 +19,7 @@ RedCross.org serves blood donors, money donors, volunteers, people taking a cour
 | --- | --- | --- | --- |
 | Researcher and analyst | Four researchers | Feb–May 2026 | Optimal Workshop (OptimalSort, Treejack), R |
 
-[![Before and after: the original five top-level menu items (plus Get Help, out of scope) next to the proposed nine task-based categories, with three label fixes listed underneath.](assets/projects/red-cross-ia/ia-before-after.webp)](assets/projects/red-cross-ia/ia-before-after.webp)
+![Before and after: the original five top-level menu items (plus Get Help, out of scope) next to the proposed nine task-based categories, with three label fixes listed underneath.](assets/projects/red-cross-ia/ia-before-after.webp)
 
 *Five menu items organized around the institution became nine categories organized around what visitors want to do.*
 
@@ -35,15 +35,15 @@ RedCross.org serves blood donors, money donors, volunteers, people taking a cour
 
 **Analysis.** We built a similarity matrix and compared ten hierarchical cluster solutions. We chose Ward linkage (coefficient 0.86) and a nine-group cut, which splits *donating* blood from *hosting* a blood drive. A multidimensional scaling plot confirmed the groups.
 
-[![Cluster dendrogram from the card sort, with nine colored clusters.](assets/projects/red-cross-ia/dendrogram.webp)](assets/projects/red-cross-ia/dendrogram.webp)
+![Cluster dendrogram from the card sort, with nine colored clusters.](assets/projects/red-cross-ia/dendrogram.webp)
 
 *The Ward-linkage dendrogram, cut into nine groups.*
 
-[![Similarity matrix heatmap showing how often each pair of cards was grouped together.](assets/projects/red-cross-ia/similarity-matrix.webp)](assets/projects/red-cross-ia/similarity-matrix.webp)
+![Similarity matrix heatmap showing how often each pair of cards was grouped together.](assets/projects/red-cross-ia/similarity-matrix.webp)
 
 *The similarity matrix. Blood donation and training cards form clear blocks, and organizational pages are spread thin.*
 
-[![Multidimensional scaling plot of all 81 cards, colored by cluster.](assets/projects/red-cross-ia/mds-plot.webp)](assets/projects/red-cross-ia/mds-plot.webp)
+![Multidimensional scaling plot of all 81 cards, colored by cluster.](assets/projects/red-cross-ia/mds-plot.webp)
 
 *The MDS plot. Blood donation sits tight on the left, training and water safety on the lower right, and organizational content in a loose cloud.*
 

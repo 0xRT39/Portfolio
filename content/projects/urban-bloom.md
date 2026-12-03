@@ -19,7 +19,7 @@ Urban Bloom is a nonprofit concept for UN Sustainable Development Goal 11, susta
 | --- | --- | --- | --- |
 | Service designer and systems mapper | Four designers | Jan–Apr 2025 | Miro, PowerPoint |
 
-[![Three versions of the stakeholder systems map side by side: a tangled first draft, a grouped second version, and a concentric final model.](assets/projects/urban-bloom/systems-map-iterations.webp)](assets/projects/urban-bloom/systems-map-iterations.webp)
+![Three versions of the stakeholder systems map side by side: a tangled first draft, a grouped second version, and a concentric final model.](assets/projects/urban-bloom/systems-map-iterations.webp)
 
 *Three versions of the systems map. Feedback at each design review pushed it from showing every connection to a concentric model you can read at a glance.*
 
@@ -48,7 +48,7 @@ The blueprint follows five touchpoints:
 
 For each touchpoint it shows four layers: what families do, what garden staff do in front of them, what happens behind the scenes, and the support processes run by the parent nonprofit. Food waste goes back into the gardens as compost, closing the loop.
 
-[![Service blueprint with photo strips for each touchpoint and swimlanes for customer actions, frontstage, backstage and support processes.](assets/projects/urban-bloom/service-blueprint.webp)](assets/projects/urban-bloom/service-blueprint.webp)
+![Service blueprint with photo strips for each touchpoint and swimlanes for customer actions, frontstage, backstage and support processes.](assets/projects/urban-bloom/service-blueprint.webp)
 
 *The service blueprint. The line of visibility separates what families see from what the nonprofit coordinates behind it.*
 
@@ -70,7 +70,7 @@ We modeled a **$45K launch budget** against **$52K in projected first-year reven
 - Events and workshops: $5K
 - Merchandise: $2K
 
-[![Two slides: the $45,000 initial investment broken down by category, and five revenue streams totalling $52,000.](assets/projects/urban-bloom/budget-and-revenue.webp)](assets/projects/urban-bloom/budget-and-revenue.webp)
+![Two slides: the $45,000 initial investment broken down by category, and five revenue streams totalling $52,000.](assets/projects/urban-bloom/budget-and-revenue.webp)
 
 *Launch budget and revenue streams.*
 
@@ -82,7 +82,7 @@ The rollout runs in five phases over five years:
 4. Year 2: write the playbook for expansion.
 5. Years 3–5: set up a national governing body and expand to other cities.
 
-[![Implementation plan: five phases from planning to a national governing body, each with its tasks on sticky notes.](assets/projects/urban-bloom/implementation-plan.webp)](assets/projects/urban-bloom/implementation-plan.webp)
+![Implementation plan: five phases from planning to a national governing body, each with its tasks on sticky notes.](assets/projects/urban-bloom/implementation-plan.webp)
 
 *The five-phase, five-year rollout.*
 

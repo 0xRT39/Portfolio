@@ -458,8 +458,6 @@
             detail.figure.hidden = false;
         }
 
-        for (const image of detailView.querySelectorAll('#detail-figure a > img, #detail-body a > img')) image.parentElement.setAttribute('aria-haspopup', 'dialog');   // opens the picture viewer
-        markFillPictures(detailView);
         pairPictures(detail.body);
         // Measured once the page is showing, again when it has settled, and as
         // each picture arrives.
@@ -1349,16 +1347,6 @@
         return node && PAIR_TEXT.has(node.tagName) && !isPicture(node) && !node.classList.contains('caption');
     }
 
-    // Landscape pictures (1.3:1 or wider) with enough pixels fill the page's
-    // width when they sit across it, so no empty band is left at either side.
-    // Squarer and smaller pictures keep their own size.
-    function markFillPictures(root) {
-        for (const image of root.querySelectorAll('#detail-figure img, #detail-body img')) {
-            const w = Number(image.getAttribute('width')) || image.naturalWidth, h = Number(image.getAttribute('height')) || image.naturalHeight;
-            image.classList.toggle('fill', Boolean(w && h && w / h >= FILL_RATIO && w >= 1000));
-        }
-    }
-
     function isWidePicture(picture) {
         const image = picture.querySelector('img');
         const w = Number(image.getAttribute('width')), h = Number(image.getAttribute('height'));
@@ -1436,16 +1424,13 @@
     }
 
     // A picture beside text tries to end with its own section: if it would
-    // run past it, it narrows (down to 34% of the column) until it ends with
-    // its text. If it would have to go smaller than that, a landscape picture
-    // sits across the column above its text at the full width, and a squarer
-    // one stays beside the text, which carries on into the next section,
-    // narrowing (down to 22%) to end before the next picture, so no empty
-    // band opens up either way. Re-measured when
-    // the window or the font changes.
-    const SIDE_MIN = 0.34;
-    const SIDE_FLOOR = 0.22;
-    const FILL_RATIO = 1.3;
+    // run past it, it narrows (down to 30% of the column, still legible)
+    // until it ends with its text. If it would have to go smaller than that,
+    // it stays beside the text, which carries on into the next section, and
+    // ends before the next picture or row; only when even that fails does it
+    // sit across the column above its text. Re-measured when the window or
+    // the font changes.
+    const SIDE_MIN = 0.3;
 
     function sectionEnd(figure) {
         let last = null;
@@ -1473,8 +1458,6 @@
         for (const figure of figures) {
             if (getComputedStyle(figure).float === 'none') continue;
             const column = body.getBoundingClientRect().width;
-            const image = figure.querySelector('img');
-            const landscape = Boolean(image && image.classList.contains('fill'));
             const across = () => { figure.style.width = ''; figure.classList.add('is-across'); };
             // The widest width, between low and high, at which the picture ends
             // no lower than the end of `last`; null when even low is too tall.
@@ -1495,13 +1478,13 @@
             const own = sectionEnd(figure);
             let width = own ? widest(own, column * SIDE_MIN, full) : null;
             if (width === full) { figure.style.width = ''; continue; }
-            if (width === null && !landscape) {
-                // A squarer or tall picture would leave wide empty bands beside
-                // it across the page, so it stays beside the text, which may
-                // carry on into the next section, narrowing (down to 22%) so it
-                // ends before the next picture or row.
+            if (width === null) {
+                // Across the page it would leave empty bands beside it, so it
+                // stays beside the text, which carries on into the next
+                // section, as wide as it can be while ending before the next
+                // picture or row.
                 const further = flowEnd(figure);
-                if (further) width = widest(further, column * SIDE_FLOOR, Math.min(full, column * SIDE_MIN));
+                if (further) width = widest(further, column * SIDE_MIN, full);
             }
             if (width === null) across();
             else figure.style.width = `${width}px`;
@@ -1519,60 +1502,6 @@
     window.addEventListener('resize', refitSideFigures);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refitSideFigures);
 
-    // ---------- Pictures in projects and posts open in a viewer ----------
-
-    // Case-study pictures link to their full-size file. A plain click opens
-    // that file in a dialog over the page instead of leaving the site; the
-    // picture's caption goes with it. Escape, the Close button or a click
-    // outside the picture closes it, and focus returns to the picture.
-    // Opening the link in a new tab (Ctrl, Cmd, Shift or middle click) works
-    // as before.
-    function setupImageViewer() {
-        const body = byId('detail-view');
-        if (!body || typeof HTMLDialogElement !== 'function') return;
-
-        const picture = el('img', { class: 'viewer-image', alt: '' });
-        const caption = el('p', { class: 'viewer-caption' });
-        const close = el('button', { type: 'button', class: 'btn viewer-close' }, icon('close'), 'Close');
-        const dialog = el('dialog', { class: 'viewer', 'aria-label': 'Picture' },
-            el('div', { class: 'viewer-bar' }, close),
-            el('figure', { class: 'viewer-figure' }, picture, caption));
-        document.body.append(dialog);
-        let opener = null;
-
-        close.addEventListener('click', () => dialog.close());
-        dialog.addEventListener('click', event => {
-            if (event.target === dialog || event.target.classList.contains('viewer-figure')) dialog.close();
-        });
-        dialog.addEventListener('close', () => {
-            document.documentElement.classList.remove('has-viewer');
-            picture.removeAttribute('src');
-            if (opener && opener.isConnected) opener.focus({ preventScroll: true });
-        });
-
-        body.addEventListener('click', event => {
-            const link = event.target.closest('a');
-            if (!link || !link.closest('#detail-figure, #detail-body')) return;
-            const image = link.querySelector('img');
-            if (!image || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            opener = link;
-            picture.classList.toggle('is-light-art', image.classList.contains('is-light-art'));
-            picture.src = link.getAttribute('href');
-            picture.alt = image.alt;
-            const paragraph = link.closest('p');
-            const next = paragraph && paragraph.nextElementSibling;
-            const text = next && next.matches('p') && next.children.length === 1 && next.firstElementChild.matches('em') && next.textContent.trim() === next.firstElementChild.textContent.trim()
-                ? next.textContent.trim() : '';
-            caption.textContent = text;
-            caption.hidden = !text;
-            dialog.setAttribute('aria-label', text || image.alt || 'Picture');
-            document.documentElement.classList.add('has-viewer');
-            dialog.showModal();
-            close.focus();
-        });
-    }
-
     // ---------- Start ----------
 
     start('the display choices', setupPrefs);
@@ -1585,7 +1514,6 @@
     start('the blog list', setupPosts);
     start('the sideways rows', setupRows);
     start('the skills', setupSkills);
-    start('the picture viewer', setupImageViewer);
     start('the internships track', setupInternships);   // before routing, so links into it can open it first
     start('page navigation', setupRouting);
     start('the section links in the header', setupSectionNav);

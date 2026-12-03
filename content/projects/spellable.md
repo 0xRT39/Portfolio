@@ -18,7 +18,7 @@ Spellable teaches spelling through word roots. Learners break words into prefix,
 | --- | --- | --- | --- |
 | Researcher and moderator | Four researchers | Jan–Apr 2025 | UserTesting, FigJam, a shared spreadsheet |
 
-[![Three iPhone screens from the Spellable app: the home screen with Spelling Lessons and Matrix Mania buttons, the How to play instructions, and a word-matrix lesson.](assets/projects/spellable/app-screens.webp)](assets/projects/spellable/app-screens.webp)
+![Three iPhone screens from the Spellable app: the home screen with Spelling Lessons and Matrix Mania buttons, the How to play instructions, and a word-matrix lesson.](assets/projects/spellable/app-screens.webp)
 
 *The three screens every participant met first: home, instructions, and a word-matrix lesson.*
 
@@ -36,7 +36,7 @@ We recruited five US adults through UserTesting. All were interested in spelling
 
 We coded every session in a shared rainbow spreadsheet, with one color per participant and one row per observation. We then clustered the observations into an affinity map. Each finding had to be backed by a participant count, quotes and a video clip before it went into the report.
 
-[![A FigJam affinity map: clusters of colored sticky notes grouped under themes, with a Key findings column split into the good and what needs improvement.](assets/projects/spellable/affinity-map.webp)](assets/projects/spellable/affinity-map.webp)
+![A FigJam affinity map: clusters of colored sticky notes grouped under themes, with a Key findings column split into the good and what needs improvement.](assets/projects/spellable/affinity-map.webp)
 
 *The affinity map. Each team member's notes have their own color, so we could see where findings came from more than one session.*
 
@@ -52,11 +52,11 @@ We reported six findings: three strengths and three problems.
 - **Instructions came all at once and overwhelmed 3 of 5 participants.** People had to read a long list of rules before they had tried anything.
 - Some interface details made things harder. The keyboard was awkward to use, and some images were too small to read on a phone screen.
 
-[![Slide titled First-time onboarding needs a clearer handshake, with three insights and screenshots of the confirmation email and the web app.](assets/projects/spellable/onboarding-finding.webp)](assets/projects/spellable/onboarding-finding.webp)
+![Slide titled First-time onboarding needs a clearer handshake, with three insights and screenshots of the confirmation email and the web app.](assets/projects/spellable/onboarding-finding.webp)
 
 *The onboarding finding as presented: three insights, each backed by participant quotes and screenshots.*
 
-[![Three stat cards: 3 of 5 confused about signing in again, 4 of 5 confused by the sign-in language, 5 of 5 went straight for spelling lessons.](assets/projects/spellable/sign-up-stats.webp)](assets/projects/spellable/sign-up-stats.webp)
+![Three stat cards: 3 of 5 confused about signing in again, 4 of 5 confused by the sign-in language, 5 of 5 went straight for spelling lessons.](assets/projects/spellable/sign-up-stats.webp)
 
 *The counts behind the sign-up problem.*
 
@@ -73,7 +73,7 @@ The high-priority fixes were:
 
 Lower-priority items covered image sizes and the keyboard. Our "looking ahead" ideas included light gamification, which participants linked to other language apps.
 
-[![Issues prioritized slide with three columns: high priority, low priority and looking ahead.](assets/projects/spellable/issues-prioritized.webp)](assets/projects/spellable/issues-prioritized.webp)
+![Issues prioritized slide with three columns: high priority, low priority and looking ahead.](assets/projects/spellable/issues-prioritized.webp)
 
 *Fixes ranked by severity and frequency.*
 

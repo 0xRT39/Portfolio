@@ -18,7 +18,7 @@ Most of Boston's independent music shops have closed. Two have not: Mr. Music, o
 | --- | --- | --- | --- |
 | Sole researcher | Solo | Feb–Apr 2026 | Field notebook, Notion, forum and review archives |
 
-[![Mr. Music's storefront at night: a hand-painted sign above a painted roll-down shutter on Harvard Avenue.](assets/projects/the-long-counter/mr-music-storefront.webp)](assets/projects/the-long-counter/mr-music-storefront.webp)
+![Mr. Music's storefront at night: a hand-painted sign above a painted roll-down shutter on Harvard Avenue.](assets/projects/the-long-counter/mr-music-storefront.webp)
 
 *Mr. Music, 128 Harvard Avenue. A door, a bell, and fifty years of regulars.*
 
@@ -33,7 +33,7 @@ I used a different method each time, so each visit could test what the last one 
 
 In all, the fieldwork took **more than 7 hours over 3 site visits**. The final report runs to 4,600 words and draws on 15 sources.
 
-[![Two shop interiors side by side: Mr. Music, narrow and dense with guitars, cases and a glass counter; The Music Emporium, spacious, with acoustic guitars on panelled walls and a leather sofa.](assets/projects/the-long-counter/two-stores.webp)](assets/projects/the-long-counter/two-stores.webp)
+![Two shop interiors side by side: Mr. Music, narrow and dense with guitars, cases and a glass counter; The Music Emporium, spacious, with acoustic guitars on panelled walls and a leather sofa.](assets/projects/the-long-counter/two-stores.webp)
 
 *Compact, dim and conversational, versus spacious, curated and deliberate. Two ways to run the same kind of shop.*
 
@@ -60,7 +60,7 @@ Nothing in the shop asked for this. When someone broke the pattern, for example 
 
 ## Four implications for design
 
-[![Slide: four implications. Formality is not the same as inclusion. Long horizons demand different metrics. The physical environment talks. Slowness is part of the methodology.](assets/projects/the-long-counter/four-implications.webp)](assets/projects/the-long-counter/four-implications.webp)
+![Slide: four implications. Formality is not the same as inclusion. Long horizons demand different metrics. The physical environment talks. Slowness is part of the methodology.](assets/projects/the-long-counter/four-implications.webp)
 
 *The four implications, each drawn from both the fieldwork and the literature.*
 

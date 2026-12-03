@@ -18,7 +18,7 @@ The ROG Ally X is a gaming handheld that runs full Windows 11. That raises a que
 | --- | --- | --- | --- |
 | Sole researcher | Solo | Feb–Apr 2025 | Screen, video and audio capture, Figma |
 
-[![Study design: a 30-minute session split into a 5-minute intro, 20 minutes of five peripheral-free tasks and a 5-minute interview, with each task mapped to its research question.](assets/projects/asus-rog-ally-x/session-design.webp)](assets/projects/asus-rog-ally-x/session-design.webp)
+![Study design: a 30-minute session split into a 5-minute intro, 20 minutes of five peripheral-free tasks and a 5-minute interview, with each task mapped to its research question.](assets/projects/asus-rog-ally-x/session-design.webp)
 
 *Five research questions, five tasks, one 30-minute session started from a full device reset.*
 
@@ -44,7 +44,7 @@ The session ran in person, from a full device reset. I captured synchronized vid
 
 ## What I found
 
-[![Three findings slides: smaller UI elements made touchscreen tasks difficult; using the controller for desktop navigation was confusing; system settings navigation was inconsistent.](assets/projects/asus-rog-ally-x/three-findings.webp)](assets/projects/asus-rog-ally-x/three-findings.webp)
+![Three findings slides: smaller UI elements made touchscreen tasks difficult; using the controller for desktop navigation was confusing; system settings navigation was inconsistent.](assets/projects/asus-rog-ally-x/three-findings.webp)
 
 *The three findings, each backed by quotes and a written explanation in the deck.*
 
@@ -54,7 +54,7 @@ The session ran in person, from a full device reset. I captured synchronized vid
 
 **3. Brightness was misfiled.** The volume rocker worked straight away, so the participant looked for a brightness button too. They then searched the display and personalization settings before finding it under System. On the way, a setting called "Lighting brightness" changed the LEDs around the sticks, not the screen.
 
-[![Findings slide explaining why small UI elements made touchscreen tasks difficult, with the participant's satisfaction rating.](assets/projects/asus-rog-ally-x/finding-touch-targets.webp)](assets/projects/asus-rog-ally-x/finding-touch-targets.webp)
+![Findings slide explaining why small UI elements made touchscreen tasks difficult, with the participant's satisfaction rating.](assets/projects/asus-rog-ally-x/finding-touch-targets.webp)
 
 *Each finding pairs what happened with why it happened and what to do about it.*
 

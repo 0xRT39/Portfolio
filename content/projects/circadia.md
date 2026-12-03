@@ -18,7 +18,7 @@ Many adults with ADHD have irregular body rhythms. Energy peaks and dips are har
 | --- | --- | --- | --- |
 | Interaction designer and prototype engineer | Four designers | Sep–Dec 2025 | Arduino UNO R4, Grove sensors, C++, Bambu Studio, 3D modeling |
 
-[![The working Circadia prototype on a wooden table: a wristband with an LCD module showing the current state and heart rate.](assets/projects/circadia/working-prototype.webp)](assets/projects/circadia/working-prototype.webp)
+![The working Circadia prototype on a wooden table: a wristband with an LCD module showing the current state and heart rate.](assets/projects/circadia/working-prototype.webp)
 
 *The working prototype. The screen's backlight color shows the current state and the screen displays heart rate. A haptic motor sits underneath.*
 
@@ -42,7 +42,7 @@ We designed three states. Each has its own light and vibration pattern, so the w
 
 Seven rules map light, sound, skin temperature and heart rate onto a state. The two fallback rules matter most: when a sensor's readings are noisy or unreliable, the band falls back to Focus instead of guessing.
 
-[![Functionality logic table with seven conditions (C1 to C7), each mapping ambient light, body temperature, heart rate and sound to a resulting state.](assets/projects/circadia/logic-table.webp)](assets/projects/circadia/logic-table.webp)
+![Functionality logic table with seven conditions (C1 to C7), each mapping ambient light, body temperature, heart rate and sound to a resulting state.](assets/projects/circadia/logic-table.webp)
 
 *The 7-rule logic table, including the fallback for unreliable readings (C6) and the default (C7).*
 
@@ -56,11 +56,11 @@ The code runs to more than 800 lines. Four sensors (ambient light, infrared skin
 
 To fit the course timeline we cut a 12-part, $120 build down to an MVP. The humidity and pressure sensor, the heat pad and the speaker were deferred to a later version. Shipping delays forced a second 3D model to fit replacement parts. We also moved the band from rigid PLA to flexible TPU.
 
-[![Four renders of the housing as it evolved: an orange case with sensor windows, a black-and-gray case, a gray shell, and the final teal band.](assets/projects/circadia/housing-iterations.webp)](assets/projects/circadia/housing-iterations.webp)
+![Four renders of the housing as it evolved: an orange case with sensor windows, a black-and-gray case, a gray shell, and the final teal band.](assets/projects/circadia/housing-iterations.webp)
 
 *Housing iterations, from the first case with sensor windows to the final band.*
 
-[![Slicer previews of the flexible band and the sensor case being prepared for 3D printing.](assets/projects/circadia/print-prep-tpu-band.webp)](assets/projects/circadia/print-prep-tpu-band.webp)
+![Slicer previews of the flexible band and the sensor case being prepared for 3D printing.](assets/projects/circadia/print-prep-tpu-band.webp)
 
 *Preparing the TPU band and the case for printing.*
 

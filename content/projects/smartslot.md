@@ -18,7 +18,7 @@ Missed follow-up appointments delay diagnoses, let conditions get worse and leav
 | --- | --- | --- | --- |
 | Research lead and designer | Three designers | Feb–May 2025 | Figma, Zoom, spreadsheet coding |
 
-[![SmartSlot scheduler dashboard: totals for appointments, scheduled, no-shows and cancellations, patient statistics charts, and a scheduled-appointments table with status and actions.](assets/projects/smartslot/scheduler-dashboard.webp)](assets/projects/smartslot/scheduler-dashboard.webp)
+![SmartSlot scheduler dashboard: totals for appointments, scheduled, no-shows and cancellations, patient statistics charts, and a scheduled-appointments table with status and actions.](assets/projects/smartslot/scheduler-dashboard.webp)
 
 *The scheduler dashboard. Every appointment at risk of being missed appears in one queue.*
 
@@ -37,7 +37,7 @@ The literature also showed that any single fix (reminders, rides or overbooking)
 - **Personal reminders from physicians.** The literature found that reminders from staff work better than automated texts.
 - **Self-rescheduling on mobile**, so a cancellation doesn't turn into a lost patient.
 
-[![Three patient app screens: a monthly calendar of upcoming appointments, an add-appointment form, and a live map tracking a ride to the clinic.](assets/projects/smartslot/patient-app-screens.webp)](assets/projects/smartslot/patient-app-screens.webp)
+![Three patient app screens: a monthly calendar of upcoming appointments, an add-appointment form, and a live map tracking a ride to the clinic.](assets/projects/smartslot/patient-app-screens.webp)
 
 *The patient app: upcoming appointments, booking, and a ride the hospital has arranged.*
 
@@ -62,7 +62,7 @@ I planned and moderated think-aloud tests covering three roles: a scheduler, a p
   - No confirmation after saving.
   - On mobile, no indication of the patient's current provider.
 
-[![Before and after: the original dashboard next to the revised one, where an AI suggestion pop-up explains a recommended slot for review.](assets/projects/smartslot/before-after-ai-suggestion.webp)](assets/projects/smartslot/before-after-ai-suggestion.webp)
+![Before and after: the original dashboard next to the revised one, where an AI suggestion pop-up explains a recommended slot for review.](assets/projects/smartslot/before-after-ai-suggestion.webp)
 
 *The fix with the most impact: the AI's suggestion now appears in a pop-up that the scheduler reviews, instead of being invisible.*
 
@@ -77,11 +77,11 @@ We delivered 12 before-and-after fixes, including:
 - a current-provider card on mobile
 - clearer labels throughout
 
-[![Patient app before and after: a provider list with no context next to one that shows My Current Provider first, and a plain availability grid next to a color-coded one.](assets/projects/smartslot/before-after-patient-app.webp)](assets/projects/smartslot/before-after-patient-app.webp)
+![Patient app before and after: a provider list with no context next to one that shows My Current Provider first, and a plain availability grid next to a color-coded one.](assets/projects/smartslot/before-after-patient-app.webp)
 
 *Rescheduling on mobile, before and after. The patient now sees their current provider, and slots are color-coded by availability.*
 
-[![Physician calendar view with a mini-month, the day's appointments in a sidebar and missed appointments flagged in the weekly grid.](assets/projects/smartslot/physician-calendar.webp)](assets/projects/smartslot/physician-calendar.webp)
+![Physician calendar view with a mini-month, the day's appointments in a sidebar and missed appointments flagged in the weekly grid.](assets/projects/smartslot/physician-calendar.webp)
 
 *The physician calendar, with missed appointments flagged for follow-up.*
 

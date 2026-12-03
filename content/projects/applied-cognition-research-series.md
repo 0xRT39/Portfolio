@@ -51,7 +51,7 @@ I ran a reaction-time study with 8 players, 4 veterans and 4 newcomers. It cover
 
 **Result:** median reaction time fell from **250 to 200 ms** and missed cues from **20% to 8%**. Mix-ups between parry and dodge fell from **11% to 3%**.
 
-[![Four close-ups of the warning rings. The default PARRY and DODGE rings blend into the scene, and the redesigned rings have a crisp dark outline.](assets/projects/applied-cognition-research-series/combat-cues-before-after.webp)](assets/projects/applied-cognition-research-series/combat-cues-before-after.webp)
+![Four close-ups of the warning rings. The default PARRY and DODGE rings blend into the scene, and the redesigned rings have a crisp dark outline.](assets/projects/applied-cognition-research-series/combat-cues-before-after.webp)
 
 *Default and redesigned cues. The outline keeps each ring at 7:1 contrast or better.*
 
@@ -65,7 +65,7 @@ I tested a redesign that opens the sidebar with the sources already listed and t
 
 **Result:** median switching time fell from **6.7 to 4.4 s** and errors from **12% to 5%**, and 9 of 10 participants preferred the redesign. The brief recommends two follow-ups: list the two most recent sources first, and name sources by device instead of by HDMI port.
 
-[![Two TV screenshots. Before: the sidebar shows a collapsed Connected Devices item. After: the sidebar opens with every input source listed.](assets/projects/applied-cognition-research-series/tv-input-before-after.webp)](assets/projects/applied-cognition-research-series/tv-input-before-after.webp)
+![Two TV screenshots. Before: the sidebar shows a collapsed Connected Devices item. After: the sidebar opens with every input source listed.](assets/projects/applied-cognition-research-series/tv-input-before-after.webp)
 
 *Before and after: the redesign removes the Connected Devices step.*
 
@@ -81,11 +81,11 @@ I interviewed 5 beginners about how they thought Live records, then watched them
 
 **Result:** I built a prototype with three changes: a hint the first time Play is pressed, a labeled Record to Arrangement button with a confirmation, and a labeled Back to Arrangement state. With it, the share of beginners who finished unaided rose from **1 of 5 to 5 of 6**, and the time to a first recorded song fell from **11 to 4 minutes**.
 
-[![Two Ableton Live screenshots: Session View with a grid of clip slots, and Arrangement View with a linear timeline.](assets/projects/applied-cognition-research-series/ableton-two-views.webp)](assets/projects/applied-cognition-research-series/ableton-two-views.webp)
+![Two Ableton Live screenshots: Session View with a grid of clip slots, and Arrangement View with a linear timeline.](assets/projects/applied-cognition-research-series/ableton-two-views.webp)
 
 *The two views beginners have to connect.*
 
-[![Three screens from the redesigned Ableton Live interface: the hint after a silent first Play, the labeled Record to Arrangement button while clips play, and the labeled Back to Arrangement state with a one-click fix.](assets/projects/applied-cognition-research-series/prototype-ableton.webp)](assets/projects/applied-cognition-research-series/prototype-ableton.webp)
+![Three screens from the redesigned Ableton Live interface: the hint after a silent first Play, the labeled Record to Arrangement button while clips play, and the labeled Back to Arrangement state with a one-click fix.](assets/projects/applied-cognition-research-series/prototype-ableton.webp)
 
 *The redesign, in Live’s own interface.*
 
@@ -104,11 +104,11 @@ The redesign made three changes:
 
 **Result:** with 6 new novices on a prototype, median export time fell from **1,100 to 95 seconds** and all 6 merged the layers. Confidence rose from **2.5 to 6.1** out of 7.
 
-[![GIMP 3.0 workspace with the toolbox on the left, an empty canvas and the layers panel on the right.](assets/projects/applied-cognition-research-series/gimp-workspace.webp)](assets/projects/applied-cognition-research-series/gimp-workspace.webp)
+![GIMP 3.0 workspace with the toolbox on the left, an empty canvas and the layers panel on the right.](assets/projects/applied-cognition-research-series/gimp-workspace.webp)
 
 *The GIMP 3.0 workspace used in the sessions.*
 
-[![Three screens from the redesigned GIMP 3.0 interface: the File menu with Save a copy as PNG/JPG under Save, the plain PNG options dialog with More options, and the Layers panel menu with Merge all layers and a preview.](assets/projects/applied-cognition-research-series/prototype-gimp.webp)](assets/projects/applied-cognition-research-series/prototype-gimp.webp)
+![Three screens from the redesigned GIMP 3.0 interface: the File menu with Save a copy as PNG/JPG under Save, the plain PNG options dialog with More options, and the Layers panel menu with Merge all layers and a preview.](assets/projects/applied-cognition-research-series/prototype-gimp.webp)
 
 *The redesign: a plain export path and Merge all layers where people looked for it.*
 
@@ -126,11 +126,11 @@ Six adults went through the flow twice: once in the current app, with a launch e
 
 **Result:** on NASA-TLX, frustration fell from **90 to 20** and mental demand from **85 to 40**. Recovery without help rose from **2 of 6 to 6 of 6** participants.
 
-[![Two EA app dialogs: a launch-failure message with no cause or fix, and a separate App Recovery restart prompt.](assets/projects/applied-cognition-research-series/ea-error-and-recovery.webp)](assets/projects/applied-cognition-research-series/ea-error-and-recovery.webp)
+![Two EA app dialogs: a launch-failure message with no cause or fix, and a separate App Recovery restart prompt.](assets/projects/applied-cognition-research-series/ea-error-and-recovery.webp)
 
 *The current error and its only recovery path.*
 
-[![Three screens from the redesigned EA app interface: the Install, Verify, Play progress card while installing, the rewritten launch error with Repair, Reinstall and Cancel, and the repair running inside the same card.](assets/projects/applied-cognition-research-series/prototype-ea.webp)](assets/projects/applied-cognition-research-series/prototype-ea.webp)
+![Three screens from the redesigned EA app interface: the Install, Verify, Play progress card while installing, the rewritten launch error with Repair, Reinstall and Cancel, and the repair running inside the same card.](assets/projects/applied-cognition-research-series/prototype-ea.webp)
 
 *The redesign: one progress card, and an error that names the fix.*
 

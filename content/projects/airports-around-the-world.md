@@ -19,7 +19,7 @@ The public airport-codes dataset lists every airfield on Earth, from Mount Evere
 | --- | --- | --- | --- |
 | Designer and developer | Solo | Jun–Aug 2026 | Python, Streamlit, pandas, Matplotlib, seaborn, PyDeck |
 
-[![World map drawn from the dataset: 85,824 airfields as colored dots, which together trace the outlines of the continents. Large airports are shown in blue and medium in magenta.](assets/projects/airports-around-the-world/every-airfield.webp)](assets/projects/airports-around-the-world/every-airfield.webp)
+![World map drawn from the dataset: 85,824 airfields as colored dots, which together trace the outlines of the continents. Large airports are shown in blue and medium in magenta.](assets/projects/airports-around-the-world/every-airfield.webp)
 
 *Every airfield in the dataset, colored by type. No basemap is needed: together the airfields draw the world.*
 
@@ -39,7 +39,7 @@ The home page opens with the headline numbers:
 - The highest is 17,372 ft and the lowest is −1,266 ft.
 - The average elevation is 1,292 ft.
 
-[![Map Explorer page: United States selected, all open airport types chosen, and 25,102 airports drawn as dots across the country, with a plain-language color legend.](assets/projects/airports-around-the-world/map-explorer.webp)](assets/projects/airports-around-the-world/map-explorer.webp)
+![Map Explorer page: United States selected, all open airport types chosen, and 25,102 airports drawn as dots across the country, with a plain-language color legend.](assets/projects/airports-around-the-world/map-explorer.webp)
 
 *Map Explorer, showing the 25,102 open airfields in the United States.*
 
@@ -50,7 +50,7 @@ The home page opens with the headline numbers:
 - **Readable labels.** Data codes like `small_airport` are turned into words like "Small Airport" everywhere a person sees them.
 - **Results you can take away.** The Map Explorer pairs its map with a sortable table and a CSV download. The Country Comparison and Closed Airports pages include tables too, so the app is a starting point and not a dead end.
 
-[![Elevation Explorer page ranking the 10 highest airfields in Nepal, led by Mount Everest Base Camp Heliport at 17,372 ft.](assets/projects/airports-around-the-world/elevation-explorer.webp)](assets/projects/airports-around-the-world/elevation-explorer.webp)
+![Elevation Explorer page ranking the 10 highest airfields in Nepal, led by Mount Everest Base Camp Heliport at 17,372 ft.](assets/projects/airports-around-the-world/elevation-explorer.webp)
 
 *Elevation Explorer: Nepal's ten highest airfields, nearly all of them heliports.*
 
@@ -66,11 +66,11 @@ Other cleaning steps:
 - I added newer country codes, such as South Sudan, Kosovo and Curaçao, that the reference list was missing.
 - Data loading is cached, so switching pages doesn't reload 8 MB of CSV.
 
-[![Country Comparison page: stacked bars of airport types for Australia, Brazil, Canada, the Russian Federation and the United States.](assets/projects/airports-around-the-world/country-comparison.webp)](assets/projects/airports-around-the-world/country-comparison.webp)
+![Country Comparison page: stacked bars of airport types for Australia, Brazil, Canada, the Russian Federation and the United States.](assets/projects/airports-around-the-world/country-comparison.webp)
 
 *Country Comparison. Brazil has 2,020 heliports, nearly four times as many as Canada or Russia.*
 
-[![Closed Airports page: every closed airfield in the United States plotted in brown.](assets/projects/airports-around-the-world/closed-airports.webp)](assets/projects/airports-around-the-world/closed-airports.webp)
+![Closed Airports page: every closed airfield in the United States plotted in brown.](assets/projects/airports-around-the-world/closed-airports.webp)
 
 *Closed Airports: where flying has stopped in the United States.*
 

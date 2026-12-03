@@ -18,7 +18,7 @@ Changing your name after marriage in Massachusetts means three separate journeys
 | --- | --- | --- | --- |
 | Strategy designer, then sprint decider and prototype-plan lead | Two teams of four | Sep–Dec 2025 | FigJam, Figma, Trello, Slack |
 
-[![Future-state experience map for Fast Rename: eight columns from Discover to Aftercare, with rows of sticky notes for user actions, system actions, touchpoints, feelings, pain points, opportunities, error paths, success metrics and tier differences.](assets/projects/fast-rename/experience-map.webp)](assets/projects/fast-rename/experience-map.webp)
+![Future-state experience map for Fast Rename: eight columns from Discover to Aftercare, with rows of sticky notes for user actions, system actions, touchpoints, feelings, pain points, opportunities, error paths, success metrics and tier differences.](assets/projects/fast-rename/experience-map.webp)
 
 *The future-state experience map: eight stages, each with its error paths, recovery steps and success metrics.*
 
@@ -32,7 +32,7 @@ What we found:
 - The SSA asked for the same information more than once. The RMV sent people back and forth between its website and email confirmations. The passport forms had names made of easily confused letters and numbers.
 - Mistakes only showed up at the counter, after the trip had been made. Several required PDFs didn't work with screen readers.
 
-[![Current-state journey map across preparation, SSA, driver's license, passport and completion, with rows for actions, outcomes, feelings, pain points, opportunities and potential failures.](assets/projects/fast-rename/current-state-journey-map.webp)](assets/projects/fast-rename/current-state-journey-map.webp)
+![Current-state journey map across preparation, SSA, driver's license, passport and completion, with rows for actions, outcomes, feelings, pain points, opportunities and potential failures.](assets/projects/fast-rename/current-state-journey-map.webp)
 
 *The current-state journey map from the audit. Most failure points sit at the hand-offs between agencies.*
 
@@ -40,7 +40,7 @@ What we found:
 
 Our main insight was that the person, not the government, carries the coordination work. Three separate applications and three separate visits could become one intake and one identity check, with the service handling all three agencies.
 
-[![Two diagrams side by side. Before: three parallel rows (SSN, passport, driver's license), each with its own application and in-person visit. After: one application and one in-person verification that branch out to all three.](assets/projects/fast-rename/before-after-service-model.webp)](assets/projects/fast-rename/before-after-service-model.webp)
+![Two diagrams side by side. Before: three parallel rows (SSN, passport, driver's license), each with its own application and in-person visit. After: one application and one in-person verification that branch out to all three.](assets/projects/fast-rename/before-after-service-model.webp)
 
 *Before and after: three parallel journeys become one intake that branches to all three agencies.*
 
@@ -56,7 +56,7 @@ The experience map runs through eight stages: discover, choose a tier, prepare d
 
 We wrote more than 30 requirements. They included WCAG 2.0 AA and Section 508, support for non-Latin and hyphenated names, people who had been married before, and people living outside the US.
 
-[![High-fidelity tier-selection screen showing the three plans side by side with prices and what each includes.](assets/projects/fast-rename/tier-selection-prototype.webp)](assets/projects/fast-rename/tier-selection-prototype.webp)
+![High-fidelity tier-selection screen showing the three plans side by side with prices and what each includes.](assets/projects/fast-rename/tier-selection-prototype.webp)
 
 *Tier selection in the high-fidelity prototype. The service recommends a tier from the documents the person needs.*
 
@@ -69,7 +69,7 @@ I led the prototype plan, which has four levels. Each level has a rule for when 
 
 The target was to cut end-to-end time by 50%.
 
-[![Kiosk flow screens showing tier cards and a document checklist in the high-fidelity style.](assets/projects/fast-rename/kiosk-flow-prototype.webp)](assets/projects/fast-rename/kiosk-flow-prototype.webp)
+![Kiosk flow screens showing tier cards and a document checklist in the high-fidelity style.](assets/projects/fast-rename/kiosk-flow-prototype.webp)
 
 *The in-store kiosk flow, designed to run on the cardboard kiosk prototype.*
 

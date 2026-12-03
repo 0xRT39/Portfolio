@@ -2176,23 +2176,12 @@ a.result-title {
    Tools, Discipline); the lead picture across the page; the sections; then
    the way on. */
 .detail-page {
-    /* Pictures may use the whole width of the page, up to their own size. */
-    --wide: 100%;
-}
-
-/* Landscape pictures across the page fill its width (markFillPictures). */
-.detail-figure img.fill,
-.detail-page .prose > p > img.fill,
-.detail-page .prose > p > a > img.fill,
-.detail-page .prose > .side-figure.is-across img.fill {
-    width: 100%;
-    max-width: 100%;
-    max-height: none;
-}
-
-.detail-page .prose > p > a:has(> img.fill),
-.detail-page .prose > .side-figure.is-across a:has(> img.fill) {
-    display: block;
+    /* Pictures in a project are kept to a size that reads easily without
+       filling the screen: at most --pic-w wide (about 0.8 of the size they
+       were drawn at, so their text stays legible) and --pic-h tall. */
+    --wide: min(100%, var(--pic-w));
+    --pic-w: 60rem;
+    --pic-h: 62vh;
 }
 
 /* Pictures narrower than the page, and their captions, sit in its middle. */
@@ -2291,7 +2280,7 @@ a.result-title {
 
 .picture-row-item img {
     max-width: 100%;
-    max-height: calc(100vh - var(--header-h) - 9rem);
+    max-height: 50vh;
 }
 
 .picture-row-item .caption {
@@ -2356,14 +2345,14 @@ a.result-title {
     font-size: clamp(1.0625rem, calc(var(--text-read) * 1.12), 1.375rem);   /* --wide measured as in the text */
 }
 
-/* Never stretched beyond its own size, so small images stay sharp, and
-   never taller than the window (less the header and a caption), so a
-   picture can always be seen whole; nor wider than --wide. */
+/* Never stretched beyond its own size, so small images stay sharp; never
+   wider than --wide or taller than --pic-h, so a picture is seen whole
+   with room around it. */
 .detail-image,
 .detail-figure img {
     display: block;
-    max-width: min(100%, var(--wide));
-    max-height: calc(100vh - var(--header-h) - 7rem);
+    max-width: var(--wide, 100%);
+    max-height: var(--pic-h, calc(100vh - var(--header-h) - 7rem));
     width: auto;
     height: auto;
     border: 1px solid var(--rule);
@@ -2434,27 +2423,11 @@ a.result-title {
 
 .prose img {
     display: block;
-    max-width: min(100%, var(--wide));
-    max-height: calc(100vh - var(--header-h) - 7rem);   /* always seen whole */
+    max-width: var(--wide, 100%);
+    max-height: var(--pic-h, calc(100vh - var(--header-h) - 7rem));   /* always seen whole */
     width: auto;
     height: auto;
     border: 1px solid var(--rule);
-}
-
-/* A picture that opens in the viewer: a zoom cursor, and the same hover
-   edge as other controls. */
-.prose a:has(> img) {
-    display: inline-block;
-    max-width: 100%;
-    cursor: zoom-in;
-}
-
-.prose a:has(> img):hover img {
-    border-color: var(--ink);
-}
-
-.prose a:has(> img):focus-visible {
-    outline-offset: 4px;
 }
 
 /* A picture sits closer to the text after it than before it. */
@@ -2498,10 +2471,10 @@ a.result-title {
 
     .prose > .side-figure {
         position: relative;
-        z-index: 1;   /* above list items beside it, so the picture can be clicked */
+        z-index: 1;   /* above list items beside it */
         float: right;
         clear: right;
-        width: 48%;
+        width: min(46%, var(--pic-w));
         margin: 0.35rem 0 1.5rem clamp(1.75rem, 2.5vw, 3rem);
     }
 
@@ -2520,7 +2493,7 @@ a.result-title {
 
     .side-figure img {
         max-width: 100%;
-        max-height: calc(100vh - var(--header-h) - 9rem);
+        max-height: var(--pic-h, calc(100vh - var(--header-h) - 9rem));
     }
 
     .side-figure .caption {
@@ -2544,90 +2517,10 @@ a.result-title {
     filter: invert(0.93) hue-rotate(180deg);
 }
 
-:root[data-theme='dark'] .viewer-image.is-light-art {
-    background: #fff;   /* inverted along with the picture */
-}
-
 @media print {
     :root[data-theme='dark'] img.is-light-art {
         filter: none;
     }
-}
-
-/* ---------- The picture viewer ---------- */
-
-.viewer {
-    width: 100vw;
-    max-width: none;
-    height: 100vh;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: rgba(0, 0, 0, 0.96);
-    color: #ececec;
-}
-
-.viewer::backdrop {
-    background: rgba(0, 0, 0, 0.6);
-}
-
-.viewer[open] {
-    display: flex;
-    flex-direction: column;
-}
-
-.viewer-bar {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    z-index: 1;
-}
-
-.viewer-close {
-    border-color: #ececec;
-    background: #000;
-    color: #ececec;
-}
-
-.viewer-close:hover {
-    box-shadow: inset 0 0 0 1px #ececec;
-}
-
-.viewer-figure {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 0;
-    margin: 0;
-    padding: 4rem 1.25rem 1.25rem;
-    gap: 0.75rem;
-    cursor: zoom-out;
-}
-
-.viewer-image {
-    min-height: 0;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    background: #fff;
-    cursor: default;
-}
-
-.viewer-caption {
-    max-width: 60rem;
-    color: #b3b3b3;
-    font-family: var(--serif);
-    font-size: var(--text-read);
-    font-style: italic;
-    line-height: 1.45;
-    text-align: center;
-}
-
-.has-viewer {
-    overflow: hidden;
 }
 
 .prose pre {
