@@ -41,9 +41,9 @@
             });
         }
     </script>
-    <link rel="stylesheet" href="assets/site.css?v=cd1333ebf8">
-    <script src="content/site-content.js?v=e9f4948830" defer></script>
-    <script src="assets/site.js?v=2e4c5147b5" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=30ef5e59ce">
+    <script src="content/site-content.js?v=02929f01b0" defer></script>
+    <script src="assets/site.js?v=f9de2cd3d9" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -70,6 +70,8 @@
                 <button type="button" id="font-toggle" class="pref-button" aria-pressed="false" title="Dyslexia-friendly font"><span aria-hidden="true">Aa</span><span class="visually-hidden">Dyslexia-friendly font</span></button>
             </div>
         </div>
+        <!-- How far through a project or post the reader is (site.js). -->
+        <div id="read-progress" class="read-progress" aria-hidden="true" hidden></div>
     </header>
 
     <main id="main">
@@ -508,17 +510,22 @@
                     <span id="detail-back-label">All projects</span>
                 </a>
                 <header class="detail-hero">
-                    <div class="detail-heading">
-                        <h1 id="detail-title" class="detail-title" tabindex="-1">Project</h1>
-                        <p id="detail-subtitle" class="detail-subtitle" hidden></p>
-                    </div>
-                    <div class="detail-intro">
-                        <div id="detail-summary" class="detail-intro-text" hidden></div>
-                        <dl id="detail-meta" class="detail-facts"></dl>
-                    </div>
+                    <h1 id="detail-title" class="detail-title" tabindex="-1">Project</h1>
+                    <p id="detail-subtitle" class="detail-subtitle" hidden></p>
+                    <dl id="detail-meta" class="detail-facts"></dl>
                 </header>
                 <div id="detail-figure" class="detail-figure" hidden></div>
-                <div id="detail-body" class="prose"></div>
+                <!-- The article: a contents list in the margin on wide screens, and the
+                     text in one reading column with pictures between the paragraphs. -->
+                <div class="detail-article">
+                    <nav id="detail-toc" class="detail-toc" aria-labelledby="detail-toc-title" hidden>
+                        <div class="detail-toc-inner">
+                            <p id="detail-toc-title" class="detail-toc-title">Contents</p>
+                            <ol id="detail-toc-list" class="detail-toc-list" role="list"></ol>
+                        </div>
+                    </nav>
+                    <div id="detail-body" class="prose"></div>
+                </div>
                 <div id="detail-like" class="like" hidden>
                     <button type="button" id="like-button" class="btn" aria-pressed="false">Like</button>
                     <span id="like-count" class="like-count"></span>

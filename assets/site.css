@@ -878,7 +878,7 @@ main:focus {
 }
 
 .detail-page .prose li + li {
-    margin-top: 0.4rem;
+    margin-top: 0.5em;
 }
 
 .points li::before,
@@ -2114,114 +2114,25 @@ a.result-title {
     border-top: 0;
 }
 
-/* A project or post. Every one follows the same frame: the way back; a
-   header with the title and subtitle at the left and the opening
-   paragraphs at the right, above a strip of facts (Role, Team, Timeline,
-   Tools, Discipline); the lead picture across the page; the sections; then
-   the way on. */
+/* A project or post reads like a blog post: the way back; a centred header
+   with the title, the subtitle and a row of facts; the lead picture, wider
+   than the text; the opening paragraphs as a lede; then the article in one
+   centred reading column, with its pictures between the paragraphs (wider
+   than the text when they have pixels to spare); then the way on. On wide
+   screens a list of the sections sits in the margin, and a thin line under
+   the header shows how far through the article the reader is. */
 .detail-page {
-    /* Pictures in a project are kept to a size that reads easily without
-       filling the screen: at most --pic-w wide (about 0.6 of the size they
-       were drawn at, so their text stays legible) and --pic-h tall, so a
-       page needs little scrolling. */
-    --wide: min(100%, var(--pic-w));
-    --pic-w: 46rem;
-    --pic-h: 44vh;
-    /* Case-study reading text: the page's reading size (16–20px). */
+    /* Reading text: the page's reading size (16–20px). */
     --read-case: clamp(1rem, var(--text-read), 1.25rem);
-}
-
-/* A centred header: the way back, the title, the subtitle and the opening
-   paragraphs on the page's centre line, above a row of facts as wide as the
-   page. */
-.detail-page .back-link {
-    display: flex;
-    width: fit-content;
-    margin-inline: auto;
-}
-
-.detail-hero {
-    margin-top: clamp(0.25rem, 1vw, 0.75rem);
-    text-align: center;
-}
-
-.detail-hero .detail-title {
-    max-width: none;
-}
-
-.detail-hero .detail-subtitle {
-    max-width: 44em;
-    margin-inline: auto;
-}
-
-.detail-intro {
-    margin-top: clamp(1rem, 2vw, 1.5rem);
-}
-
-.detail-intro-text {
-    max-width: min(100%, 75rem);
-    margin-inline: auto;
-    color: var(--graphite);
-    font-family: var(--serif);
-    font-size: var(--read-case);
-    line-height: 1.6;
-    text-wrap: pretty;
-}
-
-.detail-intro-text > * + * {
-    margin-top: 0.75rem;
-}
-
-/* A list among the opening paragraphs: centred lines, numbers and all. */
-.detail-intro-text :is(ul, ol) {
-    padding: 0;
-    list-style-position: inside;
-}
-
-.detail-intro-text li + li {
-    margin-top: 0.2rem;
-}
-
-/* The facts: one row across the page, each fact centred in its own column
-   between hairlines (--facts is the number of facts); two to a row on
-   narrow screens. */
-.detail-facts {
-    display: grid;
-    grid-template-columns: repeat(var(--facts, 4), minmax(0, 1fr));
-    row-gap: 1rem;
-    margin-top: clamp(1.25rem, 2.5vw, 2rem);
-    padding-block: 1rem;
-    border-block: 1px solid var(--rule);
-    font-size: var(--text-small);
-    line-height: 1.5;
-    text-align: center;
-}
-
-.detail-facts > div {
-    padding-inline: clamp(0.75rem, 1.5vw, 1.5rem);
-}
-
-.detail-facts > div + div {
-    border-left: 1px solid var(--rule);
-}
-
-.detail-facts dt {
-    margin-bottom: 0.3rem;
-    color: var(--graphite);
-}
-
-.detail-facts dd {
-    color: var(--ink);
-}
-
-@media (max-width: 48rem) {
-    .detail-facts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .detail-facts > div + div {
-        border-left: 0;
-    }
+    /* The reading column, about 70 characters of the serif... */
+    --col: calc(var(--read-case) * 30);
+    /* ...and the wider measure for pictures, tables and the header. */
+    --wide: min(100%, calc(var(--col) * 1.76));
+    /* No picture taller than this, so each is seen whole with its caption. */
+    --pic-h: 64vh;
+    /* Pictures side by side in a row: at most this tall. */
+    --row-h: 44vh;
+    --row-gap: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 
 .back-link {
@@ -2237,106 +2148,292 @@ a.result-title {
     text-decoration: underline;
 }
 
-.meta-list {
-    margin-top: 1.5rem;
-    font-size: var(--text-small);
+.detail-page .back-link {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
 }
 
-.meta-list dt {
-    color: var(--graphite);
-}
+/* ---------- The header ---------- */
 
-.meta-list dd {
-    margin-bottom: 1rem;
+.detail-hero {
+    max-width: var(--wide);
+    margin: clamp(0.75rem, 2.5vw, 2rem) auto 0;
+    text-align: center;
 }
 
 .detail-title {
-    max-width: 18em;
     font-size: clamp(2.25rem, calc(var(--text-h2) * 1.3), 4.25rem);   /* in step with the section titles */
     line-height: 1.05;
+    text-wrap: balance;
 }
 
 .detail-title:focus {
     outline: none;
 }
 
+/* The subtitle reads as the article's standfirst. */
 .detail-subtitle {
-    margin-top: 0.75rem;
+    max-width: 30em;
+    margin: 1rem auto 0;
     color: var(--graphite);
     font-family: var(--serif);
     font-size: var(--text-h3);
-    line-height: 1.3;
-}
-
-.lede {
-    max-width: calc(var(--measure) * 0.85);
-    margin-top: 2rem;
-    font-family: var(--serif);
-    font-size: var(--text-lede);
     font-style: italic;
-    line-height: 1.45;
+    line-height: 1.3;
+    text-wrap: balance;
 }
 
+/* The facts: a sheet of three columns (two on phones), each fact centred
+   in its cell, the cells divided by hairlines; six facts make two rows of
+   three, so even a long one (a team of several people) keeps short
+   lines. */
+.detail-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    border-block: 1px solid var(--rule);
+    font-size: var(--text-small);
+    line-height: 1.5;
+    text-align: center;
+}
+
+.detail-facts > div {
+    padding: 1rem clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.detail-facts > div:not(:nth-child(3n + 1)) {
+    border-left: 1px solid var(--rule);
+}
+
+.detail-facts > div:nth-child(n + 4) {
+    border-top: 1px solid var(--rule);
+}
+
+.detail-facts dt {
+    margin-bottom: 0.3rem;
+    color: var(--graphite);
+}
+
+.detail-facts dd {
+    color: var(--ink);
+    text-wrap: balance;
+}
+
+@media (max-width: 40rem) {
+    .detail-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-facts > div:not(:nth-child(3n + 1)) {
+        border-left: 0;
+    }
+
+    .detail-facts > div:nth-child(n + 4) {
+        border-top: 0;
+    }
+
+    .detail-facts > div:nth-child(2n) {
+        border-left: 1px solid var(--rule);
+    }
+
+    .detail-facts > div:nth-child(n + 3) {
+        border-top: 1px solid var(--rule);
+    }
+}
+
+/* ---------- Pictures ---------- */
+
+/* The lead picture opens the article, as wide as the header. */
 .detail-figure {
-    margin-top: clamp(1.25rem, 2.5vw, 2rem);
-    font-size: var(--read-case);   /* --wide measured as in the text */
+    max-width: var(--wide);
+    margin: clamp(2rem, 4vw, 3rem) auto 0;
+    font-size: var(--read-case);
 }
 
-/* Never stretched beyond its own size, so small images stay sharp; never
-   wider than --wide or taller than --pic-h, so a picture is seen whole
-   with room around it. */
-.detail-image,
-.detail-figure img {
+/* A picture and its caption. As wide as its column allows, but never
+   stretched beyond its own size (--w, in pixels), so small pictures stay
+   sharp, and never taller than --pic-h; its shape (--a, width over height)
+   keeps its space before it loads, so the page does not jump while it is
+   read. Pictures are not links. */
+.post-figure {
+    margin: 0;
+}
+
+.post-figure img {
     display: block;
-    max-width: var(--wide, 100%);
-    max-height: var(--pic-h, calc(100vh - var(--header-h) - 7rem));
-    width: auto;
+    width: min(100%, calc(var(--w, 4000) * 1px), calc(var(--pic-h) * var(--a, 1.5)));
     height: auto;
+    aspect-ratio: var(--a);
+    margin-inline: auto;
     border: 1px solid var(--rule);
 }
 
-/* Case studies and posts: the serif at reading size, across the full
-   width of the page like every other section; pictures, tables and code
-   too, up to their own size. */
+.post-figure.is-lead img {
+    width: min(100%, calc(var(--w, 4000) * 1px), calc(70vh * var(--a, 1.5)));
+}
+
+/* A post's cover picture, whose size is not known in advance. */
+.post-figure img:not([width]) {
+    width: auto;
+    max-width: 100%;
+    max-height: var(--pic-h);
+    aspect-ratio: auto;
+}
+
+.post-figure figcaption {
+    max-width: var(--col);
+    margin: 0.75rem auto 0;
+    color: var(--graphite);
+    font-family: var(--serif);
+    font-size: 0.85em;
+    font-style: italic;
+    line-height: 1.45;
+    text-align: center;
+    text-wrap: balance;
+}
+
+/* Pictures that follow one another sit side by side, all one height: each
+   takes a share of the row that follows its shape (--a, its width over its
+   height), and the row is no taller than --row-h (--sum is the shapes'
+   total, --n the number of pictures). */
+.post-row {
+    display: flex;
+    justify-content: center;
+    gap: var(--row-gap);
+}
+
+.post-row > .post-figure {
+    flex: var(--a, 1) 1 0;
+    min-width: 0;
+}
+
+.post-row img {
+    width: 100%;
+}
+
+/* ---------- The article ---------- */
+
+.detail-article {
+    position: relative;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    font-size: var(--read-case);   /* the contents list is placed in these units */
+    container-type: inline-size;
+}
+
+/* One reading column, centred; pictures, rows and wide tables may run out
+   to the wider measure on either side of it. */
 .prose {
-    /* Long reading at the page's reading size (16px to 20px). Pictures
-       follow .detail-page's --wide. */
-    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: [wide-start] minmax(0, 1fr) [text-start] minmax(0, var(--col)) [text-end] minmax(0, 1fr) [wide-end];
     color: var(--graphite);
     font-family: var(--serif);
     font-size: var(--read-case);
-    line-height: 1.5;
+    line-height: 1.7;
     overflow-wrap: break-word;
 }
 
-
-
-.prose > :is(p, ul, ol, h2, h3, h4, blockquote, dl, hr) {
-    max-width: none;
+.prose > * {
+    grid-column: text;
+    min-width: 0;
 }
 
+.prose > .is-wide {
+    grid-column: wide;
+    justify-self: center;
+    width: 100%;
+    max-width: var(--wide);
+}
+
+.prose > .post-row {
+    max-width: min(var(--wide), calc(var(--sum, 3) * var(--row-h) + (var(--n, 2) - 1) * var(--row-gap)));
+}
+
+/* Spacing: the grid keeps every gap as set (margins do not merge). */
 .prose > * + * {
-    margin-top: 0.9rem;
+    margin-top: 1.1em;
 }
 
-.prose h2,
-.prose h3,
-.prose h4 {
-    margin-top: 1.75rem;
+.prose > h2 {
+    margin-top: 2.75em;
+}
+
+.prose > :is(h3, h4) {
+    margin-top: 2em;
+}
+
+.prose > :is(h2, h3, h4) + * {
+    margin-top: 1em;
+}
+
+.prose > :is(.post-figure, .post-row, .table-scroll, table),
+.prose > :is(.post-figure, .post-row, .table-scroll, table) + * {
+    margin-top: 2.25em;
+}
+
+.prose > :is(h2, h3, h4) + :is(.post-figure, .post-row, .table-scroll, table) {
+    margin-top: 1.5em;
+}
+
+/* The opening paragraphs, a size up and in the main ink. */
+.post-lede {
     color: var(--ink);
+    font-size: 1.18em;
+    line-height: 1.6;
 }
 
+.post-lede > * + * {
+    margin-top: 0.75em;
+}
+
+.prose > .post-lede + * {
+    margin-top: 2.5em;
+}
+
+/* Section headings: centred under a short rule, like chapter breaks; a
+   long one wraps into even lines. */
 .prose h2 {
-    margin-top: 2.25rem;
-    font-size: calc(var(--text-h3) * 1.15);
+    color: var(--ink);
+    font-size: calc(var(--text-h3) * 1.05);
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.prose h2::before {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    margin: 0 auto 1.1rem;
+    border-top: 1px solid var(--field);
+}
+
+.prose h2:focus {
+    outline: none;
 }
 
 .prose h3 {
+    color: var(--ink);
     font-size: var(--text-h3);
+    line-height: 1.25;
+    text-align: center;
 }
 
 .prose h4 {
-    font-size: calc(var(--text-read) * 1.1);
+    color: var(--ink);
+    font-size: 1.1em;
+    text-align: center;
+}
+
+/* Text is justified (from tablet width up; phone lines are too short to
+   justify without wide gaps), with words broken where needed to keep the
+   spacing even. */
+@media (min-width: 40rem) {
+    .prose :is(p, li) {
+        text-align: justify;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
 }
 
 .prose ul {
@@ -2344,87 +2441,20 @@ a.result-title {
     list-style: none;
 }
 
+/* Numbered points are drawn like the dashes. */
 .prose ol {
-    padding-left: 1.75rem;
-}
-
-.prose li > ul,
-.prose li > ol {
-    margin-top: 0.75rem;
-}
-
-.prose a {
-    color: var(--ink);
-}
-
-.prose img {
-    display: block;
-    width: auto;
-    max-width: 100%;
-    max-height: var(--pic-h, calc(100vh - var(--header-h) - 7rem));   /* always seen whole */
-    height: auto;
-    margin-inline: auto;
-    border: 1px solid var(--rule);
-}
-
-/* ---------- Case studies: centred, filled, wrapped ----------
-
-   Headings sit centred between two hairlines. Text is justified (from
-   tablet width up), so every full line runs from edge to edge, with words
-   broken where needed to keep the spacing even. Every picture sits beside the text it illustrates, with
-   the text wrapping round it, alternately on the right and on the left
-   (layoutPictures and fitPictures in site.js size each one to end with its
-   text, so no empty band opens beside or under it). Pictures with too little
-   text beside them sit side by side in rows as wide as the page, all the
-   same height; strips of screens run across the page. A list with no
-   picture beside it runs in two columns. Pictures are never enlarged past
-   their own size or made taller than --pic-h, and are not links. */
-
-/* Justified from tablet width up; phone lines are too short to justify
-   without wide gaps between words. */
-@media (min-width: 40rem) {
-    .detail-page .prose :is(p, li) {
-        text-align: justify;
-        -webkit-hyphens: auto;
-        hyphens: auto;
-    }
-}
-
-.detail-page .prose h2 {
-    display: flex;
-    align-items: center;
-    gap: clamp(0.75rem, 1.5vw, 1.5rem);
-    text-align: center;
-}
-
-.detail-page .prose h2::before,
-.detail-page .prose h2::after {
-    content: '';
-    flex: 1 1 1.5rem;
-    min-width: 1.5rem;
-    border-top: 1px solid var(--rule);
-}
-
-.detail-page .prose :is(h3, h4) {
-    text-align: center;
-}
-
-/* Numbered points are drawn like the dashes. Beside a picture (fitPictures
-   marks the list .is-beside) the dash or number leads the first line
-   instead of hanging in the margin, where the picture would cover it. */
-.detail-page .prose ol {
-    padding-left: 0;
+    padding: 0;
     list-style: none;
     counter-reset: point;
 }
 
-.detail-page .prose ol > li {
+.prose ol > li {
     position: relative;
     padding-left: 1.75rem;
     counter-increment: point;
 }
 
-.detail-page .prose ol > li::before {
+.prose ol > li::before {
     content: counter(point) '.';
     position: absolute;
     left: 0;
@@ -2432,182 +2462,115 @@ a.result-title {
     font-variant-numeric: tabular-nums;
 }
 
-.detail-page .prose > :is(ul, ol).is-beside > li {
-    padding-left: 0;
+.prose li > :is(ul, ol) {
+    margin-top: 0.5em;
 }
 
-.detail-page .prose > :is(ul, ol).is-beside > li::before {
-    position: static;
-    margin-right: 0.6em;
+.prose a {
+    color: var(--ink);
 }
 
-.prose p:has(> img) {
-    text-align: center;
+.prose strong {
+    color: var(--ink);
 }
 
-.prose > p:has(> img) {
-    margin-top: 1.25rem;
+/* ---------- Contents, in the margin on wide screens ---------- */
+
+/* Only where the margin beside the pictures has room for it: the article
+   must be about 86 reading-size ems wide (1817px windows and up, depending
+   on the window's height). */
+.detail-toc {
+    display: none;
 }
 
-/* The italic line under a picture is its caption: smaller, centred under
-   the picture, in the secondary colour. */
-.prose .caption,
-.detail-figure .caption,
-.detail-page .prose .caption {
-    margin: 0.5rem auto 0.75rem;
+@container (min-width: 86em) {
+    .detail-toc:not([hidden]) {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(15rem, calc((100% - var(--col) * 1.76) / 2 - 3em));
+    }
+}
+
+.detail-toc-inner {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+    max-height: calc(100vh - var(--header-h) - 4rem);
+    overflow-y: auto;
+}
+
+.detail-toc-title {
+    margin-bottom: 0.75rem;
     color: var(--graphite);
-    font-size: 0.85em;
-    line-height: 1.45;
-    text-align: center;
-    -webkit-hyphens: manual;
-    hyphens: manual;
+    font-size: var(--text-small);
 }
 
-.side-figure > p:has(> img) {
-    margin-top: 0;
+.detail-toc-list {
+    border-left: 1px solid var(--rule);
 }
 
-.prose > .side-figure {
-    margin-top: 1.25rem;
+.detail-toc-list a {
+    display: block;
+    margin-left: -1px;
+    padding: 0.4rem 0 0.4rem 1rem;
+    border-left: 2px solid transparent;
+    color: var(--graphite);
+    font-size: var(--text-small);
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.prose > .side-figure + * {
-    margin-top: 1rem;
+.detail-toc-list a:hover {
+    color: var(--ink);
 }
 
-/* Tables run the full width of the page. */
-.detail-page .table-scroll {
-    max-width: none;
+.detail-toc-list a[aria-current] {
+    border-left-color: var(--ink);
+    color: var(--ink);
 }
 
-/* A row of pictures: each picture's share of the width follows its shape
-   (--a, its width over its height), so they all come out the same height
-   and together fill the row. */
-.prose > .picture-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem clamp(1rem, 2vw, 1.75rem);
-    clear: both;
-    margin: 1.25rem auto 0;
+/* ---------- How far through the article ---------- */
+
+.read-progress {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--ink);
+    transform: scaleX(var(--read, 0));
+    transform-origin: left center;
+    pointer-events: none;
 }
 
-.picture-row-item {
-    flex: var(--a, 1) 1 0;
-    min-width: min(14rem, 100%);
+.read-progress[hidden] {
+    display: none;
 }
 
-.picture-row-item > p {
-    margin: 0;
-}
+/* ---------- Phones ---------- */
 
-.prose .picture-row-item img {
-    width: 100%;
-    max-width: none;
-    max-height: none;
-}
-
-@media (min-width: 64rem) {
-    .detail-page .prose {
-        display: flow-root;   /* the last picture stays inside the page */
-        line-height: 1.55;
+@media (max-width: 40rem) {
+    .post-lede {
+        font-size: 1.1em;
     }
 
-    .prose > .side-figure {
-        position: relative;
-        z-index: 1;
-        float: right;
-        clear: both;
-        width: min(40%, var(--pic-w));
-        margin: 0.3rem 0 1rem clamp(1.5rem, 2.5vw, 2.75rem);
+    /* A row of pictures becomes one picture after another. */
+    .post-row {
+        flex-direction: column;
     }
 
-    .prose > .side-figure.is-left {
-        float: left;
-        margin: 0.3rem clamp(1.5rem, 2.5vw, 2.75rem) 1rem 0;
-    }
-
-    .prose > .side-figure img {
-        width: 100%;
-        max-width: none;
-        max-height: none;
-    }
-
-    /* Beside a picture, the text starts level with its top. */
-    .prose > .side-figure:not(.is-across) + * {
-        margin-top: 0;
-    }
-
-    /* A picture with no text that can sit beside it: centred across the page
-       above its text. A strip of screens that fits the page's width fills it. */
-    .prose > .side-figure.is-across {
-        float: none;
-        clear: both;
-        width: auto;
-        margin: 1.25rem 0 1rem;
-    }
-
-    .prose > .side-figure.is-across img {
-        width: auto;
-        max-width: 100%;
-        max-height: var(--pic-h);
-    }
-
-    .prose > .side-figure.is-full img {
-        width: 100%;
-        max-height: none;
-    }
-
-    /* Short points as cells of one width, side by side; the spaces between
-       them are justified, so each full line of cells spans the page. */
-    .detail-page .prose > :is(ul, ol).is-measure > li {
-        display: inline-block;
-        width: max-content;
-    }
-
-    .detail-page .prose > :is(ul, ol).is-cells {
-        margin-left: -1.5em;   /* the gap before the first cell of each line */
-    }
-
-    .detail-page .prose > :is(ul, ol).is-cells > li {
-        display: inline-block;
-        width: var(--cell);
-        margin: 0 0 0.4rem 1.5em;
-        text-align: left;   /* a short point in a narrow cell, without gaps */
-        -webkit-hyphens: manual;
-        hyphens: manual;
-        vertical-align: top;
-    }
-
-    /* Beside a picture on the left the spacing goes after each cell, so the
-       first cell of each line starts with the text beside the picture. */
-    .detail-page .prose > :is(ul, ol).is-cells.is-flip {
-        margin-left: 0;
-        margin-right: -1.5em;
-    }
-
-    .detail-page .prose > :is(ul, ol).is-cells.is-flip > li {
-        margin: 0 1.5em 0.4rem 0;
-    }
-
-    .detail-page .prose > :is(ul, ol).is-cols {
-        columns: 2;
-        column-gap: clamp(2rem, 4vw, 4rem);
-    }
-
-    .detail-page .prose > :is(ul, ol).is-cols > li {
-        margin: 0 0 0.4rem;
-        break-inside: avoid;
+    .post-row > .post-figure {
+        flex: none;
     }
 }
 
 @media print {
-    .prose > .side-figure {
-        width: auto !important;
-    }
-
-    .prose > .picture-row {
-        max-width: none !important;
+    .detail-toc,
+    .read-progress {
+        display: none !important;
     }
 }
 
@@ -2692,6 +2655,7 @@ a.result-title {
 .like {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 1rem;
     margin-top: 3rem;
@@ -2710,15 +2674,23 @@ a.result-title {
 .pager {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-    margin-top: 2.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
+    gap: clamp(1rem, 2vw, 1.5rem);
+    max-width: var(--wide);
+    margin: clamp(3rem, 6vw, 4.5rem) auto 0;
 }
 
+/* The way on: the previous and next project as two cards. */
 .pager a {
     display: block;
+    padding: 1.25rem 1.5rem 1.4rem;
+    border: 1px solid var(--rule);
     text-decoration: none;
+    transition: border-color 0.15s ease;
+}
+
+.pager a:hover,
+.pager a:focus-visible {
+    border-color: var(--ink);
 }
 
 .pager-next {
@@ -2740,17 +2712,37 @@ a.result-title {
 
 .pager-title {
     display: block;
-    margin-top: 0.2rem;
+    margin-top: 0.5rem;
     font-family: var(--serif);
     font-size: var(--text-h3);
     font-weight: 600;
     line-height: 1.2;
 }
 
+.pager-sub {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--graphite);
+    font-family: var(--serif);
+    font-size: var(--read-case);
+    font-style: italic;
+    line-height: 1.35;
+}
+
 .pager a:hover .pager-title {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.18em;
+}
+
+@media (max-width: 40rem) {
+    .pager {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pager-next {
+        grid-column: 1;
+    }
 }
 
 /* ---------- Footer ---------- */

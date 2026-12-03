@@ -255,6 +255,9 @@ function buildProjects(errors) {
                     tags: asList(data.tags),
                     // Skill names exactly as they appear in the Skills section, separated by " | ".
                     skills: String(data.skills || '').split('|').map(skill => skill.trim()).filter(Boolean),
+                    // Minutes to read at 200 words a minute, as for posts; pictures and
+                    // table rows are left out of the count.
+                    readingMinutes: Math.max(1, Math.ceil(body.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/^\|.*$/gm, ' ').trim().split(/\s+/).filter(Boolean).length / 200)),
                     html: renderMarkdown(body)
                 }
             };
