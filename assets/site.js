@@ -802,9 +802,9 @@
     // Every role, every point under a role (data-skills in index.html) and every
     // project (the "skills" line in its .md file) lists the skills it involved,
     // spelled exactly as in the Skills section. A skill used somewhere becomes a
-    // button; pressing it lists that work right under its group.
+    // button; pressing it lists that work in a panel that opens right under it.
     function setupSkills() {
-        const chips = [...document.querySelectorAll('#skills .chips li')];
+        const chips = [...document.querySelectorAll('#skills .chips > li')];
         if (!chips.length) return;
         const listed = node => (node.getAttribute('data-skills') || '').split('|').map(name => name.trim()).filter(Boolean);
         const text = node => (node ? node.textContent.trim() : '');
@@ -834,11 +834,193 @@
 
         const status = el('p', { class: 'visually-hidden', role: 'status' });
         const panel = el('div', { class: 'skill-results', hidden: true });
+        // The panel opens right under the pressed skill: it sits in an item of
+        // its own in the skills list, placed after the last skill on the
+        // pressed skill's line, so the skills above stay where they are and
+        // the lines below move down to make room. (An item, not a bare box:
+        // a list may only hold items.) Closed, it stays where it was, hidden.
+        const slot = el('li', { class: 'skill-slot', hidden: true }, panel);
         let active = null;   // { skill, button }
+        let notchX = null;   // where the point on the panel's top edge is, in px from the list's left
+
+        // Opening, closing and moving the panel are animated, unless the
+        // visitor asks for less motion (or the browser cannot animate).
+        const DURATION = 280;
+        const EASE = 'cubic-bezier(0.2, 0, 0, 1)';
+        const moving = () => typeof slot.animate === 'function'
+            && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        let growing = null;   // the panel's running height animation
+
+        // The last skill on the same line as `item`, as the skills fall with
+        // the panel (and any copy of it still folding away) out of their line.
+        function lineEnd(item) {
+            const list = item.parentElement;
+            const aside = [...list.children].filter(node => node.classList.contains('skill-slot'));
+            aside.forEach(node => node.classList.add('is-measuring'));
+            const items = [...list.children].filter(node => !node.classList.contains('skill-slot'));
+            const top = item.offsetTop;
+            let end = item;
+            for (let i = items.indexOf(item) + 1; i < items.length && Math.abs(items[i].offsetTop - top) < 2; i++) end = items[i];
+            aside.forEach(node => node.classList.remove('is-measuring'));
+            return end;
+        }
+
+        // Puts the point on the panel's top edge under the pressed skill. It
+        // slides there when the panel stays on the same line, and is simply
+        // put there otherwise.
+        function placeNotch(button, slide) {
+            const list = slot.parentElement;
+            if (!list) return;
+            const box = list.getBoundingClientRect();
+            const skill = button.getBoundingClientRect();
+            const x = Math.round(Math.min(box.width - 18, Math.max(18, skill.left + skill.width / 2 - box.left)));
+            if (x === notchX) return;
+            notchX = x;
+            if (!slide) slot.classList.add('is-placing');
+            panel.style.setProperty('--notch-x', `${x}px`);
+            if (!slide) {
+                void panel.offsetWidth;   // takes the new place before the slide is allowed again
+                slot.classList.remove('is-placing');
+            }
+        }
+
+        function stopGrowing() {
+            if (!growing) return;
+            const animation = growing;
+            growing = null;
+            animation.cancel();
+            slot.classList.remove('is-moving');
+        }
+
+        // Takes the panel from the height it had to the height it needs now,
+        // clipped on the way; the lines below follow it.
+        function grow(from) {
+            if (!moving()) return;
+            const to = slot.getBoundingClientRect().height;
+            if (Math.abs(to - from) < 1) return;
+            slot.classList.add('is-moving');
+            const animation = slot.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: DURATION, easing: EASE });
+            growing = animation;
+            const done = () => {
+                if (growing !== animation) return;
+                growing = null;
+                slot.classList.remove('is-moving');
+            };
+            animation.onfinish = done;
+            animation.oncancel = done;
+        }
+
+        // New contents fade in as the panel opens or changes.
+        function fadeIn() {
+            if (!moving()) return;
+            for (const child of panel.children) {
+                child.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 40, easing: 'ease-out', fill: 'backwards' });
+            }
+        }
+
+        // Leaves a copy of the open panel in its place, to fold up and go,
+        // while the panel itself closes or moves at once. The copy is hidden
+        // from assistive technology and cannot be used.
+        function leaveCopy() {
+            if (!slot.isConnected || slot.hidden || panel.hidden) return;
+            const height = slot.getBoundingClientRect().height;
+            stopGrowing();
+            if (!moving() || height < 1) return;
+            const copy = slot.cloneNode(true);
+            copy.classList.remove('is-placing');
+            copy.classList.add('is-leaving');
+            copy.setAttribute('aria-hidden', 'true');
+            copy.setAttribute('inert', '');
+            const inner = copy.querySelector('.skill-results');
+            if (inner) inner.className = 'skill-results-ghost';   // only the panel itself answers to .skill-results
+            slot.before(copy);
+            const fold = copy.animate([{ height: `${height}px` }, { height: '0px' }], { duration: DURATION, easing: EASE, fill: 'forwards' });
+            if (inner) inner.animate([{ opacity: 1 }, { opacity: 0 }], { duration: Math.round(DURATION * 0.75), easing: 'ease-in', fill: 'forwards' });
+            const gone = () => copy.remove();
+            fold.onfinish = gone;
+            fold.oncancel = gone;
+        }
+
+        // Keeps the pressed skill where it is on the screen while a copy
+        // above it folds up (the page would otherwise slide up under the
+        // pointer). Anything else that moves the page takes over at once:
+        // the visitor scrolling, pressing a key or the pointer, a link being
+        // followed, or another skill being pressed.
+        let stillRun = 0;
+        function keepStill(node, top) {
+            const run = ++stillRun;
+            // The browser's own scroll anchoring would correct the same drift
+            // with an anchor of its own choosing; it is off meanwhile (on the
+            // body: Chrome ignores it on the root element here).
+            const root = document.body;
+            let expected = window.scrollY;
+            const fix = () => {
+                const drift = node.getBoundingClientRect().top - top;
+                if (Math.abs(drift) >= 0.5) jumpTo(window.scrollY + drift);
+                expected = window.scrollY;
+            };
+            fix();
+            if (!moving()) {
+                root.style.removeProperty('overflow-anchor');
+                return;
+            }
+            const until = performance.now() + DURATION + 60;
+            let done = false;
+            const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+            const leaving = ['hashchange', 'popstate'];
+            const finish = () => {
+                if (done) return;
+                done = true;
+                if (run === stillRun) root.style.removeProperty('overflow-anchor');
+                inputs.forEach(name => window.removeEventListener(name, takeOver, true));
+                leaving.forEach(name => window.removeEventListener(name, finish));
+            };
+            // The visitor scrolls, presses a key or the pointer: what is still
+            // folding up above the skill goes at once, the page held where it
+            // is, and their scroll or press carries on from there.
+            function takeOver() {
+                if (done) return;
+                document.querySelectorAll('#skills .skill-slot.is-leaving').forEach(copy => {
+                    if (copy.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING) copy.remove();
+                });
+                if (Math.abs(window.scrollY - expected) <= 1) fix();
+                finish();
+            }
+            root.style.setProperty('overflow-anchor', 'none');
+            inputs.forEach(name => window.addEventListener(name, takeOver, { capture: true, passive: true }));
+            leaving.forEach(name => window.addEventListener(name, finish));
+            const step = now => {
+                if (done) return;
+                // Something else moved the page (a link followed, a script):
+                // that stands.
+                if (run !== stillRun || Math.abs(window.scrollY - expected) > 1) { finish(); return; }
+                fix();
+                if (now < until) requestAnimationFrame(step);
+                else finish();
+            };
+            requestAnimationFrame(step);
+        }
+
+        // Brings a skill back into view after its panel closes, if it is out
+        // of sight (under the header, or below the window).
+        function showSkill(button) {
+            if (!button || !button.isConnected) return;
+            const box = button.getBoundingClientRect();
+            const header = document.querySelector('.site-header');
+            const top = header ? header.getBoundingClientRect().bottom : 0;
+            if (box.top >= top && box.bottom <= window.innerHeight) return;
+            try {
+                button.scrollIntoView({ block: 'nearest', behavior: moving() ? 'smooth' : 'instant' });
+            } catch (error) {
+                button.scrollIntoView(false);
+            }
+        }
 
         function close() {
             if (active) active.button.setAttribute('aria-pressed', 'false');
             active = null;
+            leaveCopy();
+            slot.hidden = true;
             panel.hidden = true;
             status.textContent = '';
         }
@@ -880,6 +1062,15 @@
         }
 
         function open(skill, button, found) {
+            const top = button.getBoundingClientRect().top;
+            const end = lineEnd(button.closest('li'));
+            // Another skill on the same line: the panel stays and changes.
+            // Anywhere else: a copy folds up where it was, and it opens here.
+            const stays = slot.isConnected && !slot.hidden && !panel.hidden && slot.previousElementSibling === end;
+            const from = stays ? slot.getBoundingClientRect().height : 0;
+            if (!stays) leaveCopy();
+            stopGrowing();
+
             if (active) active.button.setAttribute('aria-pressed', 'false');
             active = { skill, button };
             button.setAttribute('aria-pressed', 'true');
@@ -896,12 +1087,13 @@
                 const last = active && active.button;
                 close();
                 focusQuietly(last);
+                showSkill(last);
             });
             fill(panel, el('div', { class: 'skill-results-head' },
-                el('div', null,
+                closeButton,
+                el('div', { class: 'skill-results-heading' },
                     el('h4', { class: 'skill-results-title' }, skill),
-                    el('p', { class: 'skill-results-summary' }, `Used in ${joinList(parts)}`)),
-                closeButton));
+                    el('p', { class: 'skill-results-summary' }, `Used in ${joinList(parts)}`))));
 
             if (work.length) {
                 panel.append(group('Work experience', work.length,
@@ -916,10 +1108,50 @@
                     el('ul', { class: 'skill-results-projects', role: 'list' }, ...found.inProjects.map(projectResult))));
             }
 
-            // Show the results right under the group the skill belongs to.
-            button.closest('.skill-group').append(panel);
+            if (!stays) {
+                end.after(slot);
+                notchX = null;
+            }
+            slot.hidden = false;
             panel.hidden = false;
-            status.textContent = `${skill}: used in ${joinList(parts)}, listed below the group`;
+            placeNotch(button, stays);
+            grow(from);
+            fadeIn();
+            keepStill(button, top);
+            status.textContent = `${skill}: used in ${joinList(parts)}, listed below it`;
+        }
+
+        // When the skills fall differently (another window width, the other
+        // typeface, a larger text size), the open panel moves to the end of
+        // the pressed skill's line again, and anything still folding away
+        // goes at once. Changes in height alone (the panel itself opening)
+        // are left alone.
+        function reposition() {
+            if (!active || slot.hidden || !slot.isConnected || !slot.parentElement.offsetWidth) return;
+            const end = lineEnd(active.button.closest('li'));
+            if (slot.previousElementSibling !== end) {
+                document.querySelectorAll('#skills .skill-slot.is-leaving').forEach(copy => copy.remove());
+                const focused = slot.contains(document.activeElement) ? document.activeElement : null;
+                stopGrowing();
+                end.after(slot);
+                if (focused) focusQuietly(focused);
+            }
+            placeNotch(active.button, false);
+        }
+        if ('ResizeObserver' in window) {
+            const widths = new WeakMap();
+            const watch = new ResizeObserver(entries => {
+                const relaid = entries.some(entry => {
+                    if (!entry.target.classList.contains('chips')) return true;   // a skill changed size
+                    const width = Math.round(entry.contentRect.width);
+                    const before = widths.get(entry.target);
+                    widths.set(entry.target, width);
+                    return before !== width;
+                });
+                if (relaid) reposition();
+            });
+            for (const list of document.querySelectorAll('#skills .chips')) watch.observe(list);
+            for (const chip of chips) watch.observe(chip);
         }
 
         // Escape closes the results, unless the visitor is typing in a field.
@@ -932,7 +1164,10 @@
             const last = active.button;
             const focusWasHere = panel.contains(document.activeElement) || document.activeElement === last;
             close();
-            if (focusWasHere) focusQuietly(last);
+            if (focusWasHere) {
+                focusQuietly(last);
+                showSkill(last);
+            }
         });
 
         for (const chip of chips) {

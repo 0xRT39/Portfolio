@@ -1741,7 +1741,7 @@ main:focus {
     }
 }
 
-.chips li {
+.chips > li {
     padding: 0.4rem 0.85rem;
     border: 1px solid var(--rule);
     color: var(--graphite);
@@ -1749,7 +1749,7 @@ main:focus {
 }
 
 /* A skill that is tied to roles or projects is a button; the rest stay labels. */
-.chips li.has-button {
+.chips > li.has-button {
     padding: 0;
     border: 0;
 }
@@ -1766,6 +1766,7 @@ main:focus {
     line-height: 1.45;
     text-align: left;
     cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .chip-button:hover {
@@ -1794,34 +1795,97 @@ main:focus {
     }
 }
 
-/* Where the pressed skill was used: listed under its group. */
-/* What a pressed skill was used in: a panel under its group, across the
-   full width. A header with the skill and a count of where it was used,
-   then capitalised groups (Work experience, Internships, Projects). Roles
-   show their dates, title, organisation and the points that used the
-   skill, set exactly as in Experience; projects are small cards like the
-   ones in Projects. The panel stands slightly proud, like the Internships
-   button. */
-.skill-group > .skill-results {
-    grid-column: 1 / -1;
+/* What a pressed skill was used in: a panel that opens right under the
+   pressed skill, in a full-width item of its list placed after the last
+   skill on the same line (site.js), so the skills above stay put and the
+   lines below move down to make room. A point on its top edge sits under
+   the pressed skill (--notch-x, set in site.js). A header with the Close
+   button on the left, the skill and a count of where it was used, then
+   capitalised groups (Work experience, Internships, Projects). Roles show
+   their dates, title, organisation and the points that used the skill,
+   set exactly as in Experience; projects are small cards like the ones in
+   Projects. The panel stands slightly proud, like the Internships button.
+
+   Opening, closing and moving it are animated in site.js: the item grows
+   or shrinks in height while it is clipped (.is-moving); a copy of the
+   panel left behind folds away (.is-leaving) while the panel itself has
+   already closed or moved. */
+.chips > li.skill-slot {
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-size: inherit;
 }
 
-.skill-results {
-    margin-top: 1.5rem;
+.skill-slot.is-moving,
+.skill-slot.is-leaving {
+    clip-path: inset(0 -0.75rem -0.75rem -0.75rem);
+}
+
+/* A copy folding away keeps its foot in place and slides up out of
+   sight, back into the skill it came from. */
+.skill-slot.is-leaving {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    pointer-events: none;
+}
+
+/* Taken out of the line for a moment while site.js measures where the
+   skills fall without it. */
+.skill-slot.is-measuring {
+    position: absolute;
+}
+
+.skill-results,
+.skill-results-ghost {
+    position: relative;
+    margin: 0.7rem 0 1.25rem;
     padding: clamp(1.25rem, 2.5vw, 2rem);
     border: 1px solid var(--ink);
     background: var(--paper);
     box-shadow: 3px 3px 0 var(--field);
 }
 
+/* The point under the pressed skill: a square turned on its corner, its
+   two upper sides drawn in ink, its lower half covering the panel's top
+   edge so the outline runs on round it. It slides along when another
+   skill on the same line is pressed. */
+.skill-results::before,
+.skill-results-ghost::before {
+    content: '';
+    position: absolute;
+    top: calc(-0.4rem - 0.5px);
+    left: calc(var(--notch-x, 2rem) - 0.4rem);
+    box-sizing: border-box;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-top: 1px solid var(--ink);
+    border-left: 1px solid var(--ink);
+    background: var(--paper);
+    transform: rotate(45deg);
+    transition: left 0.28s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.skill-slot.is-placing .skill-results::before {
+    transition: none;
+}
+
+/* The Close button on the left, then the skill and where it was used. */
 .skill-results-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem 2rem;
+    align-items: center;
+    gap: 1rem 1.5rem;
     padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--ink);
+}
+
+.skill-results-heading {
+    flex: 1 1 14rem;
+    min-width: 0;
 }
 
 .skill-results-title {
@@ -1835,6 +1899,7 @@ main:focus {
 }
 
 .skill-results-close {
+    flex: none;
     gap: 0.5rem;
     min-height: 2.75rem;
     padding: 0.5rem 1rem;
@@ -2778,7 +2843,10 @@ a.result-title {
     .icon,
     .track-toggle,
     .track-toggle-icon .icon,
-    .row-dock-inner {
+    .row-dock-inner,
+    .chip-button,
+    .skill-results::before,
+    .skill-results-ghost::before {
         transition: none;
     }
 
@@ -3094,15 +3162,24 @@ a.result-title {
         margin-top: 0.3rem;
     }
 
-    .chips li {
+    .chips > li {
         display: inline;
         padding: 0;
         border: 0;
         font-size: var(--text-base);
     }
 
-    .chips li:not(:last-child)::after {
+    .chips > li:not(:last-child)::after {
         content: ', ';
+    }
+
+    /* An open results panel is left off paper, and so is its comma. */
+    .chips > li.skill-slot {
+        display: none !important;
+    }
+
+    .chips > li:has(+ .skill-slot:last-child)::after {
+        content: none;
     }
 
     .schools {
