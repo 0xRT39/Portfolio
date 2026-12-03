@@ -14,9 +14,9 @@ skills: Usability testing (moderated and unmoderated) | Think-aloud testing | Se
 
 Missed follow-up appointments delay diagnoses, let conditions get worse and leave slots empty that other patients need. Depending on the clinic, 12% to 80% of booked follow-ups go unattended. In the US the lost revenue is estimated at $150 billion a year. Our team of three designed SmartSlot, a scheduling system that uses AI to spot which follow-ups are at risk. It then gives schedulers, physicians and patients the right tools to keep each one on the calendar. I led the user research.
 
-| Role | Team | When | Tools |
-| --- | --- | --- | --- |
-| Research lead and designer | Three designers | Feb–May 2025 | Figma, Zoom, spreadsheet coding |
+| Role | When | Tools |
+| --- | --- | --- |
+| Research lead and designer | Feb–May 2025 | Figma, Zoom, spreadsheet coding |
 
 ![SmartSlot scheduler dashboard: totals for appointments, scheduled, no-shows and cancellations, patient statistics charts, and a scheduled-appointments table with status and actions.](assets/projects/smartslot/scheduler-dashboard.webp)
 

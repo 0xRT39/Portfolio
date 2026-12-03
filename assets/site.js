@@ -351,11 +351,14 @@
 
     // Every project page reads like a blog post, whatever its Markdown holds:
     // a centred header with the title, the subtitle and a row of facts (Role,
-    // Team, Timeline, Tools, Discipline, Reading time, from the case study's
-    // facts table and the project's dates, tags and length); the lead picture;
-    // the opening paragraphs as a lede; the sections in one reading column
+    // Timeline, Tools, Discipline, from the case study's facts table and the
+    // project's dates and tags); the lead picture; the opening paragraphs as a
+    // lede; the sections in one reading column as wide as the widest pictures
     // (see "Projects and posts read like blog posts"); then the way on.
+    // A Team column in a facts table is recognised but not shown: project
+    // pages leave the team out.
     const FACT_LABELS = { role: 'Role', team: 'Team', when: 'Timeline', timeline: 'Timeline', tools: 'Tools' };
+    const HIDDEN_FACTS = new Set(['Team']);
 
     // Takes the opening paragraphs, the facts table and the lead picture out
     // of a rendered case study, so they can sit in the page's own places.
@@ -371,7 +374,7 @@
         const heads = table ? [...table.querySelectorAll('thead th')].map(th => th.textContent.trim().toLowerCase()) : [];
         if (table && heads.length && heads.every(h => FACT_LABELS[h])) {
             const cells = [...table.querySelectorAll('tbody tr:first-child td')];
-            heads.forEach((h, i) => { if (cells[i]) facts.push([FACT_LABELS[h], cells[i].textContent.trim()]); });
+            heads.forEach((h, i) => { if (cells[i] && !HIDDEN_FACTS.has(FACT_LABELS[h])) facts.push([FACT_LABELS[h], cells[i].textContent.trim()]); });
             first.remove();
         }
         let lead = null;
@@ -452,14 +455,13 @@
         }
         if (type === 'post' && item.date) {
             addMeta('Published', el('time', { datetime: item.date.iso }, item.date.label));
-            addMeta('Reading time', `${item.readingMinutes} min`);
         }
         if (Array.isArray(item.tags) && item.tags.length) {
             addMeta(type === 'project' ? 'Discipline' : 'Topics', item.tags.join(', '));
         }
-        if (type === 'project' && item.readingMinutes) addMeta('Reading time', `${item.readingMinutes} min`);
 
-        detail.meta.style.setProperty('--facts', String(detail.meta.childElementCount || 1));
+        // The facts sit in one row, up to four across.
+        detail.meta.style.setProperty('--facts', String(Math.min(4, detail.meta.childElementCount || 1)));
 
         // The lead picture (or a post's cover picture, named in its
         // frontmatter) opens the article, wider than the text.

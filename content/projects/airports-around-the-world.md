@@ -15,9 +15,9 @@ skills: Data visualization | Rapid prototyping in code | Information Architectur
 
 The public airport-codes dataset lists every airfield on Earth, from Mount Everest Base Camp Heliport to closed grass strips in Kansas. That is 85,824 rows in 247 countries and territories. As a spreadsheet it answers nothing. I built a Python app that turns it into a set of questions people actually ask, with one page for each question.
 
-| Role | Team | When | Tools |
-| --- | --- | --- | --- |
-| Designer and developer | Solo | Jun–Aug 2026 | Python, Streamlit, pandas, Matplotlib, seaborn, PyDeck |
+| Role | When | Tools |
+| --- | --- | --- |
+| Designer and developer | Jun–Aug 2026 | Python, Streamlit, pandas, Matplotlib, seaborn, PyDeck |
 
 ![World map drawn from the dataset: 85,824 airfields as colored dots, which together trace the outlines of the continents. Large airports are shown in blue and medium in magenta.](assets/projects/airports-around-the-world/every-airfield.webp)
 

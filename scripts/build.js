@@ -255,9 +255,6 @@ function buildProjects(errors) {
                     tags: asList(data.tags),
                     // Skill names exactly as they appear in the Skills section, separated by " | ".
                     skills: String(data.skills || '').split('|').map(skill => skill.trim()).filter(Boolean),
-                    // Minutes to read at 200 words a minute, as for posts; pictures and
-                    // table rows are left out of the count.
-                    readingMinutes: Math.max(1, Math.ceil(body.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/^\|.*$/gm, ' ').trim().split(/\s+/).filter(Boolean).length / 200)),
                     html: renderMarkdown(body)
                 }
             };
@@ -274,7 +271,6 @@ function buildPosts(errors) {
             if (!date) errors.push(`${where}: add a "date" to the frontmatter, written like 2026-11-20`);
             const image = safeImage(data.image);
             if (data.image && !image) errors.push(`${where}: "image" must be an http(s) address or a path inside this site`);
-            const words = body.trim().split(/\s+/).filter(Boolean).length;
             const html = renderMarkdown(body);
             return {
                 sort: date ? date.sort : 0,
@@ -283,7 +279,6 @@ function buildPosts(errors) {
                     title: data.title || slug,
                     summary: data.summary || makeExcerpt(html, 180),
                     date: date ? { iso: date.iso, label: date.label } : null,
-                    readingMinutes: Math.max(1, Math.ceil(words / 200)),
                     tags: asList(data.tags),
                     image,
                     imageAlt: data.image_alt || '',

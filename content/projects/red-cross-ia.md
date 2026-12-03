@@ -15,9 +15,9 @@ skills: User research | UX research | Card sorting | Tree testing | Information 
 
 RedCross.org serves blood donors, money donors, volunteers, people taking a course, corporate sponsors, job seekers and people in a disaster, all from one menu. Some labels, like "Get Started" and "Common Concerns", only make sense once you already know where you are. Over one semester, three classmates and I ran an open card sort to learn how visitors think about the site's content. We then ran a tree test to check whether a structure built from those results works better.
 
-| Role | Team | When | Tools |
-| --- | --- | --- | --- |
-| Researcher and analyst | Four researchers | Feb–May 2026 | Optimal Workshop (OptimalSort, Treejack), R |
+| Role | When | Tools |
+| --- | --- | --- |
+| Researcher and analyst | Feb–May 2026 | Optimal Workshop (OptimalSort, Treejack), R |
 
 ![Before and after: the original five top-level menu items (plus Get Help, out of scope) next to the proposed nine task-based categories, with three label fixes listed underneath.](assets/projects/red-cross-ia/ia-before-after.webp)
 

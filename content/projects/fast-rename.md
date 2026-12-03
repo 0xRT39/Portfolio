@@ -14,9 +14,9 @@ skills: Heuristic evaluation | Expert review | Personas | Journey mapping | User
 
 Changing your name after marriage in Massachusetts means three separate journeys: the Social Security Administration, the RMV for a REAL ID license, and the State Department for a passport. Each has its own forms, its own rules about what counts as an original document, and its own in-person visit. Over one semester I worked on this problem with two teams of four. The first team audited the process as it stands. The second turned that audit into a concierge service.
 
-| Role | Team | When | Tools |
-| --- | --- | --- | --- |
-| Strategy designer, then sprint decider and prototype-plan lead | Two teams of four | Sep–Dec 2025 | FigJam, Figma, Trello, Slack |
+| Role | When | Tools |
+| --- | --- | --- |
+| Strategy designer, then sprint decider and prototype-plan lead | Sep–Dec 2025 | FigJam, Figma, Trello, Slack |
 
 ![Future-state experience map for Fast Rename: eight columns from Discover to Aftercare, with rows of sticky notes for user actions, system actions, touchpoints, feelings, pain points, opportunities, error paths, success metrics and tier differences.](assets/projects/fast-rename/experience-map.webp)
 

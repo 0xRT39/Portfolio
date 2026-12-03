@@ -15,9 +15,9 @@ skills: Service blueprints | Systems mapping | Stakeholder management | Design t
 
 Urban Bloom is a nonprofit concept for UN Sustainable Development Goal 11, sustainable cities and communities. It turns underused city land, such as empty lots, old gas stations, warehouses and land bought out after natural disasters, into community gardens. It is aimed at budget-stretched families in food deserts, who have little fresh produce nearby. I developed it with three classmates through three design reviews over one semester.
 
-| Role | Team | When | Tools |
-| --- | --- | --- | --- |
-| Service designer and systems mapper | Four designers | Jan–Apr 2025 | Miro, PowerPoint |
+| Role | When | Tools |
+| --- | --- | --- |
+| Service designer and systems mapper | Jan–Apr 2025 | Miro, PowerPoint |
 
 ![Three versions of the stakeholder systems map side by side: a tangled first draft, a grouped second version, and a concentric final model.](assets/projects/urban-bloom/systems-map-iterations.webp)
 

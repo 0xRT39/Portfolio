@@ -14,9 +14,9 @@ skills: User research | UX research | Usability testing (moderated and unmoderat
 
 Spellable teaches spelling through word roots. Learners break words into prefix, root and suffix and rebuild them as "word sums". The new iOS app had never been tested with people who didn't already know the method. Over one semester, three classmates and I ran a moderated study of the first ten minutes: what a newcomer does, what they understand, and whether they see the value quickly enough to stay.
 
-| Role | Team | When | Tools |
-| --- | --- | --- | --- |
-| Researcher and moderator | Four researchers | Jan–Apr 2025 | UserTesting, FigJam, a shared spreadsheet |
+| Role | When | Tools |
+| --- | --- | --- |
+| Researcher and moderator | Jan–Apr 2025 | UserTesting, FigJam, a shared spreadsheet |
 
 ![Three iPhone screens from the Spellable app: the home screen with Spelling Lessons and Matrix Mania buttons, the How to play instructions, and a word-matrix lesson.](assets/projects/spellable/app-screens.webp)
 

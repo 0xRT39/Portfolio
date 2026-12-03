@@ -14,9 +14,9 @@ skills: User research | UX research | Usability testing (moderated and unmoderat
 
 The ROG Ally X is a gaming handheld that runs full Windows 11. That raises a question its marketing doesn't answer: can it replace a laptop when there is no mouse, keyboard or monitor to plug in? I designed and ran this study on my own, from the research questions and a 17-page protocol through moderation, analysis and a findings deck.
 
-| Role | Team | When | Tools |
-| --- | --- | --- | --- |
-| Sole researcher | Solo | Feb–Apr 2025 | Screen, video and audio capture, Figma |
+| Role | When | Tools |
+| --- | --- | --- |
+| Sole researcher | Feb–Apr 2025 | Screen, video and audio capture, Figma |
 
 ![Study design: a 30-minute session split into a 5-minute intro, 20 minutes of five peripheral-free tasks and a 5-minute interview, with each task mapped to its research question.](assets/projects/asus-rog-ally-x/session-design.webp)
 

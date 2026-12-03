@@ -14,9 +14,9 @@ skills: Competitive analysis | Personas | Low- and high-fidelity prototyping | R
 
 Many adults with ADHD have irregular body rhythms. Energy peaks and dips are hard to predict, and overstimulation often goes unnoticed until it has already turned into overwhelm. Circadia is a wristband that senses those changes and turns them into light and vibration the wearer can feel, early enough to do something about it. I worked on it with three classmates, focusing on the sensing logic and the Arduino code.
 
-| Role | Team | When | Tools |
-| --- | --- | --- | --- |
-| Interaction designer and prototype engineer | Four designers | Sep–Dec 2025 | Arduino UNO R4, Grove sensors, C++, Bambu Studio, 3D modeling |
+| Role | When | Tools |
+| --- | --- | --- |
+| Interaction designer and prototype engineer | Sep–Dec 2025 | Arduino UNO R4, Grove sensors, C++, Bambu Studio, 3D modeling |
 
 ![The working Circadia prototype on a wooden table: a wristband with an LCD module showing the current state and heart rate.](assets/projects/circadia/working-prototype.webp)
 

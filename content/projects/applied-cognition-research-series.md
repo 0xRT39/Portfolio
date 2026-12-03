@@ -25,9 +25,9 @@ These are five short research briefs, each connecting one area of cognitive scie
 
 For each one I measured where the interface fails, traced the failure to a named principle, redesigned it and tested the redesign. Every brief opens with a one-page memo for stakeholders, setting out three changes in priority order.
 
-| Role | Team | When | Tools |
-| --- | --- | --- | --- |
-| Sole researcher and designer | Solo | Sep–Dec 2025 | Figma, frame-by-frame video analysis, NASA-TLX, Flesch–Kincaid |
+| Role | When | Tools |
+| --- | --- | --- |
+| Sole researcher and designer | Sep–Dec 2025 | Figma, frame-by-frame video analysis, NASA-TLX, Flesch–Kincaid |
 
 | Interface | Principle | Method | Headline result |
 | --- | --- | --- | --- |

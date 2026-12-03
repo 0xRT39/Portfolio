@@ -2115,19 +2115,22 @@ a.result-title {
 }
 
 /* A project or post reads like a blog post: the way back; a centred header
-   with the title, the subtitle and a row of facts; the lead picture, wider
-   than the text; the opening paragraphs as a lede; then the article in one
-   centred reading column, with its pictures between the paragraphs (wider
-   than the text when they have pixels to spare); then the way on. On wide
-   screens a list of the sections sits in the margin, and a thin line under
-   the header shows how far through the article the reader is. */
+   with the title, the subtitle and a row of facts; the lead picture; the
+   opening paragraphs as a lede; then the article in one centred column, as
+   wide as the widest pictures, with its pictures between the paragraphs;
+   then the way on. On wide screens a list of the sections sits in the
+   margin, and a thin line under the header shows how far through the
+   article the reader is. */
 .detail-page {
     /* Reading text: the page's reading size (16–20px). */
     --read-case: clamp(1rem, var(--text-read), 1.25rem);
-    /* The reading column, about 70 characters of the serif... */
-    --col: calc(var(--read-case) * 30);
-    /* ...and the wider measure for pictures, tables and the header. */
-    --wide: min(100%, calc(var(--col) * 1.76));
+    /* The measure: the width of the widest pictures, and the text runs just
+       as wide, on every project... */
+    --wide: min(100%, calc(var(--read-case) * 52.8));
+    --col: var(--wide);
+    /* ...while a picture that is not wide (an upright one, or one with too
+       few pixels to fill the measure) keeps to this narrower width. */
+    --pic-col: calc(var(--read-case) * 30);
     /* No picture taller than this, so each is seen whole with its caption. */
     --pic-h: 64vh;
     /* Pictures side by side in a row: at most this tall. */
@@ -2184,13 +2187,13 @@ a.result-title {
     text-wrap: balance;
 }
 
-/* The facts: a sheet of three columns (two on phones), each fact centred
-   in its cell, the cells divided by hairlines; six facts make two rows of
-   three, so even a long one (a team of several people) keeps short
-   lines. */
+/* The facts: one row of up to four (--facts, set in site.js), each fact
+   centred in its cell, the cells divided by hairlines; two to a row on
+   tablets and phones, where four would leave each only a few words a line
+   (an odd last fact takes the whole row). */
 .detail-facts {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--facts, 4), minmax(0, 1fr));
     margin-top: clamp(1.5rem, 3vw, 2.5rem);
     border-block: 1px solid var(--rule);
     font-size: var(--text-small);
@@ -2202,12 +2205,8 @@ a.result-title {
     padding: 1rem clamp(0.75rem, 1.5vw, 1.5rem);
 }
 
-.detail-facts > div:not(:nth-child(3n + 1)) {
+.detail-facts > div + div {
     border-left: 1px solid var(--rule);
-}
-
-.detail-facts > div:nth-child(n + 4) {
-    border-top: 1px solid var(--rule);
 }
 
 .detail-facts dt {
@@ -2220,17 +2219,13 @@ a.result-title {
     text-wrap: balance;
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 56rem) {
     .detail-facts {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .detail-facts > div:not(:nth-child(3n + 1)) {
+    .detail-facts > div + div {
         border-left: 0;
-    }
-
-    .detail-facts > div:nth-child(n + 4) {
-        border-top: 0;
     }
 
     .detail-facts > div:nth-child(2n) {
@@ -2239,6 +2234,10 @@ a.result-title {
 
     .detail-facts > div:nth-child(n + 3) {
         border-top: 1px solid var(--rule);
+    }
+
+    .detail-facts > div:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
     }
 }
 
@@ -2271,6 +2270,16 @@ a.result-title {
 
 .post-figure.is-lead img {
     width: min(100%, calc(var(--w, 4000) * 1px), calc(70vh * var(--a, 1.5)));
+}
+
+/* A picture in the article that is not wide keeps to the narrower width,
+   and so does its caption. */
+.prose > .post-figure:not(.is-wide) img[width] {
+    width: min(100%, var(--pic-col), calc(var(--w, 4000) * 1px), calc(var(--pic-h) * var(--a, 1.5)));
+}
+
+.prose > .post-figure:not(.is-wide) figcaption {
+    max-width: min(100%, var(--pic-col));
 }
 
 /* A post's cover picture, whose size is not known in advance. */
@@ -2321,8 +2330,9 @@ a.result-title {
     container-type: inline-size;
 }
 
-/* One reading column, centred; pictures, rows and wide tables may run out
-   to the wider measure on either side of it. */
+/* One column, centred: the text runs the full measure, as wide as the
+   widest pictures, rows and tables (the text and wide lines of the grid are
+   now the same width; the narrower pictures sit centred in it). */
 .prose {
     display: grid;
     grid-template-columns: [wide-start] minmax(0, 1fr) [text-start] minmax(0, var(--col)) [text-end] minmax(0, 1fr) [wide-end];
@@ -2490,7 +2500,7 @@ a.result-title {
         top: 0;
         bottom: 0;
         left: 0;
-        width: min(15rem, calc((100% - var(--col) * 1.76) / 2 - 3em));
+        width: min(15rem, calc((100% - var(--wide)) / 2 - 3em));
     }
 }
 

@@ -19,9 +19,9 @@ skills: User research | UX research | User interviews | Surveys | Diary studies 
 
 An international student needs a US bank account in their first week: for the rent deposit, a campus job, and to stop carrying cash. But most US account sign-ups assume three things a new arrival doesn't have yet: a Social Security number, a US address and a US phone number. Remit is my concept for a student account you can open from your phone, before or after you land. Over one semester I researched why students give up on opening an account, then redesigned the sign-up flow mobile-first for iOS, Android and web.
 
-| Role | Team | When | Tools |
-| --- | --- | --- | --- |
-| Researcher and product designer | Solo, with critique from two fintech designers and an international-student adviser | Jan–Apr 2026 | Qualtrics, FigJam, Figma, Framer, GA4 |
+| Role | When | Tools |
+| --- | --- | --- |
+| Researcher and product designer | Jan–Apr 2026 | Qualtrics, FigJam, Figma, Framer, GA4 |
 
 ![Four phone screens from the redesigned Remit sign-up: a checklist of what you need, a guided passport scan, a choice of where you'll live, and a status screen that shows each check with a time estimate.](assets/projects/remit/onboarding-screens.webp)
 

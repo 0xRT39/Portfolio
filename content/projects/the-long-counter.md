@@ -14,9 +14,9 @@ skills: User research | UX research | User interviews | Ethnographic fieldwork |
 
 Most of Boston's independent music shops have closed. Two have not: Mr. Music, open on Harvard Avenue in Allston since 1973, and The Music Emporium in Lexington, open since 1971. Both do things any business school would call bad practice. They welcome browsers who never buy, give away expert advice and let customers play the stock for as long as they like. I spent a semester working out why those habits keep them open, and what that means for designing services built on long relationships.
 
-| Role | Team | When | Tools |
-| --- | --- | --- | --- |
-| Sole researcher | Solo | Feb–Apr 2026 | Field notebook, Notion, forum and review archives |
+| Role | When | Tools |
+| --- | --- | --- |
+| Sole researcher | Feb–Apr 2026 | Field notebook, Notion, forum and review archives |
 
 ![Mr. Music's storefront at night: a hand-painted sign above a painted roll-down shutter on Harvard Avenue.](assets/projects/the-long-counter/mr-music-storefront.webp)
 
