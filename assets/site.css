@@ -2191,61 +2191,78 @@ a.result-title {
     --read-case: clamp(1rem, var(--text-read), 1.25rem);
 }
 
-/* Pictures narrower than the page, and their captions, sit in its middle. */
-.detail-figure img,
-.detail-image,
-.detail-page .prose img {
+/* A centred header: the way back, the title, the subtitle and the opening
+   paragraphs on the page's centre line, above a row of facts as wide as the
+   page. */
+.detail-page .back-link {
+    display: flex;
+    width: fit-content;
     margin-inline: auto;
-}
-
-.detail-figure,
-.detail-page .prose p:has(> img, > a > img) {
-    text-align: center;   /* a picture inside a link, too */
-}
-
-.detail-figure .caption,
-.detail-page .prose > p:has(> img, > a > img) + p:has(> em:only-child),
-.detail-page .prose .caption {
-    margin-inline: auto;
-    text-align: center;
 }
 
 .detail-hero {
-    margin-top: clamp(0.75rem, 1.5vw, 1.5rem);
-    padding-bottom: clamp(1.25rem, 2vw, 2rem);
-    border-bottom: 1px solid var(--rule);
+    margin-top: clamp(0.25rem, 1vw, 0.75rem);
+    text-align: center;
+}
+
+.detail-hero .detail-title {
+    max-width: none;
+}
+
+.detail-hero .detail-subtitle {
+    max-width: 44em;
+    margin-inline: auto;
 }
 
 .detail-intro {
-    margin-top: 1.75rem;
+    margin-top: clamp(1rem, 2vw, 1.5rem);
 }
 
 .detail-intro-text {
+    max-width: min(100%, 75rem);
+    margin-inline: auto;
     color: var(--graphite);
     font-family: var(--serif);
     font-size: var(--read-case);
     line-height: 1.6;
+    text-wrap: pretty;
 }
-
 
 .detail-intro-text > * + * {
-    margin-top: 1rem;
+    margin-top: 0.75rem;
 }
 
-/* The facts strip: each fact a small label over its value, side by side. */
+/* A list among the opening paragraphs: centred lines, numbers and all. */
+.detail-intro-text :is(ul, ol) {
+    padding: 0;
+    list-style-position: inside;
+}
+
+.detail-intro-text li + li {
+    margin-top: 0.2rem;
+}
+
+/* The facts: one row across the page, each fact centred in its own column
+   between hairlines (--facts is the number of facts); two to a row on
+   narrow screens. */
 .detail-facts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
-    gap: 1.25rem 2rem;
-    margin-top: 1.75rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
+    grid-template-columns: repeat(var(--facts, 4), minmax(0, 1fr));
+    row-gap: 1rem;
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    padding-block: 1rem;
+    border-block: 1px solid var(--rule);
     font-size: var(--text-small);
     line-height: 1.5;
+    text-align: center;
 }
 
-.detail-intro-text[hidden] + .detail-facts {
-    margin-top: 0;
+.detail-facts > div {
+    padding-inline: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.detail-facts > div + div {
+    border-left: 1px solid var(--rule);
 }
 
 .detail-facts dt {
@@ -2257,41 +2274,14 @@ a.result-title {
     color: var(--ink);
 }
 
-@media (min-width: 64rem) {
-    .detail-hero {
-        display: grid;
-        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-        column-gap: clamp(2.5rem, 5vw, 6rem);
-        align-items: start;
+@media (max-width: 48rem) {
+    .detail-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .detail-intro {
-        margin-top: 0.4rem;
+    .detail-facts > div + div {
+        border-left: 0;
     }
-}
-
-/* Pictures that come one after another: side by side across the page,
-   each with its caption under it. */
-.prose > .picture-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-    gap: 1.5rem clamp(1rem, 2vw, 1.75rem);
-    align-items: start;
-    clear: both;
-    margin-top: 2rem;
-}
-
-.picture-row-item > p:has(> img, > a > img) {
-    margin: 0;
-}
-
-.picture-row-item img {
-    max-width: 100%;
-    max-height: 36vh;
-}
-
-.picture-row-item .caption {
-    max-width: none;
 }
 
 .back-link {
@@ -2429,99 +2419,255 @@ a.result-title {
 
 .prose img {
     display: block;
-    max-width: var(--wide, 100%);
-    max-height: var(--pic-h, calc(100vh - var(--header-h) - 7rem));   /* always seen whole */
     width: auto;
+    max-width: 100%;
+    max-height: var(--pic-h, calc(100vh - var(--header-h) - 7rem));   /* always seen whole */
     height: auto;
+    margin-inline: auto;
     border: 1px solid var(--rule);
 }
 
-/* A picture sits closer to the text after it than before it. */
-.prose > p:has(> img, > a > img) {
+/* ---------- Case studies: centred, filled, wrapped ----------
+
+   Headings sit centred between two hairlines. Text is justified (from
+   tablet width up), so every full line runs from edge to edge, with words
+   broken where needed to keep the spacing even. Every picture sits beside the text it illustrates, with
+   the text wrapping round it, alternately on the right and on the left
+   (layoutPictures and fitPictures in site.js size each one to end with its
+   text, so no empty band opens beside or under it). Pictures with too little
+   text beside them sit side by side in rows as wide as the page, all the
+   same height; strips of screens run across the page. A list with no
+   picture beside it runs in two columns. Pictures are never enlarged past
+   their own size or made taller than --pic-h, and are not links. */
+
+/* Justified from tablet width up; phone lines are too short to justify
+   without wide gaps between words. */
+@media (min-width: 40rem) {
+    .detail-page .prose :is(p, li) {
+        text-align: justify;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
+}
+
+.detail-page .prose h2 {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+    text-align: center;
+}
+
+.detail-page .prose h2::before,
+.detail-page .prose h2::after {
+    content: '';
+    flex: 1 1 1.5rem;
+    min-width: 1.5rem;
+    border-top: 1px solid var(--rule);
+}
+
+.detail-page .prose :is(h3, h4) {
+    text-align: center;
+}
+
+/* Numbered points are drawn like the dashes. Beside a picture (fitPictures
+   marks the list .is-beside) the dash or number leads the first line
+   instead of hanging in the margin, where the picture would cover it. */
+.detail-page .prose ol {
+    padding-left: 0;
+    list-style: none;
+    counter-reset: point;
+}
+
+.detail-page .prose ol > li {
+    position: relative;
+    padding-left: 1.75rem;
+    counter-increment: point;
+}
+
+.detail-page .prose ol > li::before {
+    content: counter(point) '.';
+    position: absolute;
+    left: 0;
+    color: var(--graphite);
+    font-variant-numeric: tabular-nums;
+}
+
+.detail-page .prose > :is(ul, ol).is-beside > li {
+    padding-left: 0;
+}
+
+.detail-page .prose > :is(ul, ol).is-beside > li::before {
+    position: static;
+    margin-right: 0.6em;
+}
+
+.prose p:has(> img) {
+    text-align: center;
+}
+
+.prose > p:has(> img) {
     margin-top: 1.25rem;
 }
 
-/* Strips wider than 2.2:1 (several screens side by side) may use the
-   page's width, so their screens stay legible; still held to --pic-h. */
-.detail-page .prose > p.is-wide img {
-    max-width: 100%;
-}
-
-.detail-page .prose > p.is-wide + p.caption {
-    max-width: 100%;
-}
-
-/* The line in italics right under a picture is its caption: smaller, in
-   the secondary colour, close to the picture. */
+/* The italic line under a picture is its caption: smaller, centred under
+   the picture, in the secondary colour. */
 .prose .caption,
 .detail-figure .caption,
-.prose > p:has(> img, > a > img) + p:has(> em:only-child) {
-    max-width: min(100%, calc(var(--wide) / 0.85));   /* as wide as the picture, in its own smaller type */
-    margin-top: 0.5rem;
-    margin-bottom: 0.75rem;
+.detail-page .prose .caption {
+    margin: 0.5rem auto 0.75rem;
     color: var(--graphite);
     font-size: 0.85em;
-    line-height: 1.5;
+    line-height: 1.45;
+    text-align: center;
+    -webkit-hyphens: manual;
+    hyphens: manual;
 }
 
-/* A picture beside the text it illustrates (pairPictures in site.js). The
-   picture sits at the top of its text; on wide screens it floats right, so
-   the text and what follows wrap beside it and then under it, with no gap
-   between paragraphs and no empty band beside text without a picture. On narrow screens and in print it comes before its text. */
-.side-figure > p:has(> img, > a > img) {
+.side-figure > p:has(> img) {
     margin-top: 0;
 }
 
-.prose > .side-figure + * {
+.prose > .side-figure {
     margin-top: 1.25rem;
 }
 
-@media (min-width: 80rem) {
-    /* Text fills the page column, narrowing beside a picture and widening
-       again under it, so no blank band is left beside text that has no
-       picture next to it. */
-    .prose {
+.prose > .side-figure + * {
+    margin-top: 1rem;
+}
+
+/* Tables run the full width of the page. */
+.detail-page .table-scroll {
+    max-width: none;
+}
+
+/* A row of pictures: each picture's share of the width follows its shape
+   (--a, its width over its height), so they all come out the same height
+   and together fill the row. */
+.prose > .picture-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem clamp(1rem, 2vw, 1.75rem);
+    clear: both;
+    margin: 1.25rem auto 0;
+}
+
+.picture-row-item {
+    flex: var(--a, 1) 1 0;
+    min-width: min(14rem, 100%);
+}
+
+.picture-row-item > p {
+    margin: 0;
+}
+
+.prose .picture-row-item img {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+}
+
+@media (min-width: 64rem) {
+    .detail-page .prose {
         display: flow-root;   /* the last picture stays inside the page */
         line-height: 1.55;
     }
 
     .prose > .side-figure {
         position: relative;
-        z-index: 1;   /* above list items beside it */
+        z-index: 1;
         float: right;
-        clear: right;
+        clear: both;
         width: min(40%, var(--pic-w));
-        margin: 0.35rem 0 1.5rem clamp(1.75rem, 2.5vw, 3rem);
+        margin: 0.3rem 0 1rem clamp(1.5rem, 2.5vw, 2.75rem);
     }
 
-    /* Too tall for its own text even at its narrowest (fitSideFigures):
-       across the column above the text instead. */
+    .prose > .side-figure.is-left {
+        float: left;
+        margin: 0.3rem clamp(1.5rem, 2.5vw, 2.75rem) 1rem 0;
+    }
+
+    .prose > .side-figure img {
+        width: 100%;
+        max-width: none;
+        max-height: none;
+    }
+
+    /* Beside a picture, the text starts level with its top. */
+    .prose > .side-figure:not(.is-across) + * {
+        margin-top: 0;
+    }
+
+    /* A picture with no text that can sit beside it: centred across the page
+       above its text. A strip of screens that fits the page's width fills it. */
     .prose > .side-figure.is-across {
         float: none;
+        clear: both;
         width: auto;
         margin: 1.25rem 0 1rem;
     }
 
-    /* The first thing beside the picture starts level with it. */
-    .prose > .side-figure + * {
-        margin-top: 0;
-    }
-
-    .side-figure img {
+    .prose > .side-figure.is-across img {
+        width: auto;
         max-width: 100%;
-        max-height: var(--pic-h, calc(100vh - var(--header-h) - 9rem));
+        max-height: var(--pic-h);
     }
 
-    .side-figure .caption {
-        max-width: none;
+    .prose > .side-figure.is-full img {
+        width: 100%;
+        max-height: none;
     }
 
-    /* A picture that needs the width never runs under a picture beside the
-       text: next to one it narrows to the room left (so no gap opens up
-       waiting for the side picture to end), otherwise it takes its full
-       width. */
-    .prose > p.is-wide {
-        display: flow-root;
+    /* Short points as cells of one width, side by side; the spaces between
+       them are justified, so each full line of cells spans the page. */
+    .detail-page .prose > :is(ul, ol).is-measure > li {
+        display: inline-block;
+        width: max-content;
+    }
+
+    .detail-page .prose > :is(ul, ol).is-cells {
+        margin-left: -1.5em;   /* the gap before the first cell of each line */
+    }
+
+    .detail-page .prose > :is(ul, ol).is-cells > li {
+        display: inline-block;
+        width: var(--cell);
+        margin: 0 0 0.4rem 1.5em;
+        text-align: left;   /* a short point in a narrow cell, without gaps */
+        -webkit-hyphens: manual;
+        hyphens: manual;
+        vertical-align: top;
+    }
+
+    /* Beside a picture on the left the spacing goes after each cell, so the
+       first cell of each line starts with the text beside the picture. */
+    .detail-page .prose > :is(ul, ol).is-cells.is-flip {
+        margin-left: 0;
+        margin-right: -1.5em;
+    }
+
+    .detail-page .prose > :is(ul, ol).is-cells.is-flip > li {
+        margin: 0 1.5em 0.4rem 0;
+    }
+
+    .detail-page .prose > :is(ul, ol).is-cols {
+        columns: 2;
+        column-gap: clamp(2rem, 4vw, 4rem);
+    }
+
+    .detail-page .prose > :is(ul, ol).is-cols > li {
+        margin: 0 0 0.4rem;
+        break-inside: avoid;
+    }
+}
+
+@media print {
+    .prose > .side-figure {
+        width: auto !important;
+    }
+
+    .prose > .picture-row {
+        max-width: none !important;
     }
 }
 

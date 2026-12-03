@@ -347,10 +347,10 @@
     }
 
     // Every project page follows the same frame, whatever its Markdown holds:
-    // title and subtitle; the opening paragraphs beside them with a strip of
-    // facts (Role, Team, Timeline, Tools, Discipline, from the case study's
-    // facts table and the project's dates and tags); the lead picture across
-    // the page; the sections; then the way on.
+    // a centred header with the title, subtitle and opening paragraphs above
+    // a row of facts (Role, Team, Timeline, Tools, Discipline, from the case
+    // study's facts table and the project's dates and tags); the sections,
+    // with the lead picture beside the first one; then the way on.
     const FACT_LABELS = { role: 'Role', team: 'Team', when: 'Timeline', timeline: 'Timeline', tools: 'Tools' };
 
     // Takes the opening paragraphs, the facts table and the lead picture out
@@ -427,9 +427,9 @@
         detail.body.innerHTML = item.html || '';
         const { intro, facts, lead } = type === 'project' ? liftIntro(detail.body) : { intro: [], facts: [], lead: null };
 
-        // Title and subtitle at the left (a project without a subtitle uses its
-        // summary there); the opening paragraphs at the right, or the summary
-        // when the page has none of its own.
+        // Title and subtitle (a project without a subtitle uses its summary
+        // there), then the opening paragraphs, or the summary when the page
+        // has none of its own.
         const subtitle = item.subtitle || (type === 'project' ? item.summary : '');
         setText(detail.subtitle, subtitle);
         if (intro.length) detail.summary.append(...intro);
@@ -450,21 +450,20 @@
             addMeta(type === 'project' ? 'Discipline' : 'Topics', item.tags.join(', '));
         }
 
-        if (lead) {
-            detail.figure.append(...lead);
-            detail.figure.hidden = false;
-        } else if (item.image) {   // a cover picture named in the frontmatter
+        detail.meta.style.setProperty('--facts', String(detail.meta.childElementCount || 1));
+
+        if (!lead && item.image) {   // a post's cover picture named in the frontmatter
             detail.figure.append(el('img', { class: 'detail-image', src: item.image, alt: item.imageAlt || '' }));
             detail.figure.hidden = false;
         }
 
-        pairPictures(detail.body);
+        layoutPictures(detail.body, lead);
         // Measured once the page is showing, again when it has settled, and as
         // each picture arrives.
-        requestAnimationFrame(() => fitSideFigures(detail.body));
-        refitSideFigures();
+        requestAnimationFrame(() => fitPictures(detail.body));
+        refitPictures();
         for (const image of detail.body.querySelectorAll('img')) {
-            if (!image.complete) image.addEventListener('load', refitSideFigures, { once: true });
+            if (!image.complete) image.addEventListener('load', refitPictures, { once: true });
         }
         markLightArt(detail.body);
         markLightArt(detail.figure);
@@ -1320,19 +1319,29 @@
 
     // ---------- Pictures beside the text they illustrate ----------
 
-    // In a case study each picture (with the italic caption under it) is
-    // set beside the text it belongs to: the paragraphs and lists just
-    // before it in its section, or, when it opens a section, the text right
-    // after it. The picture is moved to the top of that text in a
-    // .side-figure, which floats right on wide screens, so the text (and
-    // whatever follows) wraps beside and then under it, leaving no gap
-    // between paragraphs. On narrow screens and in print it simply comes
-    // before its text. Pictures stay full width where they need the room:
-    // long strips and wide diagrams (wider than 2.2:1), and pictures with no
-    // text of their own around them, such as the lead picture under a
-    // project's facts. A picture that follows a placed picture straight
-    // away joins it, under the first one.
+    // ---------- Pictures in case studies ----------
+    //
+    // Every picture (with the italic caption under it) sits beside the text
+    // it belongs to, with that text wrapping round it, alternately on the
+    // right and on the left down the page. Pictures that follow one another
+    // sit side by side in a row as wide as the page, all the same height.
+    // Strips of screens (wider than 2.2:1) run across the page when they fit
+    // its width without being too tall, and otherwise sit beside the text
+    // like the rest. layoutPictures arranges a page once; fitPictures sizes
+    // everything for the window, so each picture ends with its text and no
+    // empty band opens beside or under it. On narrow screens a picture simply
+    // comes before its text.
     const PAIR_TEXT = new Set(['P', 'UL', 'OL', 'BLOCKQUOTE', 'DL']);
+    const FLOAT_FROM = '(min-width: 64rem)';
+    const SIDE_MAX = 0.48;     // a picture beside text: at most this share of the column
+    const SIDE_MIN = 0.3;      // and at least this share, so it stays legible
+    const SIDE_RESCUE = 0.22;  // a lone picture may go this small rather than stand apart
+    const STRIP_MAX = 0.62;    // a strip of screens beside text
+    const STRIP_MIN = 0.42;
+    const PICTURE_H = 0.44;    // no picture taller than this share of the window
+    const ROW_H = 0.56;        // nor a row of pictures
+    const STRIP_H = 0.5;       // a strip runs across the page only if no taller than this
+    const CELL_GAP = 1.5;      // between short points set side by side, in ems
 
     function isPicture(node) {
         return node.matches('p') && node.querySelector(':scope > img, :scope > a > img') !== null && node.textContent.trim() === '';
@@ -1347,160 +1356,559 @@
         return node && PAIR_TEXT.has(node.tagName) && !isPicture(node) && !node.classList.contains('caption');
     }
 
-    function isWidePicture(picture) {
-        const image = picture.querySelector('img');
-        const w = Number(image.getAttribute('width')), h = Number(image.getAttribute('height'));
-        return Boolean(w && h && w / h > 2.2);
+    // Width over height, from the size written into the page (so it is known
+    // before the picture has loaded).
+    function aspectOf(image) {
+        const w = Number(image.getAttribute('width')) || image.naturalWidth;
+        const h = Number(image.getAttribute('height')) || image.naturalHeight;
+        return w && h ? w / h : 1.5;
     }
 
-    // Pictures that follow one another with no text between them (each with
-    // its caption) sit side by side in one row across the page, each with its
-    // caption under it, instead of one under the other.
-    function rowPictures(body) {
+    function isStrip(picture) {
+        return aspectOf(picture.querySelector('img')) > 2.2;
+    }
+
+    function captionAfter(picture) {
+        const next = picture.nextElementSibling;
+        return next && isCaption(next) ? next : null;
+    }
+
+    // `lead` is the picture (and caption) lifted from the top of a project:
+    // it opens the first section, beside that section's text.
+    function layoutPictures(body, lead) {
+        if (lead && lead.length) {
+            const firstText = [...body.children].find(isPairText);
+            if (firstText) firstText.before(...lead);
+            else body.prepend(...lead);
+        }
+        const leadPicture = lead && lead.length ? lead[0] : null;
+
+        // No stray spaces between list items, so points set side by side
+        // (fitPictures) measure exactly.
+        for (const list of body.querySelectorAll(':scope > ul, :scope > ol')) {
+            for (const node of [...list.childNodes]) if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) node.remove();
+        }
+
+        // Pictures that follow one another, with only their captions between
+        // them, make a row.
         let run = [];
         const flush = () => {
-            if (run.length >= 2) {
-                const row = el('div', { class: 'picture-row', style: `--count: ${run.length}` });
-                run[0][0].before(row);
-                for (const [picture, caption] of run) {
+            if (run.length >= 2 && !run.includes(leadPicture)) {
+                const row = el('div', { class: 'picture-row' });
+                run[0].before(row);
+                for (const picture of run) {
+                    const caption = captionAfter(picture);
                     if (caption) caption.classList.add('caption');
-                    row.append(el('div', { class: 'picture-row-item' }, picture, caption));
+                    const item = el('div', { class: 'picture-row-item' }, picture, caption);
+                    item.style.setProperty('--a', aspectOf(picture.querySelector('img')).toFixed(3));
+                    row.append(item);
                 }
             }
             run = [];
         };
         for (const node of [...body.children]) {
-            if (run.length && run[run.length - 1][1] === node) continue;   // the caption of the picture just taken
-            if (isPicture(node) && !isWidePicture(node)) {
-                const next = node.nextElementSibling;
-                run.push([node, next && isCaption(next) ? next : null]);
-            } else {
-                flush();
-            }
+            if (run.length && captionAfter(run[run.length - 1]) === node) continue;
+            if (isPicture(node) && !isStrip(node)) run.push(node);
+            else flush();
         }
         flush();
-    }
 
-    function pairPictures(body) {
-        rowPictures(body);
-        let last = null;   // the .side-figure placed most recently, and what came right after its picture
-        for (const picture of [...body.children].filter(isPicture)) {
-            const next = picture.nextElementSibling;
-            const caption = next && isCaption(next) ? next : null;
-            if (caption) caption.classList.add('caption');
-
-            const image = picture.querySelector('img');
-            const w = Number(image.getAttribute('width')), h = Number(image.getAttribute('height'));
-            if (w && h && w / h > 2.2) { picture.classList.add('is-wide'); last = null; continue; }
-
-            // Straight after a placed picture (nothing between): stack under it.
-            if (last && last.after === picture) {
-                last.figure.append(picture);
-                if (caption) last.figure.append(caption);
-                last.figure.classList.add('is-stacked');
-                last.after = nextAfter(picture, caption);
-                continue;
+        // Every other picture goes beside its text: the paragraphs and lists
+        // just before it (since the last picture or heading), or, when there
+        // are none, the text right after it. Planned on the page as written,
+        // so no picture claims another's text.
+        const plan = [];
+        let pending = [];
+        const kids = [...body.children];
+        for (let i = 0; i < kids.length; i += 1) {
+            const node = kids[i];
+            if (isPicture(node)) {
+                const caption = captionAfter(node);
+                let anchor = pending[0] || null;
+                if (!anchor) {
+                    const after = kids[i + (caption ? 2 : 1)];
+                    if (isPairText(after)) anchor = after;
+                }
+                plan.push({ picture: node, caption, anchor, origin: pending.length ? pending[pending.length - 1] : null });
+                pending = [];
+                if (caption) i += 1;
+            } else if (isPairText(node)) {
+                pending.push(node);
+            } else {
+                pending = [];
             }
-
-            const text = [];
-            for (let node = picture.previousElementSibling; isPairText(node); node = node.previousElementSibling) text.unshift(node);
-            const after = nextAfter(picture, caption);
-            if (!text.length) {
-                for (let node = (caption || picture).nextElementSibling; isPairText(node); node = node.nextElementSibling) text.push(node);
-            }
-            if (!text.length) { picture.classList.add('is-wide'); last = null; continue; }
-
+        }
+        for (const { picture, caption, anchor, origin } of plan) {
             const figure = el('div', { class: 'side-figure' });
-            text[0].before(figure);
+            if (origin) ORIGINS.set(figure, origin);
+            if (isStrip(picture)) figure.classList.add('is-strip');
+            if (picture === leadPicture) figure.classList.add('is-lead');
+            if (!anchor) figure.classList.add('is-alone');
+            (anchor || picture).before(figure);
+            if (caption) caption.classList.add('caption');
             figure.append(picture);
             if (caption) figure.append(caption);
-            last = { figure, after };
         }
+        // Each picture's place, to come back to: the first thing after it
+        // that is not another picture.
+        const placed = [...body.querySelectorAll(':scope > .side-figure')];
+        for (const figure of placed) {
+            let home = figure.nextElementSibling;
+            while (home && home.matches('.side-figure')) home = home.nextElementSibling;
+            if (home) HOMES.set(figure, home);
+        }
+        ORDERS.set(body, placed);
     }
 
-    // The element that followed a picture (and its caption) before it moved.
-    function nextAfter(picture, caption) {
-        return (caption || picture).nextElementSibling;
+    // Where each picture was placed by layoutPictures, so a later arrangement
+    // can put it back before trying again: the first thing after it that is
+    // not another picture (HOMES), the order they were placed in (ORDERS),
+    // and, for a picture moved up to the top of the text before it, the last
+    // of that text (ORIGINS), so a strip running across the page can go back
+    // under its text.
+    const HOMES = new WeakMap();
+    const ORIGINS = new WeakMap();
+    const ORDERS = new WeakMap();
+    const BREAKS = '.picture-row, .side-figure.is-full, .side-figure.is-across, table, .table-scroll, hr';
+
+    function isBreak(node) {
+        return node.matches(BREAKS);
     }
 
-    // A picture beside text tries to end with its own section: if it would
-    // run past it, it narrows (down to 26% of the column, still legible)
-    // until it ends with its text. If it would have to go smaller than that,
-    // it stays beside the text, which carries on into the next section, and
-    // ends before the next picture or row; only when even that fails does it
-    // sit across the column above its text. Re-measured when the window or
-    // the font changes.
-    const SIDE_MIN = 0.26;
+    // How many section headings come before a node: its section.
+    function sectionIndex(node) {
+        let count = 0;
+        for (let prev = node.previousElementSibling; prev; prev = prev.previousElementSibling) {
+            if (prev.matches('h2')) count += 1;
+        }
+        return count;
+    }
 
-    function sectionEnd(figure) {
+    // The last text of a picture's own section after it (other pictures
+    // beside the same text are passed over).
+    function ownTextEnd(figure) {
         let last = null;
         for (let node = figure.nextElementSibling; node; node = node.nextElementSibling) {
-            if (node.matches('h2, h3, h4, hr, .side-figure, .picture-row, .table-scroll, table') || isPicture(node)) break;
-            last = node;
+            if (node.matches('h2') || isBreak(node)) break;
+            if (!node.matches('.side-figure')) last = node;
         }
         return last;
     }
 
-    // The last block of text a picture could sit beside if it carries on
-    // past its own section: everything up to the next picture, row or table.
-    function flowEnd(figure) {
+    // The last text before the next row, strip, table or the end of the page:
+    // the furthest a picture beside text may run.
+    function regionTextEnd(figure) {
         let last = null;
         for (let node = figure.nextElementSibling; node; node = node.nextElementSibling) {
-            if (node.matches('hr, .side-figure, .picture-row, .table-scroll, table') || isPicture(node)) break;
-            last = node;
+            if (isBreak(node)) break;
+            if (!node.matches('.side-figure')) last = node;
         }
         return last;
     }
 
-    function fitSideFigures(body) {
-        const figures = [...body.querySelectorAll(':scope > .side-figure')];
-        for (const figure of figures) { figure.style.width = ''; figure.classList.remove('is-across'); }
-        for (const figure of figures) {
-            if (getComputedStyle(figure).float === 'none') continue;
-            const column = body.getBoundingClientRect().width;
-            const across = () => { figure.style.width = ''; figure.classList.add('is-across'); };
-            // The widest width, between low and high, at which the picture ends
-            // no lower than the end of `last`; null when even low is too tall.
-            const widest = (last, low, high) => {
-                const fits = () => figure.getBoundingClientRect().bottom <= last.getBoundingClientRect().bottom + 2;
-                figure.style.width = `${high}px`;
-                if (fits()) return high;
-                figure.style.width = `${low}px`;
-                if (!fits()) return null;
-                for (let step = 0; step < 7; step += 1) {
-                    const mid = (low + high) / 2;
-                    figure.style.width = `${mid}px`;
-                    if (fits()) low = mid; else high = mid;
-                }
-                return Math.floor(low);
-            };
-            const full = figure.getBoundingClientRect().width;
-            const own = sectionEnd(figure);
-            let width = own ? widest(own, column * SIDE_MIN, full) : null;
-            if (width === full) { figure.style.width = ''; continue; }
-            if (width === null) {
-                // Across the page it would leave empty bands beside it, so it
-                // stays beside the text, which carries on into the next
-                // section, as wide as it can be while ending before the next
-                // picture or row.
-                const further = flowEnd(figure);
-                if (further) width = widest(further, column * SIDE_MIN, full);
+    // Where a section ends: before the next heading, row, strip or table.
+    function sectionStop(node) {
+        for (let next = node.nextElementSibling; next; next = next.nextElementSibling) {
+            if (next.matches('h2') || isBreak(next)) return next;
+        }
+        return null;
+    }
+
+    function nextBreak(node) {
+        for (let next = node.nextElementSibling; next; next = next.nextElementSibling) {
+            if (isBreak(next)) return next;
+        }
+        return null;
+    }
+
+    function previousBreak(node) {
+        for (let prev = node.previousElementSibling; prev; prev = prev.previousElementSibling) {
+            if (isBreak(prev)) return prev;
+        }
+        return null;
+    }
+
+    function precedes(a, b) {
+        return Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }
+
+    function widestFitting(figure, last, low, high) {
+        const fits = () => figure.getBoundingClientRect().bottom <= last.getBoundingClientRect().bottom + 2;
+        figure.style.width = `${high}px`;
+        if (fits()) return high;
+        figure.style.width = `${low}px`;
+        if (!fits()) return null;
+        for (let step = 0; step < 6; step += 1) {
+            const mid = (low + high) / 2;
+            figure.style.width = `${mid}px`;
+            if (fits()) low = mid; else high = mid;
+        }
+        return Math.floor(low);
+    }
+
+    // The shape of a row item or a picture beside text: width over height.
+    function shapeOf(item) {
+        return aspectOf(item.querySelector('img'));
+    }
+
+    // A row is as wide as the page unless that would make it too tall.
+    function capRows(body, column, tall) {
+        for (const row of body.querySelectorAll(':scope > .picture-row')) {
+            row.style.maxWidth = '';
+            const items = [...row.children];
+            const sum = items.reduce((total, item) => total + shapeOf(item), 0);
+            const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+            const gaps = gap * (items.length - 1);
+            if ((column - gaps) / sum > tall * ROW_H) row.style.maxWidth = `${Math.floor(tall * ROW_H * sum + gaps)}px`;
+        }
+    }
+
+    // Sizes every picture beside text, in order, each as large as it can be
+    // while ending with its own section's text; one that cannot, even at its
+    // smallest, carries on beside the text that follows. Returns the first
+    // picture that ends up away from its own text or running past the text
+    // it has (so something must change), or null when all is well.
+    function arrange(body, column, tall) {
+        capRows(body, column, tall);
+        const floats = [...body.querySelectorAll(':scope > .side-figure')].filter(figure => !isBreak(figure));
+        for (const figure of floats) figure.style.width = '';
+        let previous = null;
+        for (const figure of floats) {
+            // Pictures alternate sides down the page, except one that starts
+            // right where the one before it ends: that goes on the same side,
+            // so no line of text is squeezed between the two.
+            const flip = previous ? !previous.classList.contains('is-left') : false;
+            figure.classList.toggle('is-left', flip);
+            const image = figure.querySelector('img');
+            const aspect = aspectOf(image);
+            const strip = figure.classList.contains('is-strip');
+            const natural = Number(image.getAttribute('width')) || image.naturalWidth || column;
+            const high = Math.min(column * (strip ? STRIP_MAX : SIDE_MAX), tall * PICTURE_H * aspect, natural);
+            const least = figure.dataset.rescue ? SIDE_RESCUE : strip ? STRIP_MIN : SIDE_MIN;
+            const low = Math.min(high, column * least);
+            const end = ownTextEnd(figure);
+            const width = end ? widestFitting(figure, end, low, high) : null;
+            figure.style.width = `${width === null ? low : width}px`;
+            if (previous) {
+                const above = previous.getBoundingClientRect().bottom + parseFloat(getComputedStyle(previous).marginBottom);
+                const top = figure.getBoundingClientRect().top - parseFloat(getComputedStyle(figure).marginTop);
+                if (top <= above + 4) figure.classList.toggle('is-left', previous.classList.contains('is-left'));
             }
-            if (width === null) across();
-            else figure.style.width = `${width}px`;
+            previous = figure;
+        }
+        for (const figure of floats) {
+            const box = figure.getBoundingClientRect();
+            const end = ownTextEnd(figure);
+            if (end && box.top > end.getBoundingClientRect().bottom - 8) return figure;
+            const stop = regionTextEnd(figure);
+            if (!stop || box.bottom > stop.getBoundingClientRect().bottom + 2) return figure;
+        }
+        return null;
+    }
+
+    // Pictures that cannot sit beside text join others in a row: those of
+    // the same section, the picture of the section before or after, or a row
+    // already next to their text. Of the possible rows, the one that fills
+    // the page's width at no more than the row height wins (the fewest
+    // pictures, then the largest); failing that, the one that comes closest.
+    // A picture with nothing to join first tries once more at a smaller size
+    // beside its text, then sits on its own above it.
+    function regroup(body, figure, column, tall) {
+        const floats = [...body.querySelectorAll(':scope > .side-figure')].filter(item => !isBreak(item));
+        const section = sectionIndex(figure);
+        const clear = (a, b) => {
+            for (let node = a.nextElementSibling; node && node !== b; node = node.nextElementSibling) {
+                if (isBreak(node)) return false;
+            }
+            return true;
+        };
+        const own = floats.filter(item => sectionIndex(item) === section);
+        if (!own.includes(figure)) own.push(figure);
+        const first = own[0];
+        const last = own[own.length - 1];
+        const before = floats[floats.indexOf(first) - 1];
+        const after = floats[floats.indexOf(last) + 1];
+        const nearBefore = before && clear(before, first) && sectionIndex(before) >= section - 1 ? before : null;
+        const nearAfter = after && clear(last, after) && sectionIndex(after) <= section + 1 ? after : null;
+        const options = [];
+        if (own.length >= 2) options.push({ figures: own });
+        if (nearBefore) options.push({ figures: [nearBefore, ...own] });
+        if (nearAfter) options.push({ figures: [...own, nearAfter] });
+        if (nearBefore && nearAfter) options.push({ figures: [nearBefore, ...own, nearAfter] });
+        // A strip of screens running across the page next to their text can
+        // become a row with them, too.
+        const breakAfter = nextBreak(last);
+        if (breakAfter && breakAfter.matches('.side-figure.is-full') && sectionIndex(breakAfter) <= section + 1 && (!after || precedes(breakAfter, after))) {
+            options.push({ figures: [...own, breakAfter] });
+        }
+        const breakBefore = previousBreak(first);
+        if (breakBefore && breakBefore.matches('.side-figure.is-full') && sectionIndex(breakBefore) >= section - 1 && (!before || precedes(before, breakBefore))) {
+            options.push({ figures: [breakBefore, ...own] });
+        }
+        const rowAfter = nextBreak(last);
+        if (rowAfter && rowAfter.matches('.picture-row') && sectionIndex(rowAfter) <= section + 1 && (!after || precedes(rowAfter, after))) {
+            options.push({ figures: own, row: rowAfter, at: 'start' });
+        }
+        const rowBefore = previousBreak(first);
+        if (rowBefore && rowBefore.matches('.picture-row') && sectionIndex(rowBefore) >= section - 1 && (!before || precedes(before, rowBefore))) {
+            options.push({ figures: own, row: rowBefore, at: 'end' });
+        }
+        if (!options.length && !figure.dataset.rescue) {
+            figure.dataset.rescue = 'yes';   // try once more, a little smaller
+            return;
+        }
+        if (!options.length) {
+            figure.style.width = '';
+            figure.classList.remove('is-left');
+            figure.classList.add('is-across');
+            return;
+        }
+        const gap = 1.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const limit = tall * ROW_H;
+        // Rows that fill the width win; then rows of this section's own
+        // pictures; then the fewest pictures; then the largest.
+        const measure = option => {
+            const items = [...option.figures, ...(option.row ? [...option.row.children] : [])];
+            const sum = items.reduce((total, item) => total + shapeOf(item), 0);
+            const height = (column - gap * (items.length - 1)) / sum;
+            const foreign = items.filter(item => sectionIndex(item.closest('#detail-body > *')) !== section).length;
+            return height <= limit ? [0, foreign, items.length, -height] : [height - limit, foreign, items.length, 0];
+        };
+        options.sort((x, y) => {
+            const [a, b] = [measure(x), measure(y)];
+            return a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3];
+        });
+        const choice = options[0];
+        let row = choice.row;
+        if (!row) {
+            const stop = sectionStop(choice.figures[0]);
+            if (stop && stop.matches('.picture-row')) {
+                row = stop;
+                choice.at = 'start';
+            } else {
+                row = el('div', { class: 'picture-row is-made' });
+                if (stop) stop.before(row); else body.append(row);
+                choice.at = 'end';
+            }
+        }
+        const items = choice.figures;
+        for (const item of items) {
+            item.style.width = '';
+            item.classList.remove('is-left', 'is-across', 'is-full');
+            item.classList.add('picture-row-item');
+            item.style.setProperty('--a', shapeOf(item).toFixed(3));
+        }
+        if (choice.at === 'start') row.prepend(...items); else row.append(...items);
+    }
+
+    // Short points as cells of one width, side by side, every line full (or
+    // all of them on one line). A cell may be narrower than its longest
+    // point, which then wraps inside it, but not much narrower. Returns how
+    // many sit on a line in `room`, or 0 when they cannot be laid out so.
+    function cellsPerLine(list, room) {
+        const size = parseFloat(getComputedStyle(list).fontSize);
+        const gap = CELL_GAP * size;
+        const count = list.children.length;
+        const longest = Number(list.dataset.cell);
+        const least = Math.min(longest, Math.max(0.6 * longest, 10 * size));
+        for (let per = count; per >= 2; per -= 1) {
+            if (per !== count && count % per !== 0) continue;
+            if ((room + gap) / per - gap >= least) return per;
+        }
+        return 0;
+    }
+
+    function setCells(list, room, per) {
+        const gap = CELL_GAP * parseFloat(getComputedStyle(list).fontSize);
+        list.style.setProperty('--cell', `${Math.floor((room + gap) / per - gap) - 1}px`);
+    }
+
+    function fitPictures(body) {
+        // Undo the last arrangement: every picture back where layoutPictures
+        // put it, rows made last time gone.
+        for (const figure of ORDERS.get(body) || []) {
+            figure.classList.remove('picture-row-item', 'is-left', 'is-across', 'is-full');
+            figure.style.removeProperty('--a');
+            figure.style.width = '';
+            delete figure.dataset.rescue;
+            const home = HOMES.get(figure);
+            if (home && home.isConnected) home.before(figure); else body.append(figure);
+        }
+        for (const row of [...body.querySelectorAll(':scope > .picture-row.is-made')]) row.remove();
+        for (const row of body.querySelectorAll(':scope > .picture-row')) row.style.maxWidth = '';
+        const figures = [...body.querySelectorAll(':scope > .side-figure')];
+        const lists = [...body.querySelectorAll(':scope > ul, :scope > ol')];
+        for (const list of lists) {
+            list.classList.remove('is-cols', 'is-beside', 'is-cells', 'is-flip');
+            list.style.removeProperty('--cell');
+            delete list.dataset.cell;
+        }
+        if (!window.matchMedia(FLOAT_FROM).matches) return;
+
+        const column = body.getBoundingClientRect().width;
+        const tall = window.innerHeight;
+
+        // Strips of screens that fit the page's width without being too tall
+        // run across it, under the text they belong to.
+        for (const figure of figures) {
+            if (figure.classList.contains('is-strip') && column / shapeOf(figure) <= tall * STRIP_H) {
+                figure.classList.add('is-across', 'is-full');
+                const origin = ORIGINS.get(figure);
+                if (origin && origin.isConnected) origin.after(figure);
+            }
+        }
+
+        // Lists first, as they change how much text there is: short points
+        // sit side by side in cells when every line can be full; the rest are
+        // marked to sit beside a picture for now.
+        const widths = new Map();
+        for (const list of lists) list.classList.add('is-measure');
+        for (const list of lists) widths.set(list, Math.max(...[...list.children].map(item => item.getBoundingClientRect().width)));
+        for (const list of lists) list.classList.remove('is-measure');
+        for (const list of lists) {
+            const cell = widths.get(list);
+            list.dataset.cell = String(Math.ceil(cell));
+            const per = list.children.length >= 2 && !list.querySelector('li ul, li ol') && cell <= column * 0.45 ? cellsPerLine(list, column) : 0;
+            if (per >= 2) {
+                list.classList.add('is-cells');
+                setCells(list, column, per);
+            } else {
+                list.classList.add('is-beside');
+                delete list.dataset.cell;
+            }
+        }
+
+        // Pictures, then lists in the room the pictures leave, again until
+        // nothing changes; then the pictures once more for the lists' final
+        // heights, and only changes to the lists that keep the pictures
+        // ending with their text.
+        const placeAll = () => {
+            for (let round = 0; round < 40; round += 1) {
+                const trouble = arrange(body, column, tall);
+                if (!trouble) break;
+                regroup(body, trouble, column, tall);
+            }
+        };
+        let last = '';
+        for (let pass = 0; pass < 4; pass += 1) {
+            placeAll();
+            settleLists(body, lists, column);
+            const now = layoutSignature(body, lists);
+            if (now === last) break;
+            last = now;
+        }
+        placeAll();
+        tidyLists(body, lists, column);
+        capRows(body, column, tall);
+    }
+
+    function layoutSignature(body, lists) {
+        const figures = [...body.querySelectorAll('.side-figure')].map(figure => `${figure.className}:${figure.style.width}:${figure.parentElement === body}`);
+        const points = lists.map(list => `${list.className}:${list.style.getPropertyValue('--cell')}`);
+        return figures.join('|') + '#' + points.join('|');
+    }
+
+    // After the last placing: a list in two columns beside a picture that now
+    // ends before it goes back to wrapping under the picture, and short points
+    // take the room as it now is. Both only ever make the text longer or keep
+    // it as it is, so the pictures still end with their text.
+    function tidyLists(body, lists, column) {
+        const floats = [...body.querySelectorAll(':scope > .side-figure')].filter(figure => !isBreak(figure));
+        for (const list of lists) {
+            const box = list.getBoundingClientRect();
+            const near = floats.filter(figure => {
+                const r = figure.getBoundingClientRect();
+                return r.top < box.bottom && r.bottom > box.top;
+            });
+            if (list.classList.contains('is-cols') && near.length) {
+                const bottom = Math.max(...near.map(figure => figure.getBoundingClientRect().bottom));
+                if (box.bottom > bottom + 2) list.classList.replace('is-cols', 'is-beside');
+            }
+            if (list.classList.contains('is-cells')) {
+                let room = column;
+                for (const figure of near) {
+                    const r = figure.getBoundingClientRect();
+                    const style = getComputedStyle(figure);
+                    room = Math.min(room, column - r.width - parseFloat(style.marginLeft) - parseFloat(style.marginRight));
+                }
+                const per = cellsPerLine(list, room);
+                const now = Math.round(list.getBoundingClientRect().height);
+                setCells(list, room, per || 1);
+                if (Math.round(list.getBoundingClientRect().height) < now) setCells(list, room, 1);
+            }
+        }
+    }
+
+    // Short points take the room beside any picture next to them, every line
+    // full; beside a picture on the left their spacing goes on the other
+    // side, so they line up with the text. Other lists run in two columns
+    // when no picture is beside them, or when they sit wholly beside one;
+    // a list that runs past the end of a picture beside it wraps under it.
+    function settleLists(body, lists, column) {
+        const floats = [...body.querySelectorAll(':scope > .side-figure')].filter(figure => !isBreak(figure));
+        const overlapping = list => {
+            const box = list.getBoundingClientRect();
+            return floats.filter(figure => {
+                const r = figure.getBoundingClientRect();
+                return r.top < box.bottom && r.bottom > box.top;
+            });
+        };
+        for (const list of lists) {
+            if (!list.dataset.cell) continue;
+            list.classList.remove('is-cells', 'is-flip', 'is-beside', 'is-cols');
+            list.classList.add('is-cells');
+            list.style.removeProperty('--cell');
+            let room = column;
+            for (const figure of overlapping(list)) {
+                const r = figure.getBoundingClientRect();
+                const style = getComputedStyle(figure);
+                room = Math.min(room, column - r.width - parseFloat(style.marginLeft) - parseFloat(style.marginRight));
+                if (figure.classList.contains('is-left')) list.classList.add('is-flip');
+            }
+            const per = cellsPerLine(list, room);
+            if (per >= 2) {
+                setCells(list, room, per);
+            } else {
+                list.classList.remove('is-cells', 'is-flip');
+                list.classList.add('is-beside');
+            }
+        }
+        for (const list of lists) {
+            if (list.classList.contains('is-cells')) continue;
+            list.classList.remove('is-cols');
+            list.classList.add('is-beside');
+            if (list.children.length < 2) continue;
+            const near = overlapping(list);
+            if (!near.length) {
+                list.classList.replace('is-beside', 'is-cols');
+                continue;
+            }
+            // Wholly beside a picture: two columns, narrowed to the room
+            // beside it, as long as they still end beside it.
+            const top = Math.min(...near.map(figure => figure.getBoundingClientRect().top));
+            const bottom = Math.max(...near.map(figure => figure.getBoundingClientRect().bottom));
+            const box = list.getBoundingClientRect();
+            if (box.top < top - 2) continue;
+            list.classList.replace('is-beside', 'is-cols');
+            if (list.getBoundingClientRect().bottom > bottom + 2) list.classList.replace('is-cols', 'is-beside');
         }
     }
 
     let fitTimer = 0;
-    function refitSideFigures() {
+    function refitPictures() {
         clearTimeout(fitTimer);
         fitTimer = setTimeout(() => {
             const body = byId('detail-body');
-            if (body && !byId('detail-view').hidden) fitSideFigures(body);
+            if (body && !byId('detail-view').hidden) fitPictures(body);
         }, 120);
     }
-    window.addEventListener('resize', refitSideFigures);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refitSideFigures);
+    window.addEventListener('resize', refitPictures);
+    if (document.fonts) {
+        if (document.fonts.ready) document.fonts.ready.then(refitPictures);
+        document.fonts.addEventListener('loadingdone', refitPictures);
+    }
+    // The dyslexia-friendly font changes how much room the text takes.
+    new MutationObserver(refitPictures).observe(document.documentElement, { attributes: true, attributeFilter: ['data-font'] });
 
     // ---------- Start ----------
 
