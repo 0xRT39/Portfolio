@@ -937,6 +937,10 @@ main:focus {
     margin-top: 0.75rem;
 }
 
+.detail-page .prose li + li {
+    margin-top: 0.4rem;
+}
+
 .points li::before,
 .prose ul > li::before {
     content: '\2014';
@@ -2177,11 +2181,14 @@ a.result-title {
    the way on. */
 .detail-page {
     /* Pictures in a project are kept to a size that reads easily without
-       filling the screen: at most --pic-w wide (about 0.8 of the size they
-       were drawn at, so their text stays legible) and --pic-h tall. */
+       filling the screen: at most --pic-w wide (about 0.6 of the size they
+       were drawn at, so their text stays legible) and --pic-h tall, so a
+       page needs little scrolling. */
     --wide: min(100%, var(--pic-w));
-    --pic-w: 60rem;
-    --pic-h: 62vh;
+    --pic-w: 46rem;
+    --pic-h: 44vh;
+    /* Case-study reading text: the page's reading size (16–20px). */
+    --read-case: clamp(1rem, var(--text-read), 1.25rem);
 }
 
 /* Pictures narrower than the page, and their captions, sit in its middle. */
@@ -2204,8 +2211,8 @@ a.result-title {
 }
 
 .detail-hero {
-    margin-top: clamp(1.25rem, 2.5vw, 2.25rem);
-    padding-bottom: clamp(1.75rem, 3vw, 2.75rem);
+    margin-top: clamp(0.75rem, 1.5vw, 1.5rem);
+    padding-bottom: clamp(1.25rem, 2vw, 2rem);
     border-bottom: 1px solid var(--rule);
 }
 
@@ -2216,7 +2223,7 @@ a.result-title {
 .detail-intro-text {
     color: var(--graphite);
     font-family: var(--serif);
-    font-size: clamp(1.0625rem, calc(var(--text-read) * 1.12), 1.375rem);
+    font-size: var(--read-case);
     line-height: 1.6;
 }
 
@@ -2280,7 +2287,7 @@ a.result-title {
 
 .picture-row-item img {
     max-width: 100%;
-    max-height: 50vh;
+    max-height: 36vh;
 }
 
 .picture-row-item .caption {
@@ -2341,8 +2348,8 @@ a.result-title {
 }
 
 .detail-figure {
-    margin-top: clamp(2rem, 4vw, 3rem);
-    font-size: clamp(1.0625rem, calc(var(--text-read) * 1.12), 1.375rem);   /* --wide measured as in the text */
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    font-size: var(--read-case);   /* --wide measured as in the text */
 }
 
 /* Never stretched beyond its own size, so small images stay sharp; never
@@ -2362,14 +2369,13 @@ a.result-title {
    width of the page like every other section; pictures, tables and code
    too, up to their own size. */
 .prose {
-    /* Long reading is set a step larger than the rest of the page (17px
-       to 22px). */
-    --wide: 100%;
-    margin-top: 2rem;
+    /* Long reading at the page's reading size (16px to 20px). Pictures
+       follow .detail-page's --wide. */
+    margin-top: 1.5rem;
     color: var(--graphite);
     font-family: var(--serif);
-    font-size: clamp(1.0625rem, calc(var(--text-read) * 1.12), 1.375rem);
-    line-height: 1.6;
+    font-size: var(--read-case);
+    line-height: 1.5;
     overflow-wrap: break-word;
 }
 
@@ -2380,18 +2386,18 @@ a.result-title {
 }
 
 .prose > * + * {
-    margin-top: 1.25rem;
+    margin-top: 0.9rem;
 }
 
 .prose h2,
 .prose h3,
 .prose h4 {
-    margin-top: 2.5rem;
+    margin-top: 1.75rem;
     color: var(--ink);
 }
 
 .prose h2 {
-    margin-top: 3rem;
+    margin-top: 2.25rem;
     font-size: calc(var(--text-h3) * 1.15);
 }
 
@@ -2432,7 +2438,17 @@ a.result-title {
 
 /* A picture sits closer to the text after it than before it. */
 .prose > p:has(> img, > a > img) {
-    margin-top: 2rem;
+    margin-top: 1.25rem;
+}
+
+/* Strips wider than 2.2:1 (several screens side by side) may use the
+   page's width, so their screens stay legible; still held to --pic-h. */
+.detail-page .prose > p.is-wide img {
+    max-width: 100%;
+}
+
+.detail-page .prose > p.is-wide + p.caption {
+    max-width: 100%;
 }
 
 /* The line in italics right under a picture is its caption: smaller, in
@@ -2441,8 +2457,8 @@ a.result-title {
 .detail-figure .caption,
 .prose > p:has(> img, > a > img) + p:has(> em:only-child) {
     max-width: min(100%, calc(var(--wide) / 0.85));   /* as wide as the picture, in its own smaller type */
-    margin-top: 0.75rem;
-    margin-bottom: 1rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
     color: var(--graphite);
     font-size: 0.85em;
     line-height: 1.5;
@@ -2466,7 +2482,7 @@ a.result-title {
        picture next to it. */
     .prose {
         display: flow-root;   /* the last picture stays inside the page */
-        line-height: 1.65;
+        line-height: 1.55;
     }
 
     .prose > .side-figure {
@@ -2474,7 +2490,7 @@ a.result-title {
         z-index: 1;   /* above list items beside it */
         float: right;
         clear: right;
-        width: min(46%, var(--pic-w));
+        width: min(40%, var(--pic-w));
         margin: 0.35rem 0 1.5rem clamp(1.75rem, 2.5vw, 3rem);
     }
 
@@ -2483,7 +2499,7 @@ a.result-title {
     .prose > .side-figure.is-across {
         float: none;
         width: auto;
-        margin: 2rem 0 1.5rem;
+        margin: 1.25rem 0 1rem;
     }
 
     /* The first thing beside the picture starts level with it. */
@@ -2609,8 +2625,8 @@ a.result-title {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
-    margin-top: 4rem;
-    padding-top: 1.5rem;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--rule);
 }
 

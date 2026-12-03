@@ -1424,13 +1424,13 @@
     }
 
     // A picture beside text tries to end with its own section: if it would
-    // run past it, it narrows (down to 30% of the column, still legible)
+    // run past it, it narrows (down to 26% of the column, still legible)
     // until it ends with its text. If it would have to go smaller than that,
     // it stays beside the text, which carries on into the next section, and
     // ends before the next picture or row; only when even that fails does it
     // sit across the column above its text. Re-measured when the window or
     // the font changes.
-    const SIDE_MIN = 0.3;
+    const SIDE_MIN = 0.26;
 
     function sectionEnd(figure) {
         let last = null;
