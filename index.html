@@ -14,9 +14,10 @@
     <script>
         // Lets the stylesheet know scripts are running (used by the small-screen menu).
         document.documentElement.classList.add('js');
-        // The large name in the intro is on screen at first, so the copy in the
-        // header stays out of sight until that one scrolls away (see site.js).
-        if (!/^#(project|post)-/.test(location.hash)) document.documentElement.classList.add('name-in-view');
+        // The large name and the section buttons in the intro are on screen at
+        // first, so their copies in the header stay out of sight until those
+        // scroll away (see site.js).
+        if (!/^#(project|post)-/.test(location.hash)) document.documentElement.classList.add('name-in-view', 'tabs-in-view');
         // Apply the visitor's saved display choices before anything is drawn.
         // The site opens dark unless they have picked light.
         try {
@@ -40,9 +41,9 @@
             });
         }
     </script>
-    <link rel="stylesheet" href="assets/site.css?v=8936cbe997">
+    <link rel="stylesheet" href="assets/site.css?v=cd1333ebf8">
     <script src="content/site-content.js?v=e9f4948830" defer></script>
-    <script src="assets/site.js?v=a5ba5b6655" defer></script>
+    <script src="assets/site.js?v=2e4c5147b5" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -95,10 +96,18 @@
                                 and UX engineering. I evaluate, design, and build complex products in healthcare,
                                 insurance, e-commerce, and AI.
                             </p>
-                            <div class="hero-actions">
-                                <a class="btn" href="#projects">View projects</a>
-                                <a class="btn" href="#contact">Get in touch</a>
-                            </div>
+                            <!-- The header's section links, as buttons. Once these scroll up behind
+                                 the header, the header's own links slide in (see site.js). -->
+                            <nav class="hero-actions" aria-label="Sections">
+                                <ul id="hero-tabs" class="hero-tabs" role="list">
+                                    <li><a class="btn" href="#projects">Projects</a></li>
+                                    <li id="hero-blog" hidden><a class="btn" href="#blog">Blog</a></li>
+                                    <li><a class="btn" href="#experience">Experience</a></li>
+                                    <li><a class="btn" href="#skills">Skills</a></li>
+                                    <li><a class="btn" href="#education">Education</a></li>
+                                    <li><a class="btn" href="#contact">Contact</a></li>
+                                </ul>
+                            </nav>
                         </div>
                     </div>
                 </div>

@@ -298,10 +298,12 @@
         const list = byId('posts-list');
         const section = byId('blog');
         const navItem = byId('nav-blog');
+        const heroItem = byId('hero-blog');
         if (!list || !section || !posts.length) return;
         list.append(...posts.map(post => entryNode('post', post)));
         section.hidden = false;
         if (navItem) navItem.hidden = false;
+        if (heroItem) heroItem.hidden = false;
     }
 
     // ---------- Single project / post view ----------
@@ -939,17 +941,23 @@
         if (body) body.append(status);
     }
 
-    // ---------- Name in the header ----------
+    // ---------- Name and section links in the header ----------
 
     // The name is shown once at a time: large in the intro, or small in the
-    // header after the intro's name has scrolled up behind it. On a project or
-    // post page the intro is not shown, so the header keeps the name.
+    // header after the intro's name has scrolled up behind it. The section
+    // links work the same way: as buttons under the intro, then in the header
+    // (on small screens, behind the Menu button) once those buttons have
+    // scrolled up behind it. Until then the header's copies stay out of sight;
+    // buttons still further down the window, on a short screen, count as not
+    // yet reached. On a project or post page the intro is not shown, so the
+    // header keeps both.
     function setupBrand() {
         const root = document.documentElement;
         const name = byId('hero-name');
+        const tabs = byId('hero-tabs');
         const header = document.querySelector('.site-header');
-        if (!name || !header || !('IntersectionObserver' in window)) {
-            root.classList.remove('name-in-view');
+        if (!name || !tabs || !header || !('IntersectionObserver' in window)) {
+            root.classList.remove('name-in-view', 'tabs-in-view');
             return;
         }
         // The header is 4.25rem tall plus its 1px rule (assets/site.css). Worked
@@ -957,9 +965,48 @@
         // out early just to read it.
         const headerHeight = Math.round(parseFloat(getComputedStyle(root).fontSize) * 4.25) + 1;
         const observer = new IntersectionObserver(entries => {
-            root.classList.toggle('name-in-view', entries[entries.length - 1].isIntersecting);
+            for (const entry of entries) {
+                const past = !entry.isIntersecting && entry.boundingClientRect.top < headerHeight;
+                root.classList.toggle(entry.target === name ? 'name-in-view' : 'tabs-in-view', !past);
+            }
         }, { rootMargin: `-${headerHeight}px 0px 0px 0px` });
         observer.observe(name);
+        observer.observe(tabs);
+    }
+
+    // The intro's section buttons are all as wide as the widest label, and
+    // wrap into even rows (three and two rather than four and one). On phones
+    // the stylesheet sets them two to a row instead. Measured again when the
+    // window, the fonts or the dyslexia-friendly font change.
+    function setupHeroTabs() {
+        const tabs = byId('hero-tabs');
+        if (!tabs) return;
+        const phone = window.matchMedia('(max-width: 30rem)');
+        let frame = 0;
+        const fit = () => {
+            frame = 0;
+            tabs.style.removeProperty('--tab-w');
+            tabs.style.removeProperty('max-width');
+            const buttons = [...tabs.querySelectorAll(':scope > li:not([hidden]) > .btn')];
+            if (phone.matches || !buttons.length || tabs.closest('[hidden]')) return;
+            tabs.style.setProperty('--tab-w', '0px');
+            const widest = Math.ceil(Math.max(...buttons.map(button => button.getBoundingClientRect().width)));
+            const gap = parseFloat(getComputedStyle(tabs).columnGap) || 0;
+            const room = tabs.parentElement.getBoundingClientRect().width;
+            const perLine = Math.max(1, Math.min(buttons.length, Math.floor((room + gap) / (widest + gap))));
+            const even = Math.ceil(buttons.length / Math.ceil(buttons.length / perLine));
+            tabs.style.setProperty('--tab-w', `${widest}px`);
+            tabs.style.maxWidth = `${even * widest + (even - 1) * gap + 1}px`;
+        };
+        const schedule = () => { if (!frame) frame = requestAnimationFrame(fit); };
+        fit();
+        window.addEventListener('resize', schedule);
+        window.addEventListener('hashchange', schedule);   // back from a project, the intro is laid out again
+        if (document.fonts) {
+            if (document.fonts.ready) document.fonts.ready.then(schedule);
+            document.fonts.addEventListener('loadingdone', schedule);
+        }
+        new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-font'] });
     }
 
     // ---------- Sideways rows (Experience and Projects) ----------
@@ -1920,6 +1967,7 @@
     start('the footer', setupFooter);
     start('the project list', setupProjects);
     start('the blog list', setupPosts);
+    start('the section buttons', setupHeroTabs);   // after the blog list, which may add a button
     start('the sideways rows', setupRows);
     start('the skills', setupSkills);
     start('the internships track', setupInternships);   // before routing, so links into it can open it first

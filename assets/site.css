@@ -469,6 +469,23 @@ main:focus {
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
 }
 
+/* The header's section links do the same with the intro's section buttons:
+   out of sight while those are on screen, sliding in once they have
+   scrolled away. On small screens the Menu button does it for them, but
+   stays while its menu is open. */
+.js.tabs-in-view .nav-list:not(.is-open),
+.js.tabs-in-view .nav-toggle[aria-expanded='false'] {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.nav-list,
+.nav-toggle {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
 .brand {
     transition: opacity 0.2s ease, transform 0.2s ease;
     margin-right: auto;
@@ -701,12 +718,35 @@ main:focus {
     line-height: 1.45;
 }
 
+/* The section buttons: centred rows of equal buttons, each as wide as the
+   longest label (--tab-w and the even rows are set by setupHeroTabs in
+   site.js; without it, 10 characters of the monospaced face); on phones two
+   to a row, the last one across the row when it is alone. */
 .hero-actions {
+    margin-top: 2.25rem;
+}
+
+.hero-tabs {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.75rem;
-    margin-top: 2.25rem;
+    margin-inline: auto;
+}
+
+.hero-tabs .btn {
+    min-width: var(--tab-w, calc(10ch + 3rem + 2px));
+}
+
+@media (max-width: 30rem) {
+    .hero-tabs > li {
+        flex: 1 1 40%;
+    }
+
+    .hero-tabs .btn {
+        width: 100%;
+        min-width: 0;
+    }
 }
 
 /* Email and location, on one line under the roles. */
@@ -2728,6 +2768,10 @@ a.result-title {
     .btn,
     .brand,
     .js.name-in-view .brand,
+    .nav-list,
+    .nav-toggle,
+    .js.tabs-in-view .nav-list:not(.is-open),
+    .js.tabs-in-view .nav-toggle[aria-expanded='false'],
     .nav-list a,
     .icon,
     .track-toggle,
