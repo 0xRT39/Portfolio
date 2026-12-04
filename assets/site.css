@@ -125,11 +125,9 @@
     --header-h: 4.25rem;
     --section-pad: clamp(3rem, 6vw, 4.75rem);
 
-    /* Icons drawn in CSS (the timeline's markers and arrows, the arrow
-       between a role's dates), in the same style as the icon set. */
+    /* The arrow between a role's dates, drawn in CSS in the same style as
+       the icon set. */
     --tl-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7.5 3.5 3 8l4.5 4.5M3.5 8H13' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
-    --tl-pair: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='51' height='26' viewBox='0 0 51 26'%3E%3Cpath d='M.5.5h50v25H.5zM25.5 1v24' fill='none' stroke='%23000'/%3E%3Cpath d='M8.5 8.5l9 9M17.5 8.5l-9 9M37.5 8.5 33 13l4.5 4.5M33.5 13H43' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
-    --tl-end: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M.5.5h25v25H.5z' fill='none' stroke='%23000'/%3E%3Cpath d='M8.5 8.5l9 9M17.5 8.5l-9 9' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
 }
 
 /* Dark theme: the default (set on <html> in index.html), on pure black at
@@ -309,8 +307,8 @@ main:focus {
 
    One set throughout (index.html, and icon() in assets/site.js): drawn on a
    16-unit grid (18 for the theme button), 1.5px strokes with square ends and
-   sharp corners, like the site's square buttons and cards. The timeline's
-   icons (--tl-pair, --tl-end) and date arrows (--tl-arrow) are drawn the same way.
+   sharp corners, like the site's square buttons and cards. The arrow
+   between a role's dates (--tl-arrow) is drawn the same way.
    Arrows nudge a little the way they point when their control is hovered. */
 .icon {
     flex: none;
@@ -1224,15 +1222,19 @@ main:focus {
 }
 
 /* Experience: a timeline from left (newest) to right (oldest). Each role has
-   its dates, then its dot on the line, then the role itself. The dot and line
-   hang under the dates, so they stay level across the row. */
+   its dates, then its node on the line, then the role itself, hanging from
+   the node like a branch. The node and line sit under the dates, so they
+   stay level across the row. */
 /* Like the Projects row, each timeline rests with its first role just
    inside the left margin, carries the same space after its last role, and
    gives every role an explicit width, so scrolling stops at the last role
    in every browser. */
 .hscroll .roles {
     --role-gap: 3rem;
-    --tl-icon-w: 51px;                                     /* each role's icon on the line: two 26px squares sharing an edge */
+    --node: 7px;                   /* each role's square on the line */
+    --spine-x: 3px;                /* the branch runs down the node's middle */
+    --branch: 1.75rem;             /* from a role's left edge to its text */
+    --rise: 400em;                 /* how far the last point's branch reaches up (the role clips it) */
     display: flex;
     align-items: flex-start;
     gap: var(--role-gap);
@@ -1248,11 +1250,14 @@ main:focus {
     scroll-snap-align: start;
 }
 
-/* The dates sit above each dot and carry the timeline, so they are the
-   largest mono text on the page: bigger, in ink, in the medium weight. */
+/* The dates sit above each node and carry the timeline, so they are the
+   largest mono text on the page: bigger, in ink, in the medium weight. They
+   are drawn over the branch, which ends at the line under them. */
 .hscroll .role-dates {
     position: relative;
+    z-index: 1;
     margin: 0 0 1.4rem;
+    background: var(--paper);
     padding-bottom: 1.25rem;       /* the line runs along the bottom of this space */
     color: var(--ink);
     font-size: calc(var(--text-base) * 1.2);
@@ -1288,37 +1293,26 @@ main:focus {
     mask: var(--tl-arrow) center / contain no-repeat;
 }
 
-/* One icon for each role on the line, drawn like the site's controls (1px
-   edges, 1.5px strokes): a split square, like the Internships dropdown,
-   with an X marking the role and an arrow leading into it from the older
-   role on its right. The oldest role has the X square alone. Both halves
-   are 26px squares, the size of the arrow tiles they replace. */
+/* Each role's node: a small solid square on the line, under the first
+   figure of its dates. */
 .hscroll .role-dates::before {
     content: '';
     position: absolute;
     z-index: 1;
-    bottom: -13px;                 /* centred on the 1px line */
+    bottom: calc((1px - var(--node)) / 2);   /* centred on the 1px line */
     left: 0;
-    width: var(--tl-icon-w);
-    height: 26px;
+    width: var(--node);
+    height: var(--node);
     background: var(--ink);
-    -webkit-mask: var(--tl-pair) left center / auto 100% no-repeat;
-    mask: var(--tl-pair) left center / auto 100% no-repeat;
 }
 
-.hscroll .role:last-child .role-dates::before {
-    width: 26px;
-    -webkit-mask-image: var(--tl-end);
-    mask-image: var(--tl-end);
-}
-
-/* One hairline joins the icons, from the most recent role to the oldest,
+/* One hairline joins the nodes, from the most recent role to the oldest,
    and stops at both: no tails beyond either end. */
 .hscroll .role-dates::after {
     content: '';
     position: absolute;
     bottom: 0;
-    left: var(--tl-icon-w);
+    left: 0;
     right: calc(-1 * var(--role-gap));
     height: 1px;
     background: var(--field);
@@ -1326,6 +1320,60 @@ main:focus {
 
 .hscroll .role:last-child .role-dates::after {
     content: none;
+}
+
+/* The branch: from each node a line runs down past the role's title,
+   organisation and summary, which stand in from it, and every point
+   branches off it with a short line in place of a dash; the line turns
+   into the last point and ends there. The line and the points' branches
+   are 1px, in the timeline's colour.
+
+   Each point's branch is a box at the start of its first line of text,
+   set level with the middle of that line's lowercase letters (vertical-
+   align: middle), so it meets the text in either typeface and at any
+   size. The last point's box also reaches up (--rise) along its left
+   side: that is the line itself, all the way up behind the dates, which
+   cover it above the timeline; the role clips the rest. On paper the
+   points keep their dashes. */
+@media screen {
+    .hscroll .role {
+        overflow-x: visible;
+        overflow-y: clip;
+    }
+
+    .hscroll .role-title,
+    .hscroll .role-org,
+    .hscroll .role-summary {
+        padding-left: var(--branch);
+    }
+
+    .hscroll .points li {
+        padding-left: var(--branch);
+    }
+
+    .hscroll .points li::before {
+        content: '';
+        position: static;
+        display: inline-block;
+        box-sizing: border-box;
+        width: calc(var(--branch) - var(--spine-x) - 0.5em);
+        height: 1px;
+        margin: 0 0.5em 0 calc(var(--spine-x) - var(--branch));
+        border-bottom: 1px solid var(--field);
+        vertical-align: middle;
+    }
+
+    .hscroll .points li:last-child::before {
+        height: calc(var(--rise) + 1px);
+        margin-top: calc(-1 * var(--rise));
+        border-left: 1px solid var(--field);
+    }
+}
+
+@media screen and (max-width: 40rem) {
+    .hscroll .roles {
+        --branch: 1.4rem;
+    }
 }
 
 /* Internships: a dropdown beside the Experience title, collapsed by
@@ -1504,6 +1552,22 @@ main:focus {
 /* Nothing older to point from, so the oldest internship has no line. */
 .track-internships .role:last-child .role-dates::after {
     content: none;
+}
+
+/* The internships' branches are dotted like their line, with the same
+   2px marks; the last point's corner starts both ways on a mark. */
+@media screen {
+    .track-internships .points li::before {
+        border: 0;
+        background: repeating-linear-gradient(to right, var(--field) 0 2px, transparent 2px 6px) left bottom / 100% 1px no-repeat;
+    }
+
+    .track-internships .points li:last-child::before {
+        border: 0;
+        background:
+            repeating-linear-gradient(to top, var(--field) 0 2px, transparent 2px 6px) left bottom / 1px 100% no-repeat,
+            repeating-linear-gradient(to right, var(--field) 0 2px, transparent 2px 6px) left bottom / 100% 1px no-repeat;
+    }
 }
 
 /* Projects: a grid of cards, seven across on a laptop or wider, fewer on
@@ -2899,6 +2963,31 @@ a.result-title {
         background: CanvasText;
     }
 
+    /* The arrow between a role's dates is a masked box: left to forced
+       colours, its fill was replaced and it all but vanished. */
+    .role-dates-arrow {
+        forced-color-adjust: none;
+        background: CanvasText;
+    }
+
+    /* The branches in the line's colour; the internships' dotted ones as
+       dotted borders (gradients are not drawn in forced colours). */
+    .hscroll .points li::before,
+    .hscroll .points li:last-child::before {
+        border-color: GrayText;
+    }
+
+    .track-internships .points li::before {
+        background: none;
+        border-bottom: 1px dotted GrayText;
+    }
+
+    .track-internships .points li:last-child::before {
+        background: none;
+        border-bottom: 1px dotted GrayText;
+        border-left: 1px dotted GrayText;
+    }
+
     .filter[aria-pressed='true'],
     .sort-option[aria-pressed='true'],
     .track-toggle[aria-expanded='true'],
@@ -2952,6 +3041,10 @@ a.result-title {
         --exp-f: var(--f);
     }
 
+    #experience .roles {
+        --branch: calc(var(--exp-f) * 1.45);
+    }
+
     #experience .section-head {
         margin-bottom: 0.9em;
     }
@@ -2993,7 +3086,7 @@ a.result-title {
     }
 
     #experience .points li {
-        padding-left: 1.45em;
+        padding-left: var(--branch);
     }
 
     #experience .points li + li {
