@@ -478,6 +478,8 @@
 
         arrangeArticle(detail.body);
         buildContents(detail.body);
+        darkSource(detail.body);
+        darkSource(detail.figure);
         markLightArt(detail.body);
         markLightArt(detail.figure);
 
@@ -783,6 +785,7 @@
                 root.setAttribute('data-theme', next);
                 save('theme', next);
                 drawTheme();
+                darkSource(document);
             });
         }
         if (fontButton) {
@@ -1638,12 +1641,30 @@
     }
 
     function markLightArt(root) {
-        for (const image of root.querySelectorAll('img')) {
+        for (const image of root.querySelectorAll('img:not([data-dark])')) {
             const mark = () => image.classList.toggle('is-light-art', measureLightArt(image));
             if (image.complete && image.naturalWidth) mark();
             else image.addEventListener('load', mark, { once: true });
         }
     }
+
+    // Some pictures have a dark-mode version made ahead of time
+    // (scripts/dark-pictures.py), named in data-dark: the same inversion,
+    // except where plain inversion goes wrong (photos of people kept as they
+    // are, phone frames kept black, dimmed screens kept darker than their
+    // pop-ups, shadows kept as shadows). Dark mode shows that version in
+    // place of the filter; light mode and printing show the original.
+    let printing = false;
+    function darkSource(scope) {
+        const dark = !printing && document.documentElement.getAttribute('data-theme') !== 'light';
+        for (const image of scope.querySelectorAll('img[data-dark]')) {
+            if (!image.dataset.light) image.dataset.light = image.getAttribute('src');
+            const want = dark ? image.dataset.dark : image.dataset.light;
+            if (image.getAttribute('src') !== want) image.setAttribute('src', want);
+        }
+    }
+    window.addEventListener('beforeprint', () => { printing = true; darkSource(document); });
+    window.addEventListener('afterprint', () => { printing = false; darkSource(document); });
 
     // ---------- Projects and posts read like blog posts ----------
     //

@@ -143,6 +143,22 @@ function postDate(value) {
 // Width and height of a WebP, PNG or JPEG inside the site, read from the
 // file's header. Written onto each picture so the page keeps its space
 // before it loads, and the text never jumps. Null if it cannot be read.
+// A picture's dark-mode version, made by scripts/dark-pictures.py, sits
+// beside it as <name>.dark.webp. The page shows it in dark mode in place of
+// plain inversion (darkSource in assets/site.js).
+function darkVersion(src) {
+    if (!src || /^[a-z][a-z0-9+.-]*:/i.test(src) || src.startsWith('//')) return null;
+    const file = src.split(/[?#]/)[0];
+    if (!/\.(webp|png|jpe?g)$/i.test(file)) return null;
+    const dark = file.replace(/\.(webp|png|jpe?g)$/i, '.dark.webp');
+    try {
+        fs.accessSync(path.join(ROOT, decodeURI(dark.replace(/&amp;/g, '&'))));
+        return dark;
+    } catch (error) {
+        return null;
+    }
+}
+
 function imageSize(src) {
     if (!src || /^[a-z][a-z0-9+.-]*:/i.test(src) || src.startsWith('//')) return null;
     let buf;
@@ -203,7 +219,8 @@ function renderMarkdown(markdown) {
         .replace(/<img src="([^"]*)"/g, (whole, src) => {
             const size = imageSize(src.replace(/&amp;/g, '&'));
             const box = size ? ` width="${size.width}" height="${size.height}"` : '';
-            return `<img loading="lazy" decoding="async"${box} src="${src}"`;
+            const dark = darkVersion(src);
+            return `<img loading="lazy" decoding="async"${box} src="${src}"${dark ? ` data-dark="${dark}"` : ''}`;
         })
         .replace(/<h([2-4])[^>]*>([\s\S]*?)<\/h\1>|<table>/g, labelTables())
         .replace(/<\/table>/g, '</table></div>');

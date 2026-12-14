@@ -1,0 +1,151 @@
+{
+  "_about": "Dark-mode versions of case-study pictures, made by scripts/dark-pictures.py. Each recipe lists, in order, the parts of the picture that plain inversion gets wrong. Coordinates are in the picture's own pixels.",
+
+  "spellable/app-screens.webp": {
+    "steps": [
+      { "phone": { "box": [52, 48, 568, 1120], "rim": 12 } },
+      { "phone": { "box": [642, 48, 1158, 1120], "rim": 12 } },
+      { "phone": { "box": [1232, 48, 1748, 1120], "rim": 12 } }
+    ]
+  },
+  "spellable/confirmation-to-web-app.webp": {
+    "steps": [
+      { "whiten": { "rgb": [254, 244, 222], "except": [
+        { "phone": { "box": [40, 12, 358, 646], "rim": 12 } },
+        { "phone": { "box": [388, 12, 700, 646], "rim": 12 } }
+      ] } },
+      { "phone": { "box": [40, 12, 358, 646], "rim": 12 } },
+      { "phone": { "box": [388, 12, 700, 646], "rim": 12 } },
+      { "keep": { "colour": { "rgb": [164, 28, 181], "tol": 80, "box": [195, 325, 395, 360] } } }
+    ]
+  },
+
+  "remit/onboarding-screens.webp": {
+    "steps": [
+      { "phone": { "box": [90, 90, 552, 1032], "shadow": 110 } },
+      { "phone": { "box": [606, 90, 1068, 1032], "shadow": 110, "bezel": 14 } },
+      { "phone": { "box": [1122, 90, 1584, 1032], "shadow": 110 } },
+      { "phone": { "box": [1638, 90, 2100, 1032], "shadow": 110 } },
+      { "keep": { "fill": { "seed": [640, 250], "max": 95, "box": [627, 150, 1047, 700] } } }
+    ]
+  },
+  "remit/wireframes-to-high-fidelity.webp": {
+    "steps": [
+      { "phone": { "box": [327, 291, 699, 1047], "dark": 160, "shadow": 90 } },
+      { "phone": { "box": [756, 291, 1128, 1047], "dark": 160, "shadow": 90 } },
+      { "phone": { "box": [1185, 291, 1557, 1047], "dark": 160, "shadow": 90 } },
+      { "phone": { "box": [327, 1314, 699, 2070], "shadow": 90 } },
+      { "phone": { "box": [756, 1314, 1128, 2070], "shadow": 90 } },
+      { "phone": { "box": [1185, 1314, 1557, 2070], "shadow": 90 } },
+      { "shadow": { "box": [316, 1065, 710, 1296], "band": 40 } },
+      { "shadow": { "box": [746, 1065, 1139, 1296], "band": 40 } },
+      { "shadow": { "box": [1174, 1065, 1568, 1296], "band": 40 } }
+    ]
+  },
+  "remit/responsive-web.webp": {
+    "steps": [
+      { "shadow": { "box": [84, 300, 1435, 1216], "band": 90 } },
+      { "phone": { "box": [1497, 291, 1959, 1233], "shadow": 90 } },
+      { "keep": { "object": [103, 315, 124, 336] } },
+      { "keep": { "object": [130, 315, 151, 336] } },
+      { "keep": { "object": [157, 315, 178, 336] } },
+      { "keep": { "object": [112, 1384, 302, 1468, 10] } },
+      { "keep": { "object": [310, 1384, 500, 1468, 10] } },
+      { "keep": { "object": [508, 1384, 698, 1468, 10] } },
+      { "keep": { "object": [706, 1384, 896, 1468, 10] } },
+      { "keep": { "object": [904, 1384, 1094, 1468, 10] } },
+      { "keep": { "object": [112, 1526, 302, 1610, 10] } },
+      { "keep": { "object": [310, 1526, 500, 1610, 10] } },
+      { "keep": { "object": [508, 1526, 698, 1610, 10] } }
+    ]
+  },
+
+  "smartslot/scheduler-dashboard.webp": {
+    "steps": [
+      { "keep": { "object": [1671, 11, 1722, 62] } },
+      { "keep": { "object": [380, 1000, 416, 1036] } },
+      { "keep": { "object": [378, 1066, 414, 1102] } },
+      { "keep": { "object": [378, 1130, 414, 1166] } },
+      { "keep": { "object": [380, 1196, 416, 1232] } },
+      { "keep": { "object": [378, 1260, 414, 1296] } }
+    ]
+  },
+  "smartslot/physician-calendar.webp": {
+    "steps": [
+      { "keep": { "fill": { "seed": [10, 300], "max": 60, "box": [0, 77, 377, 1202] } } },
+      { "keep": { "object": [1673, 13, 1724, 64] } }
+    ]
+  },
+  "smartslot/patient-app-screens.webp": {
+    "steps": [
+      { "keep": { "object": [1062, 902, 1146, 986] } }
+    ]
+  },
+  "smartslot/before-after-patient-app.webp": {
+    "steps": [
+      { "undim": { "box": [28, 85, 416, 939], "lift": 0.07, "except": [
+        { "fill": { "seed": [200, 360], "min": 200, "box": [28, 85, 416, 939] } }
+      ] } },
+      { "undim": { "box": [452, 85, 840, 939], "lift": 0.07, "except": [
+        { "fill": { "seed": [640, 240], "min": 200, "box": [452, 85, 840, 939] } }
+      ] } },
+      { "keep": { "object": [88, 410, 178, 507] } },
+      { "keep": { "object": [88, 546, 178, 644] } },
+      { "keep": { "object": [508, 285, 609, 385] } },
+      { "keep": { "object": [513, 485, 603, 585] } },
+      { "keep": { "object": [513, 621, 603, 721] } }
+    ]
+  },
+  "smartslot/before-after-ai-suggestion.webp": {
+    "steps": [
+      { "undim": { "box": [866, 80, 1774, 684], "lift": 0.07, "except": [
+        { "fill": { "seed": [1440, 320], "min": 230, "box": [866, 80, 1774, 684] } }
+      ] } },
+      { "keep": { "object": [770, 83, 797, 110] } },
+      { "keep": { "object": [1713, 83, 1740, 110] } },
+      { "keep": { "object": [191, 522, 214, 546] } },
+      { "keep": { "object": [191, 551, 214, 575] } },
+      { "keep": { "object": [191, 580, 214, 604] } },
+      { "keep": { "object": [191, 609, 214, 633] } },
+      { "keep": { "object": [191, 638, 214, 662] } },
+      { "keep": { "object": [1053, 580, 1078, 606] } },
+      { "keep": { "object": [1053, 613, 1078, 639] } },
+      { "keep": { "object": [1053, 646, 1078, 672] } }
+    ]
+  },
+
+  "urban-bloom/service-blueprint.webp": {
+    "steps": [
+      { "keep": { "object": [41, 31, 158, 144, 6] } },
+      { "keep": { "photo": [283, 1, 560, 184] } },
+      { "keep": { "photo": [767, 0, 1049, 186] } },
+      { "keep": { "photo": [105, 281, 309, 406] } },
+      { "keep": { "photo": [346, 265, 555, 406] } },
+      { "keep": { "photo": [591, 266, 798, 406] } },
+      { "keep": { "photo": [839, 287, 1025, 394] } },
+      { "keep": { "photo": [1064, 276, 1257, 406] } }
+    ]
+  },
+
+  "fast-rename/current-state-journey-map.webp": {
+    "steps": [
+      { "keep": { "emoji": { "box": [0, 0, 2400, 903] } } }
+    ]
+  },
+  "fast-rename/experience-map.webp": {
+    "steps": [
+      { "keep": { "emoji": { "box": [0, 0, 2400, 1248], "min": 30 } } }
+    ]
+  },
+
+  "copilot-canvas/assistant-overview.webp": {
+    "steps": [
+      { "shadow": { "box": [88, 88, 2191, 1197], "band": 100 } }
+    ]
+  },
+  "genui-bench/rating-tool.webp": {
+    "steps": [
+      { "shadow": { "box": [72, 72, 2271, 1237], "band": 100 } }
+    ]
+  }
+}
