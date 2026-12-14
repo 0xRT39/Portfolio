@@ -44,9 +44,21 @@ Before designing anything, I looked at how analysts already use AI assistants on
 - **Observed work sessions (3, about 90 minutes each).** In a contextual inquiry, I watched analysts answer a real request from their team with an AI assistant, from start to finish.
 - **Synthesis.** I tagged 214 highlights in Dovetail, clustered them into 9 themes, and checked each theme against the session notes.
 
-![Research overview: three method cards (8 interviews, 3 observed sessions, 214 highlights), headline findings (7 of 8 re-ran the AI's SQL by hand, 5 of 8 had shared a wrong AI number, 3 of 3 copied the query to check it), a bar chart of what made wrong answers hard to catch, and a quote: "It's not that it's wrong a lot. It's that when it's wrong, it looks exactly like when it's right."](assets/projects/copilot-canvas/research-overview.webp)
+### What made a wrong answer hard to catch
 
-*What made a wrong answer hard to catch. Most of it was about what the interface hid, not about the model.*
+The number of analysts, of 8, who raised each problem:
+
+| Problem | Analysts |
+| --- | --- |
+| The query was hidden or collapsed | 7 |
+| A guess sounded as sure as a fact | 6 |
+| Fixing it meant writing the prompt again | 6 |
+| Couldn't tell which rows were counted | 5 |
+| A long answer arrived all at once, too late to stop | 4 |
+
+The mistakes they had caught in AI answers: a wrong date range, fiscal versus calendar (6 of 8 analysts), gross instead of net revenue (5), test or duplicate rows counted (4), and a column that doesn't exist (3). All 3 analysts I watched copied the query into another tool to check it.
+
+> "It's not that it's wrong a lot. It's that when it's wrong, it looks exactly like when it's right." (P4, senior analyst, retail)
 
 What stood out:
 
@@ -59,9 +71,14 @@ What stood out:
 
 I turned the findings into four principles. Each one applies a guideline from the Guidelines for Human-AI Interaction (Amershi et al., CHI 2019).
 
-![A table linking each finding to a principle, a guideline and a feature: show the work (G11), say how sure and why (G2, G10), correct don't restart (G9), and people decide while the assistant suggests (G8, G17).](assets/projects/copilot-canvas/design-principles.webp)
+| What I heard | Principle | Guideline it applies | What I built |
+| --- | --- | --- | --- |
+| The query was hidden, so checking meant copying it somewhere else (7 of 8). | 1. Show the work | G11: Make clear why the system did what it did | Every number cites the query and rows behind it. Steps stream as they happen. |
+| Guesses sounded as sure as facts (6 of 8). | 2. Say how sure, and why | G2: Make clear how well the system can do what it can do. G10: Scope services when in doubt | A confidence cue that names what to check. When a term is ambiguous, it asks before running. |
+| Fixing a wrong assumption meant starting over (6 of 8). | 3. Correct, don't restart | G9: Support efficient correction | Assumptions and SQL are editable. Re-running keeps the thread and shows what changed. |
+| Analysts feared a wrong number reaching a deck (5 of 8 had shared one). | 4. People decide; it suggests | G8: Support efficient dismissal. G17: Provide global controls | Stop at any time. Nothing reaches the canvas or a report until you add it. The data is read-only. |
 
-*Four principles, each traced to what analysts said and to a published guideline.*
+The goal was calibrated trust: help analysts accept right answers quickly and catch wrong ones. (Guideline numbers as in Amershi et al., which lists 18.)
 
 ## Streaming you can follow, and stop
 
@@ -118,9 +135,26 @@ I built the prototype in Next.js and TypeScript instead of Figma alone, because 
 
 I ran three rounds of remote, think-aloud sessions, each about 60 minutes with 4 new analysts (12 in all), on the same 6 tasks. Two tasks had a mistake planted in the first answer: a calendar quarter where the team uses fiscal quarters, and test orders counted in a total. A task counted as correct only if the final number matched the answer key, which for those two meant catching and fixing the mistake.
 
-![Three round cards: Round 1, 15 of 24 tasks correct; Round 2, 19 of 24; Round 3, 23 of 24. Each lists what we saw and what changed, from the percentage being misread to citations nobody opened, jumping text and a hidden Stop button.](assets/projects/copilot-canvas/testing-rounds.webp)
+### Round 1: 15 of 24 tasks done correctly
 
-*Each round fixed what the last one found. Correct tasks rose from 15 of 24 to 23 of 24.*
+Version 1, April, 4 analysts.
+
+- **What we saw:** analysts read "87% confident" as accuracy (3 of 4). Citations sat at the end as footnotes, and no one opened one (4 of 4). Fixing an assumption meant editing SQL, so two analysts gave up.
+- **What changed:** levels instead of a percentage, citation chips inside the answer, and assumption chips you can edit.
+
+### Round 2: 19 of 24
+
+Version 2, May, 4 analysts.
+
+- **What we saw:** "Medium confidence" didn't say what to check (2 of 4). Text jumped as citations loaded, and people lost their place (3 of 4). Stop was hidden in the composer.
+- **What changed:** "Check 1 assumption", with a link to it; space held for the chips while the answer streams; Stop inside the answer, plus Esc.
+
+### Round 3: 23 of 24
+
+Version 3, late May, 4 analysts.
+
+- **What we saw:** all 4 found and fixed the fiscal-quarter mistake. One analyst missed test orders counted in a total. Analysts asked to keep both answers after a re-run.
+- **What changed:** excluded rows counted in every citation, and "Keep both" after a re-run. The design was then ready for the Maze study.
 
 ## Results: an unmoderated Maze study
 

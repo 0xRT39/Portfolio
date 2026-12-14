@@ -95,18 +95,23 @@
     --glow: rgba(0, 0, 0, 0.28);          /* halo around the header link of the section being read */
     --count-on-ink: #cfcfcf;
 
-    /* Type. Sizes grow with the window: from a phone (390px wide) to a
-       laptop (1440px) and on a little further for wide screens. Comments give
-       the size at those widths. */
+    /* Type. Fixed sizes in rem, so they follow the visitor's text size and
+       grow with browser zoom at every window size (WCAG 1.4.4): sizes that
+       grew with the window shrank again when the page was zoomed, because
+       zooming makes the window narrower in CSS pixels. Each phone size is at
+       least the desktop size below, so zooming from the desktop layout into
+       the phone layout never makes text smaller. Only the name still grows
+       with the window, from a rem floor, and it is at least the desktop
+       name's size by the time the desktop layout takes over. */
     --serif: 'Crimson Text', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
     --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-    --text-small: clamp(0.875rem, 0.83rem + 0.12vw, 1rem);        /* mono labels: 14, 15, 16 */
-    --text-base: clamp(0.9375rem, 0.88rem + 0.18vw, 1.125rem);    /* mono text: 15, 16.7, 18 */
-    --text-read: clamp(1.125rem, 1.08rem + 0.19vw, 1.375rem);     /* serif reading text: 18, 20, 22 */
-    --text-lede: clamp(1.375rem, 1.2rem + 0.5vw, 1.875rem);       /* statements: 22, 26.4, 30 */
-    --text-h3: clamp(1.5rem, 1.35rem + 0.42vw, 2rem);             /* 24, 27.6, 32 */
-    --text-h2: clamp(2.25rem, 1.9rem + 1.25vw, 3.5rem);           /* section titles: 36, 48, 56 */
-    --text-h1: clamp(2.75rem, 1.25rem + 6.5vw, 7rem);             /* the name: 45, 112, 112 */
+    --text-small: 0.875rem;                                       /* mono labels: 14 */
+    --text-base: 0.9375rem;                                       /* mono text: 15 */
+    --text-read: 1.125rem;                                        /* serif reading text: 18 */
+    --text-lede: 1.4rem;                                          /* statements: 22.4 */
+    --text-h3: 1.5rem;                                            /* 24 */
+    --text-h2: 2.5625rem;                                         /* section titles: 41 */
+    --text-h1: clamp(2.75rem, 1.25rem + 8.4vw, 6rem);             /* the name: 47 at 320, 53 at 390, 95 at 896 */
 
     /* Layout. Everything on the page lines up on one frame: a clear margin
        at each side of the window (about 4% of the width on a laptop, the
@@ -158,7 +163,7 @@
     --text-lede: 1.1875rem;
     --text-h3: 1.3125rem;
     --text-h2: 1.875rem;
-    --text-h1: clamp(2.25rem, 1rem + 5vw, 4.5rem);
+    --text-h1: clamp(2.25rem, 1rem + 6.25vw, 4.5rem);
 }
 
 :root[data-font='dyslexic'] body {
@@ -181,7 +186,7 @@
 }
 
 :root[data-font='dyslexic'] .detail-title {
-    font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem);
+    font-size: 2.4375rem;   /* 1.3 x the dyslexia font's section titles */
 }
 
 /* ---------- Base ---------- */
@@ -595,9 +600,11 @@ main:focus {
         column-gap: 0.5rem;
     }
 
-    /* Name, Menu and the two display buttons stay on one row. */
+    /* Name, Menu and the two display buttons share one row while they fit;
+       with very large text (a phone's text size turned up) Menu and the
+       buttons move to a second row instead of running off the screen. */
     .js .site-header-inner {
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
     }
 
     .brand {
@@ -622,12 +629,19 @@ main:focus {
         display: inline-flex;
     }
 
+    /* When the open menu is taller than the space under the header (a phone
+       held sideways, or very large text) it scrolls inside itself, since a
+       menu hanging from the sticky header can't be scrolled into view. */
     .js .nav-list {
         display: none;
         position: absolute;
         top: 100%;
         right: 0;
         left: 0;
+        max-height: calc(100vh - var(--header-h));
+        max-height: calc(100dvh - var(--header-h));
+        overflow-y: auto;
+        overscroll-behavior: contain;
         flex-direction: column;
         padding: 0.5rem var(--gutter) 1rem;
         background: var(--paper);
@@ -1691,6 +1705,7 @@ main:focus {
 /* Sort: one joined set of buttons, at the right of the title's line. */
 .sort {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
 }
@@ -1702,6 +1717,7 @@ main:focus {
 
 .sort-options {
     display: inline-flex;
+    flex-wrap: wrap;
 }
 
 .sort-option {
@@ -1922,7 +1938,9 @@ main:focus {
     content: '';
     position: absolute;
     top: calc(-0.4rem - 0.5px);
-    left: calc(var(--notch-x, 2rem) - 0.4rem);
+    /* Kept inside the panel, even for a closing copy whose point was
+       placed before the window was made narrower. */
+    left: clamp(0.5rem, calc(var(--notch-x, 2rem) - 0.4rem), calc(100% - 1.3rem));
     box-sizing: border-box;
     width: 0.8rem;
     height: 0.8rem;
@@ -2154,8 +2172,8 @@ a.result-title {
     }
 }
 
-/* A phone number should never break across two lines. */
-.contact-list a[href^='tel:'] {
+/* A phone number breaks only at its space, never inside a group. */
+.contact-list .nobr {
     white-space: nowrap;
 }
 
@@ -2232,6 +2250,28 @@ a.result-title {
     margin-top: 1.5rem;
 }
 
+/* "(required)" beside each label, and the message under an empty field. */
+.field-required {
+    color: var(--graphite);
+    font-weight: 400;
+}
+
+.field-error {
+    margin: 0.4rem 0 0;
+    font-size: var(--text-small);
+    font-weight: 600;
+}
+
+.field-error::before {
+    content: '! ';
+}
+
+.field input[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+    border-width: 2px;
+    border-color: var(--ink);
+}
+
 .form-status {
     min-height: 1.7em;
     margin-top: 1rem;
@@ -2298,6 +2338,10 @@ a.result-title {
     font-size: clamp(2.25rem, calc(var(--text-h2) * 1.3), 4.25rem);   /* in step with the section titles */
     line-height: 1.05;
     text-wrap: balance;
+    /* A long word in capitals can be wider than a small phone: break it
+       rather than make the page scroll sideways (WCAG 1.4.10). */
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 
 .detail-title:focus {
@@ -2692,10 +2736,6 @@ a.result-title {
 /* ---------- Phones ---------- */
 
 @media (max-width: 40rem) {
-    .post-lede {
-        font-size: 1.1em;
-    }
-
     /* A row of pictures becomes one picture after another. */
     .post-row {
         flex-direction: column;
@@ -2997,23 +3037,99 @@ a.result-title {
     }
 }
 
+/* ---------- Very large text ----------
+
+   With a phone's text size turned well up, a single word can be wider than
+   the screen: a section title in capitals, a long skill, a tag, the email
+   address. Such a word breaks onto the next line rather than pushing the
+   page sideways (WCAG 1.4.4). At ordinary sizes every word fits, so nothing
+   here changes how the page looks. */
+.section-head > .section-title,
+.hero-name,
+.section-title,
+.detail-title,
+.prose h2,
+.prose h3 {
+    min-width: 0;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Tags break at a hyphen where a word is wider than its card (on the
+   narrowest phones "Accessibility" is, by a few pixels). */
+.entry-tags,
+.entry-tags li {
+    min-width: 0;
+}
+
+.entry-tags li {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* The Internships button's count and label can share or split a line. */
+.track-toggle {
+    flex-wrap: wrap;
+}
+
+.chip-button,
+.track-toggle,
+.contact-list > div,
+.contact-list dt,
+.contact-list dd,
+.contact-list a:not([href^='tel:']) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.contact-list {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.skill-results-label {
+    flex-wrap: wrap;
+}
+
+.skill-results-projects > li,
+.result-card,
+.result-title,
+.entry-name,
+.entry-subtitle,
+.entry-summary,
+.result-role .points li {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* A role's dates in the skills panel stay on one line while they fit. */
+.result-role .role-dates {
+    white-space: normal;
+}
+
 /* ---------- Print ---------- */
 
-/* ---------- Type that follows the window (desktop) ----------
+/* ---------- Type on desktop ----------
 
    On desktop-sized windows every size on the page comes from one reading
-   size, --f, which follows the window's height as well as its width, so the
-   whole site scales together and the longest Experience role fits in the
-   window below the header. 2.4vh - 4.25px was measured against that role;
-   13px is the smallest it goes and 22px the largest. Every other size keeps
-   the proportion it had to reading text at 1440px (labels 0.75, mono text
-   0.835, statements 1.32, subheadings 1.38, section titles 2.4, the name
-   5.6), with small text kept at 12px or more. Experience's spacing is in em
-   so it shrinks along with it, and its cards grow with the type to about
-   90 characters a line. Phones keep the normal sizes. */
+   size, --f: 17px, in rem so it follows the visitor's text size. It used to
+   follow the window's height and width (13px to 22px) so the longest
+   Experience role always fitted in the window, but then zooming in made the
+   window smaller in CSS pixels and the text with it: at 1920x1080, 150% zoom
+   made text smaller and 200% only 20% larger (WCAG 1.4.4). Now zoom enlarges
+   everything in step. The longest role still fits below the header in
+   windows about 900px tall or more; in shorter ones the page scrolls on to
+   it as usual. Every other size keeps the proportion it had to reading text
+   (labels 0.75, mono text 0.835, statements 1.32, subheadings 1.38, section
+   titles 2.4, the name 5.6), with small text kept at 12px or more; each is
+   no larger than its phone size (see :root), so zooming into the phone
+   layout never shrinks text. Experience's spacing is in em, and its cards
+   are about 90 characters a line. */
 @media (min-width: 56.0625rem) {
     :root {
-        --f: clamp(0.8125rem, min(1.35vw, 2.4vh - 4.25px), 1.375rem);
+        --f: 1.0625rem;
         --text-small: max(0.75rem, calc(var(--f) * 0.75));
         --text-base: max(0.8125rem, calc(var(--f) * 0.835));
         --text-read: var(--f);
@@ -3023,10 +3139,10 @@ a.result-title {
         --text-h1: min(calc(var(--f) * 5.6), 7rem);
     }
 
-    /* OpenDyslexic runs wider and taller; it shrinks less to stay readable
-       (14px to 17px), keeping its own proportions. */
+    /* OpenDyslexic runs wider and taller: 16px, keeping its own proportions
+       (the same sizes as on phones). */
     :root[data-font='dyslexic'] {
-        --f: clamp(0.875rem, min(1.15vw, 2vh - 4px), 1.0625rem);
+        --f: 1rem;
         --text-small: max(0.75rem, calc(var(--f) * 0.8125));
         --text-base: calc(var(--f) * 0.9375);
         --text-read: var(--f);
@@ -3063,8 +3179,10 @@ a.result-title {
         font-size: calc(var(--exp-f) * 1.05);
     }
 
+    /* At most the subheading size, which role titles have on phones, so
+       zooming from here into the phone layout never makes them smaller. */
     #experience .role-title {
-        font-size: calc(var(--exp-f) * 1.45);
+        font-size: min(calc(var(--exp-f) * 1.45), var(--text-h3));
         line-height: 1.15;
     }
 

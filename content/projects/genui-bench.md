@@ -47,9 +47,16 @@ Before a person saw anything, a Playwright script rendered each output at 1440 a
 
 The rubric covers six dimensions: user flows, layout, visual hierarchy, typography, usability and WCAG 2.2 AA. I started from the 40-point review rubric I used in client design critiques and cut it down until two people could score the same interface the same way. Each dimension has four levels, and each level has a written anchor and two annotated example screenshots. Any score of 1 or 2 needs at least one failure tag and a design rationale: what's wrong, who it affects, and how to fix it.
 
-![The rubric as a table: six dimensions down the side and four levels across, from 4 (meets the standard) to 1 (fails), each with a one-line anchor. Notes below explain the exemplar gallery, the required rationale and the tiebreaker rule.](assets/projects/genui-bench/rubric.webp)
+| Dimension | 4: Meets the standard | 3: Minor issues | 2: Major issue | 1: Fails |
+| --- | --- | --- | --- | --- |
+| User flows | Every step, state and exit is there. | One small gap, such as no loading state. | A missing state or step blocks a common path. | The task can't be completed. |
+| Layout | Clear grid and spacing; works at 1440 and 375 px. | Small spacing or alignment slips. | Crowds or breaks at one width. | Overlapping or broken content. |
+| Visual hierarchy | One clear entry point and one primary action per view. | Primary action is clear; some competing emphasis. | Two or more elements fight for the first look. | No order to read in. |
+| Typography | A small type scale with readable line length and spacing. | One extra size or weight; still easy to read. | Too many styles, or cramped or very long lines. | Text is hard to read. |
+| Usability | Labels, feedback and errors are clear. | Small labeling issues. | Vague actions or placeholder-only labels. | People would get stuck. |
+| WCAG 2.2 AA | No failures from axe-core or the manual checks. | A minor issue off the main path. | An AA failure on the main path. | Main path unusable by keyboard or screen reader. |
 
-*Anchors, not adjectives. “Major issue” means the same thing to every rater.*
+Anchors, not adjectives: "major issue" means the same thing to every rater.
 
 ## Training five raters
 
@@ -57,17 +64,49 @@ A rubric is only as good as the agreement between the people using it. Before an
 
 Agreement rose from 0.54 before training to 0.71 after the first round and **0.82 after the second**. That's the mean quadratic-weighted Cohen's kappa across all ten rater pairs (Cohen's kappa compares two raters at a time, so with five I averaged the pairs). In production, each interface had two independent raters, and a third settled any dimension where they differed by two or more points. All five rated the same 100 interfaces to keep measuring agreement, and 10% of each week's items were re-rated to catch drift.
 
-![Rater training: five steps from the rubric session to production, the five raters' roles, a line chart of agreement rising from 0.54 to 0.71 to 0.82 against a 0.80 target, and a five-by-five matrix of pairwise kappas from 0.76 to 0.88.](assets/projects/genui-bench/rater-calibration.webp)
+The raters were three UX designers (R1 to R3), an accessibility specialist (R4) and a front-end developer (R5). On the 100 interfaces all five rated, agreement between each pair ran from 0.76 to 0.88:
 
-*Two calibration rounds took agreement past the 0.80 target.*
+| Rater | R2 | R3 | R4 | R5 |
+| --- | --- | --- | --- | --- |
+| R1 | 0.84 | 0.81 | 0.79 | 0.86 |
+| R2 | | 0.83 | 0.76 | 0.85 |
+| R3 | | | 0.78 | 0.88 |
+| R4 | | | | 0.80 |
+
+Weighting counts a 3-versus-4 split as a smaller disagreement than a 1-versus-4.
 
 ## A taxonomy of failures
 
 Scores show how bad something is; the taxonomy shows what went wrong. I built it bottom-up. On a pilot of 60 interfaces, raters wrote free-text notes on every problem. I affinity-mapped the 412 notes in FigJam into 22 categories in six families, then froze the list before the main rating. Across the 500 interfaces, raters logged 2,805 failures, each with a category, a severity, the WCAG success criterion where one applies, and a rationale.
 
-![The 22-category failure taxonomy in six families (accessibility, visual hierarchy, layout, typography, user flows, usability and content), with the share of the 500 interfaces showing each failure. The most common: text contrast below 4.5:1 (58%), a missing error, empty or loading state (47%) and no visible focus (44%). An example failure record shows the fields every failure has.](assets/projects/genui-bench/failure-taxonomy.webp)
+The share of the 500 interfaces with at least one instance of each failure:
 
-*Accessibility failures were the most common family, even though every prompt asked for WCAG 2.2 AA.*
+| Family | Code | Failure | WCAG | Interfaces |
+| --- | --- | --- | --- | --- |
+| Accessibility | A1 | Text contrast below 4.5:1 | 1.4.3 | 58% |
+| Accessibility | A2 | Form field without a label | 3.3.2 | 31% |
+| Accessibility | A3 | No visible focus | 2.4.7 | 44% |
+| Accessibility | A4 | Control not reachable by keyboard | 2.1.1 | 17% |
+| Accessibility | A5 | Meaning shown by color alone | 1.4.1 | 22% |
+| Accessibility | A6 | Target smaller than 24 × 24 px | 2.5.8 | 27% |
+| Accessibility | A7 | Image or icon without a text alternative | 1.1.1 | 35% |
+| Visual hierarchy | H1 | Competing primary actions | None | 29% |
+| Visual hierarchy | H2 | No clear entry point | None | 18% |
+| Visual hierarchy | H3 | Emphasis on low-priority content | None | 21% |
+| Visual hierarchy | H4 | Visual headings don't match the structure | 1.3.1 | 33% |
+| Layout | L1 | Breaks or overflows at 375 px | None | 26% |
+| Layout | L2 | Inconsistent spacing | None | 24% |
+| Layout | L3 | Related items not grouped | None | 19% |
+| Layout | L4 | Focus hidden behind a sticky header | 2.4.11 | 8% |
+| Typography | T1 | Too many sizes and weights | None | 16% |
+| Typography | T2 | Lines longer than about 90 characters | None | 12% |
+| Typography | T3 | Cramped line height | None | 9% |
+| User flows | F1 | Missing error, empty or loading state | None | 47% |
+| User flows | F2 | Dead end with no way back | None | 14% |
+| Usability and content | U1 | Placeholder used as label | None | 28% |
+| Usability and content | U2 | Vague action labels | None | 23% |
+
+Accessibility failures were the most common family, even though every prompt asked for WCAG 2.2 AA. Every failure is logged the same way. For example: category A3, no visible focus; where: all buttons and links on the pricing cards; severity: major, WCAG 2.4.7; rationale: `outline: none` with no replacement, so keyboard users can't see where they are; fix: a 2 px focus ring with 3:1 contrast.
 
 ## Pairwise preference
 
@@ -105,9 +144,14 @@ Model B had the best layout and typography and won the most side-by-side picks (
 
 A benchmark is only useful if it changes what people check. I turned the taxonomy into six one-minute checks for designers working with generated layouts. Together they would have caught 83% of the major failures in the benchmark.
 
-![Six checks before you ship AI-generated UI, each with the share of the 500 outputs that failed it: tab through every control (51%), check the quiet text (58%), count the primary buttons (29%), look at 375 px (38%), ask for the error, empty and loading states (47%), and hide the placeholders (39%).](assets/projects/genui-bench/review-checklist.webp)
+1. **Tab through every control.** Can you see where you are, and reach everything? Covers A3 and A4; 51% of outputs failed it.
+2. **Check the quiet text.** Helper text, prices, captions: is each 4.5:1 or better? Covers A1; 58% failed it.
+3. **Count the primary buttons.** One per view. Two filled buttons side by side is a decision the model didn't make. Covers H1; 29% failed it.
+4. **Look at 375 px.** Does anything overflow, overlap or shrink below 24 px? Covers L1 and A6; 38% failed it.
+5. **Ask for the other states.** Error, empty and loading: generated UI shows the happy path. Covers F1; 47% failed it.
+6. **Hide the placeholders.** Is every field still labeled once someone starts typing? Covers U1 and A2; 39% failed it.
 
-*Six checks, each tied to the taxonomy categories it covers.*
+Each percentage is the share of all 500 outputs that failed at least one of the categories the check covers.
 
 ## Results
 

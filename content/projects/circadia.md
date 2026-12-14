@@ -42,9 +42,17 @@ We designed three states. Each has its own light and vibration pattern, so the w
 
 Seven rules map light, sound, skin temperature and heart rate onto a state. The two fallback rules matter most: when a sensor's readings are noisy or unreliable, the band falls back to Focus instead of guessing.
 
-![Functionality logic table with seven conditions (C1 to C7), each mapping ambient light, body temperature, heart rate and sound to a resulting state.](assets/projects/circadia/logic-table.webp)
+| Condition | Ambient light | Body temperature | Heart rate | Sound | Resulting state |
+| --- | --- | --- | --- | --- | --- |
+| C1 | High (≥ HIGH_LIGHT) | High (≥ HIGH_TEMP) | High (≥ HIGH_HR) | High (≥ HIGH_S) | Regulation |
+| C2 | Low (≤ LOW_LIGHT) | Low (≤ LOW_TEMP) | Low (≤ LOW_HR) | Low (≤ LOW_S) | Recovery |
+| C3 | High | Mid or mixed | High | High | Regulation |
+| C4 | Low | Mid or mixed | Low | Low | Recovery |
+| C5 | Mid-range | Mid-range | Mid-range | Mid-range | Focus |
+| C6 | Any | Noisy or unreliable | Any | Any | Focus (fallback) |
+| C7 | Any | Any | Any | Any | Focus (default) |
 
-*The 7-rule logic table, including the fallback for unreliable readings (C6) and the default (C7).*
+C6 is the fallback for unreliable readings, and C7 the default.
 
 ## Engineering the prototype
 

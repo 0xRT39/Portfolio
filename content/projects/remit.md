@@ -41,9 +41,21 @@ I combined three methods so each could check the others:
 
 I coded the diary entries and interview notes in FigJam and affinity-mapped them into themes, then checked each theme against the survey numbers.
 
-![Research overview: three method cards (survey n = 240, diary study of 14 students over 2 weeks, 12 interviews), headline numbers, and a bar chart of the top blockers: no SSN 58%, no US address yet 44%, document not accepted 37%, waiting with no update 33%, no US phone 29%, name mismatch 21%, selfie check failed 18%.](assets/projects/remit/research-overview.webp)
+### What stopped them
 
-*Three methods and what they found. The top blockers are all things a new arrival can't have yet, or can't see.*
+From the survey: students who tried to open an account (n = 203). They could give more than one answer.
+
+| Blocker | Students | Kind of blocker |
+| --- | --- | --- |
+| No SSN | 58% | Something they can't have yet |
+| No US address yet | 44% | Something they can't have yet |
+| Document not accepted | 37% | Identity verification |
+| Waiting with no update | 33% | Identity verification |
+| No US phone number | 29% | Something they can't have yet |
+| Name doesn't match across documents | 21% | Identity verification |
+| Selfie check failed | 18% | Identity verification |
+
+In the diaries, the median time from a first attempt to a working account was 3 days.
 
 What stood out:
 
@@ -55,15 +67,50 @@ What stood out:
 
 Interviews kept returning to four jobs. Each one is a situation, a goal and a reason. Together they became the brief for the redesign.
 
-![Four Jobs to Be Done cards: get a working account before the first rent payment; know whether I can skip what I don't have yet; know what happens after I send my documents; receive money from home without losing it to fees.](assets/projects/remit/jobs-to-be-done.webp)
-
-*The four jobs. The second and third were the ones the current flows failed worst.*
+1. **When I land in the US, I want a working account before my first rent payment,** so I'm not carrying cash or paying wire fees. Evidence: 71% wanted an account in their first week. Today's flows serve this partly.
+2. **When a form asks for something I don't have yet, I want to know whether I can skip it,** so I don't give up halfway. Evidence: no SSN blocked 58%; no US address blocked 44%. Today's flows serve this poorly.
+3. **When I've sent my documents, I want to know what happens next and when,** so I can plan my first week around it. Evidence: 33% waited with no update; 3 diarists applied twice. Today's flows serve this poorly.
+4. **When my family sends money from home, I want it to arrive without losing much to fees,** so tuition and rent are covered. Evidence: 9 of 12 interviewees are funded from abroad. Today's flows serve this partly.
 
 I wrote three personas from the clusters in the data. They're defined by situation, not by nationality: when they apply, what documents they have, and what goes wrong.
 
-![Three persona cards without portraits. Ananya, the early planner, applying from home before her flight. Daniel, the just-landed undergraduate in temporary housing with no SSN. Mei, the returning PhD student whose passport and university records list her names in a different order.](assets/projects/remit/personas.webp)
+Their quotes are composites of things participants said.
 
-*Three personas: the early planner, the just-landed student and the name-mismatch case.*
+### Ananya, 24: the early planner
+
+MS Business Analytics. Applying from home, three weeks before her flight.
+
+- **Has:** passport, I-20, school email, home phone number.
+- **Doesn't have yet:** US address, US phone, SSN.
+- **Goal:** have an account ready on day one, so the rent deposit doesn't cost wire fees.
+- **Frustration:** forms reject her home address and her non-US phone number.
+- **Where today's flows fail:** they ask for a US address and phone before anything else.
+
+> "Every form wanted a US address. I won't have one until I land."
+
+### Daniel, 19: the just-landed student
+
+BS Mechanical Engineering. Arrived four days ago and is in temporary housing.
+
+- **Has:** passport, I-20 (a PDF in his email), prepaid US phone.
+- **Doesn't have yet:** SSN, permanent address.
+- **Goal:** get his parents' transfer for rent and books to land safely.
+- **Frustration:** the selfie check failed three times in his room, with no reason given.
+- **Where today's flows fail:** selfie and document checks fail without saying why.
+
+> "It just said 'failed'. Failed what?"
+
+### Mei, 28: the name-mismatch case
+
+PhD Chemistry, second year. Has an SSN from her teaching job and wants a student account with lower fees.
+
+- **Has:** passport, I-20, SSN, US address, US phone.
+- **Doesn't have yet:** the same name order on all her documents.
+- **Goal:** switch accounts before next semester's tuition is due.
+- **Frustration:** her passport puts her family name first; her school records don't. Her application sat "under review" for four days.
+- **Where today's flows fail:** they flag the name order as a mismatch, then go silent.
+
+> "Four days of 'under review', and no one could tell me what was wrong."
 
 ## Where it breaks: identity verification
 
@@ -100,9 +147,16 @@ I sketched the identity steps as grayscale wireframes in Figma, then tested them
 
 The original-style copy read at a grade 11.4 level, and its errors didn't say what to do. I rewrote every label, hint and error so it says what happened and what to do next. Then I checked them with five students who read English as a second language. The flow now reads at grade 6.2.
 
-![Before-and-after table of interface copy. For example, "Verification failed. Please try again later." becomes "We couldn't read your passport photo. Move to a brighter spot and try again." Reading grade drops from 11.4 to 6.2.](assets/projects/remit/ux-writing.webp)
+| Moment | Before | After |
+| --- | --- | --- |
+| SSN field | Social Security Number* | SSN or ITIN (optional). Most new students don't have one yet. |
+| Address error | Invalid address. P.O. boxes are not permitted. | We need a US street address. Don't have one yet? Use your school's address for now. |
+| Wrong document | Document type not supported. | This looks like your I-20. You'll add it in the next step. Here we need your passport. |
+| Selfie failed | Verification failed. Please try again later. | We couldn't see your face clearly. Move to a brighter spot, and take off glasses if you can. |
+| Name order | Name mismatch detected. Your application is under review. | Your name is in a different order on your I-20. That's common. A person will check it, usually within 1 business day. |
+| After Submit | Your application has been received. | We're checking your documents. This usually takes about 5 minutes. We'll text and email you. |
 
-*Before and after: every message names the problem and the next step.*
+Error messages that say what to do went from 2 of 14 to 14 of 14.
 
 ## One flow on iOS, Android and web
 

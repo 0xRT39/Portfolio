@@ -52,13 +52,21 @@ We reported six findings: three strengths and three problems.
 - **Instructions came all at once and overwhelmed 3 of 5 participants.** People had to read a long list of rules before they had tried anything.
 - Some interface details made things harder. The keyboard was awkward to use, and some images were too small to read on a phone screen.
 
-![Slide titled First-time onboarding needs a clearer handshake, with three insights and screenshots of the confirmation email and the web app.](assets/projects/spellable/onboarding-finding.webp)
+We presented the onboarding finding as "first-time onboarding needs a clearer handshake":
 
-*The onboarding finding as presented: three insights, each backed by participant quotes and screenshots.*
+- **People didn't understand that they should choose "sign in" to sign up.** They expected to see "sign up" and a clear path to create an account and begin a lesson. "I see that there is no sign up option. There's just sign in. So I'm assuming… I would just be able to sign up." (P1)
+- **People were reluctant to sign up without a preview of the value.** "If I'm being honest, I probably would not sign up until I see a use case… I would much rather [enter the app and see its value] than give my information first." (P1)
+- **People missed the email confirmation step,** because nothing on screen told them to check their email. And once they found the email, it took them to the web app, even though they had downloaded the app. "After creating an account, it was kind of weird that it asked me to sign in again… that step seemed redundant." (P1)
 
-![Three stat cards: 3 of 5 confused about signing in again, 4 of 5 confused by the sign-in language, 5 of 5 went straight for spelling lessons.](assets/projects/spellable/sign-up-stats.webp)
+![Two phone screens: the Spellable confirmation email, and the Spellable web app in the phone's browser that its Confirm my account link opens.](assets/projects/spellable/confirmation-to-web-app.webp)
 
-*The counts behind the sign-up problem.*
+*The confirmation email's link opened the web app, not the app people had just downloaded.*
+
+The counts behind the sign-up problem:
+
+- **3 of 5** found it confusing that they had to sign in again after creating an account and confirming their email address. They expected to be taken straight into the app.
+- **4 of 5** found the words "sign in" confusing when asked to create a new account. They didn't expect to create an account behind a "Sign In" button.
+- **5 of 5** chose "Spelling Lessons" after signing in rather than the Matrix Mania game, likely because that button sits in the primary position on the home screen.
 
 ## Recommendations
 
@@ -73,9 +81,11 @@ The high-priority fixes were:
 
 Lower-priority items covered image sizes and the keyboard. Our "looking ahead" ideas included light gamification, which participants linked to other language apps.
 
-![Issues prioritized slide with three columns: high priority, low priority and looking ahead.](assets/projects/spellable/issues-prioritized.webp)
+The full list:
 
-*Fixes ranked by severity and frequency.*
+- **High priority:** address the account sign-up confusion; consider reorganizing the instructions; review the Lesson 5 quiz instructions on the mobile app; work out how to show why learning to spell this way is better than relying on tools.
+- **Low priority:** review whether images are needed on a small screen, or whether the information could be shown another way; review the keyboard's display and behavior, with people with larger hands in mind.
+- **Looking ahead:** consider more gamification, such as badges, to tap into goal-seeking; consider a future study of what delights people in language-learning apps, and of the app's overall look and feel.
 
 ## Results
 

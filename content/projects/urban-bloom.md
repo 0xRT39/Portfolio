@@ -70,21 +70,13 @@ We modeled a **$45K launch budget** against **$52K in projected first-year reven
 - Events and workshops: $5K
 - Merchandise: $2K
 
-![Two slides: the $45,000 initial investment broken down by category, and five revenue streams totalling $52,000.](assets/projects/urban-bloom/budget-and-revenue.webp)
-
-*Launch budget and revenue streams.*
-
 The rollout runs in five phases over five years:
 
-1. Months 1–3: plan.
-2. Months 3–6: engage local government.
-3. Months 6–12: open the first site.
-4. Year 2: write the playbook for expansion.
-5. Years 3–5: set up a national governing body and expand to other cities.
-
-![Implementation plan: five phases from planning to a national governing body, each with its tasks on sticky notes.](assets/projects/urban-bloom/implementation-plan.webp)
-
-*The five-phase, five-year rollout.*
+1. **Months 1–3: plan.** Register the nonprofit as a 501(c)(3), form a board and draft its governance; find unused spaces in the city; reach out to potential collaborators.
+2. **Months 3–6: engage local government.** Work with the city, and secure funding: grant applications to government and foundations (such as USDA Urban Agriculture grants and local foundations), plus community fundraising events.
+3. **Months 6–12: open the first site.** Secure the land and any building permits; buy tools and building materials; build the gardens; market them and post job openings; hire full-time workers and recruit volunteers.
+4. **Year 2: write the playbook for expansion.** Document wins and opportunities from the pilot; turn it into a detailed blueprint of the process and best practices; report the impact to funders and the community.
+5. **Years 3–5: set up a national governing body and expand to other cities.** Pick cities that are good candidates, and broaden the board with members from those cities.
 
 ## Results
 

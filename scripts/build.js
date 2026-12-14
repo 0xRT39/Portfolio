@@ -205,8 +205,27 @@ function renderMarkdown(markdown) {
             const box = size ? ` width="${size.width}" height="${size.height}"` : '';
             return `<img loading="lazy" decoding="async"${box} src="${src}"`;
         })
-        .replace(/<table>/g, '<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>')
+        .replace(/<h([2-4])[^>]*>([\s\S]*?)<\/h\1>|<table>/g, labelTables())
         .replace(/<\/table>/g, '</table></div>');
+}
+
+// Wide tables scroll sideways inside a focusable region. Each region is named
+// after the heading it sits under ("The rubric: table"), numbered when one
+// heading has more than one, so screen readers can tell them apart.
+function labelTables() {
+    let heading = '';
+    const used = new Map();
+    return (whole, level, text) => {
+        if (level) {
+            heading = text.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
+            return whole;
+        }
+        const base = heading ? `${heading}: table` : 'Table';
+        const count = (used.get(base) || 0) + 1;
+        used.set(base, count);
+        const label = (count > 1 ? `${base} ${count}` : base).replace(/"/g, '&quot;');
+        return `<div class="table-scroll" role="region" aria-label="${label}" tabindex="0"><table>`;
+    };
 }
 
 // Only http(s) links or paths inside this site are accepted for images.

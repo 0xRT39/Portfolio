@@ -44,19 +44,13 @@ The session ran in person, from a full device reset. I captured synchronized vid
 
 ## What I found
 
-![Three findings slides: smaller UI elements made touchscreen tasks difficult; using the controller for desktop navigation was confusing; system settings navigation was inconsistent.](assets/projects/asus-rog-ally-x/three-findings.webp)
-
-*The three findings, each backed by quotes and a written explanation in the deck.*
-
 **1. Touch targets were sized for a desktop.** Paint's tools and shape pickers sat so close together that the participant kept choosing the wrong one. They rated the drawing task **4 out of 5 for difficulty and 1 out of 5 for satisfaction**, and said the interface wasn't made to be used with fingers.
 
 **2. The gamepad's mouse mappings were invisible.** Nothing on screen showed which button acted as left-click or right-click. The participant expected the left shoulder buttons to left-click and the right ones to right-click. Pressing the stick to click also nudged the cursor off its target. They only found right-click on a trigger after a prompt and a lot of trial and error.
 
 **3. Brightness was misfiled.** The volume rocker worked straight away, so the participant looked for a brightness button too. They then searched the display and personalization settings before finding it under System. On the way, a setting called "Lighting brightness" changed the LEDs around the sticks, not the screen.
 
-![Findings slide explaining why small UI elements made touchscreen tasks difficult, with the participant's satisfaction rating.](assets/projects/asus-rog-ally-x/finding-touch-targets.webp)
-
-*Each finding pairs what happened with why it happened and what to do about it.*
+In the participant's own words, using a finger on the screen in Paint was "really hard", the tools needed "high precision" to avoid picking the wrong one, and "this interface is not really designed to be used with your fingers."
 
 ## Recommendations
 

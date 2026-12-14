@@ -60,10 +60,6 @@ Nothing in the shop asked for this. When someone broke the pattern, for example 
 
 ## Four implications for design
 
-![Slide: four implications. Formality is not the same as inclusion. Long horizons demand different metrics. The physical environment talks. Slowness is part of the methodology.](assets/projects/the-long-counter/four-implications.webp)
-
-*The four implications, each drawn from both the fieldwork and the literature.*
-
 1. **Formality is not the same as inclusion.** Mr. Music's unwritten rules left one newcomer unsure what she was allowed to do. The Emporium's more formal setting left a visitor in its doorway unsure whether he was the kind of person it was for. Making things formal swaps one kind of newcomer friction for another.
 2. **Long horizons need different metrics.** Conversion rate is the wrong measure for a business whose customers take years to buy.
 3. **The physical environment communicates.** Lighting, how crowded the shelves are, sound, and whether you can see into the back room all tell people how to behave.

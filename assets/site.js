@@ -174,7 +174,8 @@
             compare: (a, b) => cmp(a.dates && a.dates.start, b.dates && b.dates.start) || cmp(a.dates && a.dates.end, b.dates && b.dates.end)
         },
         title: {
-            label: 'A–Z', spoken: 'A to Z', name: 'A to Z',
+            // Its name keeps the visible "A–Z" so speech input can say it (WCAG 2.5.3).
+            label: 'A–Z', spoken: 'A to Z', more: ', alphabetical',
             compare: (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base', numeric: true })
         }
     };
@@ -251,8 +252,8 @@
         if (!box || projects.length < 2) return;
         const buttons = Object.entries(SORTS).map(([key, sort]) => {
             const button = el('button', { type: 'button', class: 'sort-option', 'aria-pressed': key === state.sort ? 'true' : 'false' },
-                sort.name ? el('span', { 'aria-hidden': 'true' }, sort.label) : sort.label,
-                sort.name ? hiddenText(sort.name) : null);
+                sort.label,
+                sort.more ? hiddenText(sort.more) : null);
             button.addEventListener('click', () => {
                 if (state.sort === key) return;
                 state.sort = key;
@@ -1210,14 +1211,30 @@
         // out from the font size rather than measured, so the page is not laid
         // out early just to read it.
         const headerHeight = Math.round(parseFloat(getComputedStyle(root).fontSize) * 4.25) + 1;
-        const observer = new IntersectionObserver(entries => {
-            for (const entry of entries) {
-                const past = !entry.isIntersecting && entry.boundingClientRect.top < headerHeight;
-                root.classList.toggle(entry.target === name ? 'name-in-view' : 'tabs-in-view', !past);
-            }
-        }, { rootMargin: `-${headerHeight}px 0px 0px 0px` });
+        // Each is past once its bottom has gone up behind the header (or it is
+        // not shown at all, as on a project page). Worked out from where the
+        // two actually are, not from the observer's report alone: an observer
+        // only speaks when something crosses the window's edge, so a jump from
+        // above the buttons to far below them (a link to a section, find in
+        // page, a search result's link, or a zoomed-in or landscape phone
+        // window where the buttons start below the fold) went unnoticed and
+        // left the header's links hidden.
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            root.classList.toggle('name-in-view', name.getBoundingClientRect().bottom > headerHeight);
+            root.classList.toggle('tabs-in-view', tabs.getBoundingClientRect().bottom > headerHeight);
+        };
+        const soon = () => {
+            if (!frame) frame = requestAnimationFrame(update);
+        };
+        const observer = new IntersectionObserver(soon, { rootMargin: `-${headerHeight}px 0px 0px 0px` });
         observer.observe(name);
         observer.observe(tabs);
+        window.addEventListener('scroll', soon, { passive: true });
+        window.addEventListener('resize', soon);
+        window.addEventListener('hashchange', soon);
+        window.addEventListener('pageshow', soon);
     }
 
     // The intro's section buttons are all as wide as the widest label, and
@@ -1531,14 +1548,32 @@
         const address = (form.getAttribute('action') || '').replace(/^mailto:/i, '');
         if (!address) return;
 
+        const nameField = form.elements.name;
+        const messageField = form.elements.message;
+        // An empty field gets its own message under it, tied to it with
+        // aria-describedby and marked aria-invalid, and keeps it until it is
+        // filled in (WCAG 3.3.1). The browser's own pop-up check is off
+        // (novalidate) because it vanishes and can't be styled or kept.
+        const mark = (field, empty) => {
+            const error = byId(`${field.id}-error`);
+            if (error) error.hidden = !empty;
+            if (empty) field.setAttribute('aria-invalid', 'true');
+            else field.removeAttribute('aria-invalid');
+        };
+        for (const field of [nameField, messageField]) {
+            field.addEventListener('input', () => {
+                if (field.getAttribute('aria-invalid') === 'true' && field.value.trim()) mark(field, false);
+            });
+        }
+
         form.addEventListener('submit', event => {
             event.preventDefault();
-            const nameField = form.elements.name;
-            const messageField = form.elements.message;
             const name = nameField.value.trim();
             const message = messageField.value.trim();
+            mark(nameField, !name);
+            mark(messageField, !message);
             if (!name || !message) {
-                status.textContent = 'Add your name and a message first.';
+                status.textContent = !name && !message ? 'Add your name and a message first.' : !name ? 'Add your name first.' : 'Add a message first.';
                 (name ? messageField : nameField).focus();
                 return;
             }
