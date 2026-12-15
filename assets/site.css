@@ -2445,6 +2445,19 @@ a.result-title {
     width: min(100%, calc(var(--w, 4000) * 1px), calc(70vh * var(--a, 1.5)));
 }
 
+/* A lead picture's title (a heading written straight above it in the case
+   study) sits over it, set like the article's sub-headings. */
+.detail-figure > .lead-title {
+    min-width: 0;
+    margin: 0 0 1.25rem;
+    color: var(--ink);
+    font-size: var(--text-h3);
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
 /* A picture in the article that is not wide keeps to the narrower width,
    and so does its caption. */
 .prose > .post-figure:not(.is-wide) img[width] {

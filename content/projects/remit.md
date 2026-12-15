@@ -118,6 +118,8 @@ The journey map runs from admission to first use. The emotional low point and th
 
 That step failed in four ways. Students were asked for an SSN with the student alternative hidden behind a link. The I-20 (the school's visa document) was rejected as "not a valid ID". Selfie checks failed in dim rooms with no advice on why. And names were flagged when the passport and the school listed them in a different order. Then came a silent wait, sometimes for days.
 
+### From admission to first use
+
 ![Journey map in eight stages from admission to first use, with rows for what students do, think, and feel, pain points and opportunities, and an emotion curve whose lowest point and largest drop-off marker sit at Verify identity.](assets/projects/remit/journey-map.webp)
 
 *The journey map. Verify identity is both the low point and the main drop-off.*
@@ -131,17 +133,21 @@ I set four principles from the research:
 3. **Never leave them guessing.** Every check shows what happens next and how long it usually takes.
 4. **Write for a second-language reader.** Short sentences, no banking idioms, one idea per screen.
 
+### From 9 steps and three walls to 7 steps that start with what students have
+
 The new flow replaces 9 steps with 7. The SSN question disappears from the critical path. The passport scan fills in the name, date of birth and nationality, so students type less and make fewer mismatches. Address gets three honest options, including "use my school's address for now". And a status screen replaces the silent wait.
 
 ![Before-and-after flow diagram. Before: 9 steps starting with SSN and a US-only address, ending in a silent wait. After: 7 steps starting with a checklist and a passport scan, offering a school address, and ending with a status screen that has time estimates.](assets/projects/remit/flow-before-after.webp)
 
 *Before and after: the SSN leaves the critical path and the silent wait becomes a status screen.*
 
+### Wireframes to high fidelity
+
 I sketched the identity steps as grayscale wireframes in Figma, then tested them in two moderated rounds with 6 students each. Round 1 showed that people misread "family name" and "given name", and that a single "Upload document" button left them unsure which document to use. Round 2 confirmed the fixes: names shown in passport order with a "My name has one part" option, and separate, labeled capture steps for the passport and the I-20.
 
 ![Wireframes to high fidelity for the passport and name steps: three grayscale wireframes annotated with Round 1 findings, next to the final high-fidelity screens.](assets/projects/remit/wireframes-to-high-fidelity.webp)
 
-*From wireframes to high fidelity. Each annotation is a Round 1 finding and the change it led to.*
+*Each annotation is a Round 1 finding and the change it led to. In Round 2 there were no name swaps or wrong documents, and 1 of 6 students needed a selfie retry.*
 
 ## A UX writing pass
 
@@ -169,6 +175,8 @@ I designed mobile-first, because most students applied on their phones, often on
 ## Testing it: an A/B test
 
 I couldn't test on a live bank, so I ran the A/B test as an unmoderated prototype study. I built both flows in Framer as interactive prototypes. Version A followed the common patterns I'd found in my research; version B was the redesign. I tracked every step as an event in Google Analytics 4. I recruited 412 international students through student groups and randomly assigned each one a version. Each also got a scenario card and practice documents, so nobody had to share real ID.
+
+### Completion rose from 46% to 71%
 
 ![A/B test results: completion 46% for A versus 71% for B; step-by-step funnels showing A losing 29 points at identity verification versus 11 for B; median time to finish 18 min 40 s versus 11 min 20 s.](assets/projects/remit/ab-test-results.webp)
 

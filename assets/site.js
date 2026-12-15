@@ -379,14 +379,22 @@
             first.remove();
         }
         let lead = null;
-        const next = body.firstElementChild;
+        let leadTitle = null;
+        let next = body.firstElementChild;
+        // A heading written straight above the lead picture is the picture's
+        // title, and goes with it.
+        if (next && next.matches('h2, h3') && next.nextElementSibling && isPicture(next.nextElementSibling)) {
+            leadTitle = next;
+            next = next.nextElementSibling;
+        }
         if (next && isPicture(next)) {
             const caption = next.nextElementSibling && isCaption(next.nextElementSibling) ? next.nextElementSibling : null;
             if (caption) caption.classList.add('caption');
             lead = [next, caption].filter(Boolean);
             lead.forEach(node => node.remove());
+            if (leadTitle) leadTitle.remove();
         }
-        return { intro, facts, lead };
+        return { intro, facts, lead, leadTitle };
     }
 
     function pagerLink(type, item, direction) {
@@ -434,7 +442,7 @@
 
         // Rendered from this repository's own Markdown by scripts/build.js.
         detail.body.innerHTML = item.html || '';
-        const { intro, facts, lead } = type === 'project' ? liftIntro(detail.body) : { intro: [], facts: [], lead: null };
+        const { intro, facts, lead, leadTitle } = type === 'project' ? liftIntro(detail.body) : { intro: [], facts: [], lead: null, leadTitle: null };
 
         // The title, and the subtitle under it (a project without one uses its
         // summary there).
@@ -469,6 +477,10 @@
         if (lead) {
             const figure = makeFigure(lead[0], lead[1] || null);
             figure.classList.add('is-lead');
+            if (leadTitle) {
+                leadTitle.classList.add('lead-title');
+                detail.figure.append(leadTitle);
+            }
             detail.figure.append(figure);
             detail.figure.hidden = false;
         } else if (item.image) {

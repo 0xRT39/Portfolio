@@ -39,6 +39,8 @@ I wrote 125 interface tasks across six categories, from checkout forms to dashbo
 
 Before a person saw anything, a Playwright script rendered each output at 1440 and 375 pixels, recorded a keyboard run through every control, and attached an axe-core report. I anonymized the models as A to D. Results like these date within months, and I didn't want the page to read as a product review.
 
+### From 125 prompts to 500 rated interfaces
+
 ![Benchmark pipeline in five steps: 125 prompts in six categories, 4 models generating 500 outputs, rendering with Playwright and axe-core, blind rating by 2 raters each with pairwise comparisons, and analysis in Python. Below it, the shared system prompt and 15 thumbnails of generated interfaces.](assets/projects/genui-bench/benchmark-pipeline.webp)
 
 *Same tasks, same instructions, same checks for every model.*
@@ -112,9 +114,11 @@ Accessibility failures were the most common family, even though every prompt ask
 
 Rubric scores judge each interface on its own. Designers also choose between options, so raters compared outputs side by side too: for every prompt, every pair of models, judged by two raters. That's 750 pairs and 1,500 judgments, each with a reason. Both raters made the same pick on 79% of pairs. I ranked the models from these picks with a Bradley–Terry model.
 
+### Which would you ship?
+
 ![A pairwise comparison for an account settings page: option A is plain but clearly labeled, with deleting set apart in a danger zone; option B has bright gradient tiles and a full-width gradient Delete account button next to Save. The rater picked A, with reasons and a written note. Below: 750 pairs, 1,500 judgments, 79% agreement, 9% too close to call.](assets/projects/genui-bench/pairwise-comparison.webp)
 
-*“Which would you ship?” Raters had to say why, not just pick.*
+*Prompt ST-04: “An account settings page for a podcast app.” Raters had to say why, not just pick.*
 
 ## What we found
 
@@ -122,13 +126,17 @@ Rubric scores judge each interface on its own. Designers also choose between opt
 
 Raters gave each interface a five-second first-impression score before they opened the rubric. Of the 211 outputs that looked polished (4 or 5 out of 5), **135 (64%) hid a major accessibility or hierarchy failure**. The more polished interfaces failed almost as often as the rough ones, and first impressions barely tracked accessibility scores (r = 0.08). The usual hidden problems were low-contrast secondary text, a missing focus indicator, competing primary buttons and meaning shown by color alone.
 
+#### Polished, and broken
+
 ![A generated pricing page that both raters scored 5 of 5 on first impression, with five numbered failures: lilac text at 1.8:1 contrast, the recommended plan marked only by color, three identical primary buttons, no visible focus and a 22 by 12 pixel toggle. Each has a rationale and a fix.](assets/projects/genui-bench/polished-but-broken.webp)
 
-*A typical case: it looks finished, and four of its five failures are major.*
+*A typical case. Both raters gave it 5 of 5 on first impression, and four of its five failures are major. Prompt LP-12: “A pricing page for a research notes app with three plans.”*
+
+#### Looking finished isn't the same as being usable
 
 ![Bar chart of the share of interfaces with a major accessibility or hierarchy failure by first-impression score: 79%, 72%, 66%, 65% and 62% for scores 1 to 5. Polished outputs (4 or 5) are highlighted: 64%, or 135 of 211. Side panels list what polished outputs hid most and note that axe-core flagged 59% of the accessibility failures raters confirmed.](assets/projects/genui-bench/polish-vs-defects.webp)
 
-*Looking finished barely lowered the failure rate.*
+*The share of interfaces with at least one major accessibility or hierarchy failure (a rubric score of 1 or 2 on either), by first-impression score. Looking finished barely lowered it.*
 
 Automated checks weren't enough on their own. axe-core had flagged 59% of the accessibility failures raters confirmed. Most of the rest, such as invisible focus, controls you can't reach by keyboard, and meaning shown only by color, took a person tabbing through the page.
 
@@ -138,7 +146,7 @@ Model B had the best layout and typography and won the most side-by-side picks (
 
 ![Heatmap of mean rubric scores for four anonymized models across six dimensions, with Model C highest overall (3.00) and Model B lowest on WCAG 2.2 AA (2.0). Beside it, pairwise win rates: B 61%, A 54%, C 47%, D 38%. Below, the rubric ranking (C, A, B, D) next to the preference ranking (B, A, C, D).](assets/projects/genui-bench/model-results.webp)
 
-*Two rankings that disagree, and why that matters.*
+*Scores are means on the 1–4 rubric across each model's 125 interfaces; preference is each model's share of pairwise wins. Two rankings that disagree.*
 
 ## Something designers can use
 

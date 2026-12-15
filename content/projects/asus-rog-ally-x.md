@@ -18,9 +18,11 @@ The ROG Ally X is a gaming handheld that runs full Windows 11. That raises a que
 | --- | --- | --- |
 | Sole researcher | Feb–Apr 2025 | Screen, video and audio capture, Figma |
 
+## One 30-minute session, run from a full device reset
+
 ![Study design: a 30-minute session split into a 5-minute intro, 20 minutes of five peripheral-free tasks and a 5-minute interview, with each task mapped to its research question.](assets/projects/asus-rog-ally-x/session-design.webp)
 
-*Five research questions, five tasks, one 30-minute session started from a full device reset.*
+*Five research questions and five tasks, with no mouse, keyboard or monitor.*
 
 ## Designing the protocol
 

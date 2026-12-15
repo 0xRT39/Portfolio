@@ -19,6 +19,8 @@ RedCross.org serves blood donors, money donors, volunteers, people taking a cour
 | --- | --- | --- |
 | Researcher and analyst | Feb–May 2026 | Optimal Workshop (OptimalSort, Treejack), R |
 
+## Top-level navigation, before and after the card sort
+
 ![Before and after: the original five top-level menu items (plus Get Help, out of scope) next to the proposed nine task-based categories, with three label fixes listed underneath.](assets/projects/red-cross-ia/ia-before-after.webp)
 
 *Five menu items organized around the institution became nine categories organized around what visitors want to do.*
@@ -35,17 +37,23 @@ RedCross.org serves blood donors, money donors, volunteers, people taking a cour
 
 **Analysis.** We built a similarity matrix and compared ten hierarchical cluster solutions. We chose Ward linkage (coefficient 0.86) and a nine-group cut, which splits *donating* blood from *hosting* a blood drive. A multidimensional scaling plot confirmed the groups.
 
+### Cluster dendrogram
+
 ![Cluster dendrogram from the card sort, with nine colored clusters.](assets/projects/red-cross-ia/dendrogram.webp)
 
-*The Ward-linkage dendrogram, cut into nine groups.*
+*Ward linkage, cut into nine groups.*
+
+### Similarity matrix
 
 ![Similarity matrix heatmap showing how often each pair of cards was grouped together.](assets/projects/red-cross-ia/similarity-matrix.webp)
 
-*The similarity matrix. Blood donation and training cards form clear blocks, and organizational pages are spread thin.*
+*Blood donation and training cards form clear blocks, and organizational pages are spread thin.*
+
+### Multidimensional scaling (MDS) plot with clusters
 
 ![Multidimensional scaling plot of all 81 cards, colored by cluster.](assets/projects/red-cross-ia/mds-plot.webp)
 
-*The MDS plot. Blood donation sits tight on the left, training and water safety on the lower right, and organizational content in a loose cloud.*
+*Blood donation sits tight on the left, training and water safety on the lower right, and organizational content in a loose cloud.*
 
 ### What the sort told us
 

@@ -96,9 +96,11 @@ The confidence cue changed more than anything else across the three moderated ro
 
 The level comes from checks the app can verify. Did the query run? Did every column match the schema? Did the assistant have to interpret a term or leave rows out? A language model's sense of how sure it is isn't reliable enough to show as a number. When a term could mean two things, the assistant asks before it runs anything.
 
+### From a score to a reason
+
 ![Three versions of the confidence cue: a percentage in Round 1, levels in Round 2, and "Check 1 assumption" with a reason in Round 3, each with what we saw and what changed. Below, the three levels in version 3: Verified, Check N assumptions, and Ask first.](assets/projects/copilot-canvas/confidence-iterations.webp)
 
-*From a score to a reason. By Round 3, all four analysts found and fixed the planted fiscal-quarter mistake.*
+*By Round 3, all four analysts found and fixed the planted fiscal-quarter mistake.*
 
 ## Correct it, don't start over
 
@@ -108,9 +110,9 @@ The analyst stays in control. Nothing reaches the canvas or a report until they 
 
 ![Three steps: an open editor on the "Last quarter" assumption with fiscal Q4 selected, a SQL diff where only the date lines change, and the updated answer marked Verified, with what changed and a choice to replace the chart or keep both.](assets/projects/copilot-canvas/editable-assumptions.webp)
 
-*Fix the assumption, see the change, then decide. The earlier answer is never lost.*
+*In Round 1, fixing an assumption meant rewriting the prompt or the SQL. Now every assumption is a control, and the earlier answer is never lost.*
 
-## When something goes wrong
+## When something goes wrong, keep the work
 
 In the research, analysts rarely lost trust over a single mistake. They lost it when a failure threw away their work or left them no way forward. Every error state follows the same rules: say what happened in plain words, keep everything that worked, offer the most likely fix as the first button, and never blame the person.
 
@@ -127,9 +129,11 @@ I built the prototype in Next.js and TypeScript instead of Figma alone, because 
 - The **query runner** checks the SQL against the schema, then runs it on a read-only copy of a made-up dataset: Larkhill Outdoor, a fictional outdoor-gear retailer with about 400,000 orders.
 - **Replay mode** for testing plays back scripted event streams at realistic speed. Every participant saw the same answers, including the planted mistakes.
 
+### How the prototype works
+
 ![Architecture diagram: the browser (Next.js, React, TypeScript) talks to a REST API of route handlers that stream StreamEvents back; the API calls the model for structured output and a read-only query runner. Below: one event type shared from end to end, and a replay mode for testing.](assets/projects/copilot-canvas/architecture.webp)
 
-*How the prototype works. A new event type can't reach the interface without a design for it.*
+*A new event type can't reach the interface without a design for it.*
 
 ## Testing: three moderated rounds
 
@@ -160,9 +164,11 @@ Version 3, late May, 4 analysts.
 
 To measure the final design against a common pattern, I deployed two versions and tested them in Maze with 60 analysts, 30 per version. The baseline was a plain chat: the answer as text, with the SQL behind a "Show query" toggle. Both used the same 6 tasks and the same replayed answers. Maze tracks paths by page address and the prototype is a single page, so each task ended with a question asking for the number, which I scored against the answer key.
 
+### More right answers, and more caught mistakes
+
 ![Maze results: task success 58% for plain chat vs 92% for Copilot Canvas; SUS 61 vs 88 on a 0 to 100 scale; planted mistakes caught 15% vs 82%; and the costs: median time per task 1 min 52 s vs 2 min 06 s, and correct answers redone for no reason 3 of 120 vs 7 of 120.](assets/projects/copilot-canvas/maze-results.webp)
 
-*More right answers and far more caught mistakes, for about 14 extra seconds a task.*
+*The cost was about 14 extra seconds a task.*
 
 ## Results
 
