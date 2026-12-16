@@ -10,7 +10,7 @@ skills: User research | UX research | Contextual inquiry | Affinity mapping | Pe
 
 ## The research behind it
 
-Nearly one in three women worldwide, an estimated 840 million, has experienced physical or sexual violence from a partner, or sexual violence from someone else, in her lifetime. The WHO notes that the true figure is likely higher, because so much of this violence goes unreported ([World Health Organization, 2026](https://www.who.int/news-room/fact-sheets/detail/violence-against-women)).
+About one in three women worldwide, an estimated 736 million, has experienced physical or sexual violence from a partner, or sexual violence from someone else, in her lifetime. For sexual assault by someone other than a partner, the WHO warns that stigma and under-reporting mean the true figure is likely to be much higher ([World Health Organization, 2021](https://www.who.int/news/item/09-03-2021-devastatingly-pervasive-1-in-3-women-globally-experience-violence)).
 
 Phones have become one response. A systematic review of 171 apps addressing violence against women found that emergency apps were the largest group, 47% of the total: an alarm button, a shake or a scream sends an alert and often a location to chosen contacts or the police. The reviewers also warned that evidence for these apps is thin, and that designers need to check their apps don't put users at greater risk ([Eisenhut et al., 2020](https://doi.org/10.1136/bmjgh-2019-001954)).
 
@@ -24,5 +24,5 @@ The moment those apps are built for is the hardest moment to design for. Researc
 ## References
 
 - Eisenhut, K., Sauerborn, E., García-Moreno, C., & Wild, V. (2020). Mobile applications addressing violence against women: A systematic review. *BMJ Global Health*, *5*(4), Article e001954. [doi.org/10.1136/bmjgh-2019-001954](https://doi.org/10.1136/bmjgh-2019-001954)
-- World Health Organization. (2026, June 18). *Violence against women* [Fact sheet]. [who.int](https://www.who.int/news-room/fact-sheets/detail/violence-against-women)
+- World Health Organization. (2021, March 9). *Devastatingly pervasive: 1 in 3 women globally experience violence* [News release]. [who.int](https://www.who.int/news/item/09-03-2021-devastatingly-pervasive-1-in-3-women-globally-experience-violence)
 - Yu, R. (2016). Stress potentiates decision biases: A stress induced deliberation-to-intuition (SIDI) model. *Neurobiology of Stress*, *3*, 83–95. [doi.org/10.1016/j.ynstr.2015.12.006](https://doi.org/10.1016/j.ynstr.2015.12.006)

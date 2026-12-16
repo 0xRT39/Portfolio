@@ -31,7 +31,7 @@ In 1996, Ben Shneiderman boiled years of work on information visualization down 
 
 Speed turned out to matter more than it looks. In a controlled study, Zhicheng Liu and Jeffrey Heer added half a second of delay to every query in an interactive visualization tool. With the delay, analysts explored less of the data and made fewer observations, generalizations and hypotheses. Those who met the delay first kept exploring less even after it was removed ([Liu & Heer, 2014](https://doi.org/10.1109/TVCG.2014.2346452)). A Streamlit app reruns its script on every interaction, so without caching it would reload its data every time someone touched a control. Caching the data, which took page switches from 3.8 seconds to 0.4, was a design decision as much as an engineering one.
 
-Color needed the same care. Red–green color vision deficiency affects about 1 in 12 men and 1 in 200 women with Northern European ancestry ([MedlinePlus Genetics, n.d.](https://medlineplus.gov/genetics/condition/color-vision-deficiency/)). The FAA chart palette gave the app its character, but every map also names each color in a text legend, so nobody has to tell magenta from blue to read it.
+Color needed the same care. Inherited red–green color vision deficiency affects up to 8% of men and about 0.5% of women, with the highest rates among people of European descent ([Simunovic, 2010](https://doi.org/10.1038/eye.2009.251)). The FAA chart palette gave the app its character, but every map also names each color in a text legend, so nobody has to tell magenta from blue to read it.
 
 ## One question per page
 
@@ -104,5 +104,5 @@ I would add a search box for finding an airfield by name or code, and a comparis
 ## References
 
 - Liu, Z., & Heer, J. (2014). The effects of interactive latency on exploratory visual analysis. *IEEE Transactions on Visualization and Computer Graphics*, *20*(12), 2122–2131. [doi.org/10.1109/TVCG.2014.2346452](https://doi.org/10.1109/TVCG.2014.2346452)
-- MedlinePlus Genetics. (n.d.). *Color vision deficiency*. U.S. National Library of Medicine. [medlineplus.gov/genetics/condition/color-vision-deficiency](https://medlineplus.gov/genetics/condition/color-vision-deficiency/)
 - Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. In *Proceedings 1996 IEEE Symposium on Visual Languages* (pp. 336–343). [doi.org/10.1109/VL.1996.545307](https://doi.org/10.1109/VL.1996.545307)
+- Simunovic, M. P. (2010). Colour vision deficiency. *Eye*, *24*(5), 747–755. [doi.org/10.1038/eye.2009.251](https://doi.org/10.1038/eye.2009.251)

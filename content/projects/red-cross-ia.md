@@ -27,7 +27,7 @@ RedCross.org serves blood donors, money donors, volunteers, people taking a cour
 
 ## The research behind it
 
-The American Red Cross supplies about 40% of the nation's blood ([American Red Cross, n.d.-a](https://www.redcrossblood.org/learn-about-blood/blood-facts-and-statistics)) and responds to about 65,000 disasters a year ([American Red Cross, n.d.-b](https://www.redcross.org/about-us/who-we-are/mission-and-values.html)). Its website has to work for a first-time blood donor, a corporate sponsor and someone whose home has just burned down, often from the same menu.
+The American Red Cross supplies about 40% of the nation's blood and responds to an average of about 65,000 disasters a year ([American Red Cross, 2025](https://www.redcross.org/about-us/news-and-events/press-release/2025/organizations-help-power-american-red-cross-disaster-relief.html)). Its website has to work for a first-time blood donor, a corporate sponsor and someone whose home has just burned down, often from the same menu.
 
 Information foraging theory explains why the words in that menu matter so much. People follow information scent: they choose the link whose label seems most likely to lead to what they want, and when the scent fades they backtrack, switch sites or give up. Stuart Card, Peter Pirolli and their colleagues at Xerox PARC watched this happen link by link, with eye tracking and think-aloud recordings, and saw people backtrack or switch to another site when the cues stopped pointing toward their goal ([Card et al., 2001](https://doi.org/10.1145/365024.365331)). Labels like "Get Started", or acronyms that only insiders know, give off almost no scent.
 
@@ -94,6 +94,5 @@ We recruited mostly through friends and family, and few of them knew the Red Cro
 
 ## References
 
-- American Red Cross. (n.d.-a). *US blood supply facts*. [redcrossblood.org](https://www.redcrossblood.org/learn-about-blood/blood-facts-and-statistics)
-- American Red Cross. (n.d.-b). *Mission and values*. [redcross.org](https://www.redcross.org/about-us/who-we-are/mission-and-values.html)
+- American Red Cross. (2025, September 9). *Organizations help power American Red Cross disaster relief* [Press release]. [redcross.org](https://www.redcross.org/about-us/news-and-events/press-release/2025/organizations-help-power-american-red-cross-disaster-relief.html)
 - Card, S. K., Pirolli, P., Van Der Wege, M., Morrison, J. B., Reeder, R. W., Schraedley, P. K., & Boshart, J. (2001). Information scent as a driver of Web behavior graphs: Results of a protocol analysis method for Web usability. In *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems* (pp. 498–505). [doi.org/10.1145/365024.365331](https://doi.org/10.1145/365024.365331)
