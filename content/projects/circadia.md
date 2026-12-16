@@ -22,6 +22,14 @@ Many adults with ADHD have irregular body rhythms. Energy peaks and dips are har
 
 *The working prototype. The screen's backlight color shows the current state and the screen displays heart rate. A haptic motor sits underneath.*
 
+## The research behind it
+
+ADHD doesn't end at eighteen. A 2021 meta-analysis of 40 population studies from 30 countries estimated that 2.58% of adults worldwide have ADHD that began in childhood, and 6.76% have clinically significant adult symptoms: about 140 million and 366 million people ([Song et al., 2021](https://doi.org/10.7189/jogh.11.04009)).
+
+Technology research has mostly looked elsewhere. When four neurodivergent researchers read through 52 HCI papers on ADHD, 61.5% focused on children and only 19.2% on adults. Most of the technologies aimed to bring behavior closer to a neurotypical norm, wearables were the most common device, and few projects asked people with ADHD what they wanted. The authors also found participants quietly resisting tools that didn't fit them; in one study, a participant withdrew after ten false alarms ([Spiel et al., 2022](https://doi.org/10.1145/3491102.3517592)).
+
+That detail became a design rule. Circadia's job is self-awareness on the wearer's terms, not correction, so it gives cues rather than instructions, and it treats a false alarm as worse than a missed one. The voting, the dwell timer and the fallback rules exist to keep the band quiet unless it's sure.
+
 ## The opportunity
 
 We benchmarked 7 products and reviewed 21 studies:
@@ -81,3 +89,8 @@ To fit the course timeline we cut a 12-part, $120 build down to an MVP. The humi
 ## What I learned
 
 For a device worn on the body, a false alarm costs more than a missed one. A band that buzzes for no reason trains its wearer to ignore it. The fallback rules and the dwell timer, which are invisible features, did more for trust than anything visible we designed.
+
+## References
+
+- Song, P., Zha, M., Yang, Q., Zhang, Y., Li, X., & Rudan, I. (2021). The prevalence of adult attention-deficit hyperactivity disorder: A global systematic review and meta-analysis. *Journal of Global Health*, *11*, Article 04009. [doi.org/10.7189/jogh.11.04009](https://doi.org/10.7189/jogh.11.04009)
+- Spiel, K., Hornecker, E., Williams, R. M., & Good, J. (2022). ADHD and technology research – investigated by neurodivergent readers. In *Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems* (pp. 1–21). [doi.org/10.1145/3491102.3517592](https://doi.org/10.1145/3491102.3517592)

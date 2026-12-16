@@ -24,6 +24,14 @@ The ROG Ally X is a gaming handheld that runs full Windows 11. That raises a que
 
 *Five research questions and five tasks, with no mouse, keyboard or monitor.*
 
+## The research behind it
+
+Windows was designed around a mouse, and a mouse is a remarkably good pointing device. In a standard ISO 9241-9 pointing test, a mouse delivered 3.78 bits per second of throughput. A game controller's analog stick managed 1.48, about 61% less, with nearly twice the error rate ([Natapov et al., 2009](https://www.yorku.ca/mack/gi2009.html)). When the ROG Ally X drives a Windows cursor from its thumbstick, every click on a small desktop target pays that cost.
+
+Touch has a floor of its own. A study of one-handed thumb input on small touchscreens recommended targets of at least 9.2 mm for single taps and 9.6 mm for sequences of taps, because smaller targets drew more errors ([Parhi et al., 2006](https://doi.org/10.1145/1152215.1152260)). Desktop software usually isn't built for fingers. In this study, Paint's closely packed tools were exactly where the participant kept picking the wrong one.
+
+Together, those two findings set the shape of the protocol. Each task asks whether a built-in input, the thumbstick or the touchscreen, can stand in for a missing mouse or keyboard. And the recommendations follow from the same limits: a touch mode with larger targets, and on-screen hints whenever the gamepad drives the cursor.
+
 ## Designing the protocol
 
 Each task tests whether one built-in input can stand in for a missing peripheral:
@@ -71,3 +79,8 @@ I built the hint overlay and the touch-first settings panel as a Figma prototype
 ## What I'd change
 
 A single participant can find big problems, but it can't tell you how common they are. Next time I would recruit at least five people from the start and separate gamers from non-gamers in the analysis, because their mental models of the controller were very different.
+
+## References
+
+- Natapov, D., Castellucci, S. J., & MacKenzie, I. S. (2009). ISO 9241-9 evaluation of video game controllers. In *Proceedings of Graphics Interface 2009* (pp. 223–230). Canadian Information Processing Society. [yorku.ca/mack/gi2009.html](https://www.yorku.ca/mack/gi2009.html)
+- Parhi, P., Karlson, A. K., & Bederson, B. B. (2006). Target size study for one-handed thumb use on small touchscreen devices. In *Proceedings of the 8th Conference on Human-Computer Interaction with Mobile Devices and Services (MobileHCI '06)* (pp. 203–210). [doi.org/10.1145/1152215.1152260](https://doi.org/10.1145/1152215.1152260)

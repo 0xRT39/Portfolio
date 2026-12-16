@@ -22,6 +22,16 @@ Changing your name after marriage in Massachusetts means three separate journeys
 
 *The future-state experience map: eight stages, each with its error paths, recovery steps and success metrics.*
 
+## The research behind it
+
+Changing a name after marriage isn't an edge case. In a 2023 Pew Research Center survey, 79% of women in opposite-sex marriages said they had taken their husband's last name ([Lin, 2023](https://www.pewresearch.org/short-reads/2023/09/07/about-eight-in-ten-women-in-opposite-sex-marriages-say-they-took-their-husbands-last-name/)). Each of them then has to make the change with every agency that holds their name, one at a time.
+
+Public administration research has a name for what that costs: administrative burden. Donald Moynihan, Pamela Herd and Hope Harvey describe three kinds of cost people pay when they deal with the state: learning costs (finding out what to do), compliance costs (the forms, documents and visits) and psychological costs (the stress, and the loss of control). Their key point is that these burdens are often a choice, and that they can be moved. A process can push the work onto the citizen, or the state can carry it, for example by sharing data between agencies ([Moynihan et al., 2015](https://doi.org/10.1093/jopart/muu009)).
+
+The stakes rose in 2025. Since May 7, 2025, airport checkpoints no longer accept state IDs that aren't REAL ID compliant ([Transportation Security Administration, 2025](https://www.tsa.gov/news/press/releases/2025/04/11/tsa-begins-real-id-full-enforcement-may-7)), which put more weight on the RMV leg of the journey.
+
+That framing explains the project's pivot. Screen heuristics judge one website at a time. Peter Morville's UX honeycomb asks whether a whole experience is useful, usable, desirable, findable, accessible, credible and valuable ([Morville, 2004](https://semanticstudios.com/user_experience_design/)). Most of the burden in this service sits between the agencies, so the redesign moved the coordination work from the person to the service.
+
 ## The problem
 
 I started with screen-level heuristics and quickly saw they missed the point. The worst failures happened between agencies, not on any one website. So we switched to Morville's UX Honeycomb, which scores a whole experience on seven qualities: useful, usable, desirable, findable, accessible, credible and valuable. I took the passport leg of the audit.
@@ -82,3 +92,10 @@ The target was to cut end-to-end time by 50%.
 ## What I learned
 
 The pivot from screen heuristics to the Honeycomb was the most useful decision in the project. It moved our attention from screens to the hand-offs between agencies, which is where people actually lose time. Halfway through we also changed teams and the pricing model. Agreeing early on two weekly check-ins and one shared FigJam board meant we spent the change rebuilding the service, not our ways of working.
+
+## References
+
+- Lin, L. (2023, September 7). *About 8 in 10 women in opposite-sex marriages say they took their husband's last name*. Pew Research Center. [pewresearch.org](https://www.pewresearch.org/short-reads/2023/09/07/about-eight-in-ten-women-in-opposite-sex-marriages-say-they-took-their-husbands-last-name/)
+- Morville, P. (2004, June 21). *User experience design*. Semantic Studios. [semanticstudios.com/user_experience_design](https://semanticstudios.com/user_experience_design/)
+- Moynihan, D., Herd, P., & Harvey, H. (2015). Administrative burden: Learning, psychological, and compliance costs in citizen-state interactions. *Journal of Public Administration Research and Theory*, *25*(1), 43–69. [doi.org/10.1093/jopart/muu009](https://doi.org/10.1093/jopart/muu009)
+- Transportation Security Administration. (2025, April 11). *TSA begins REAL ID full enforcement on May 7* [Press release]. [tsa.gov](https://www.tsa.gov/news/press/releases/2025/04/11/tsa-begins-real-id-full-enforcement-may-7)

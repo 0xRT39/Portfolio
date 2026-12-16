@@ -37,6 +37,18 @@ For each one I measured where the interface fails, traced the failure to a named
 | GIMP 3.0 | Bounded rationality, metacognition | Think-aloud, readability audit | **1,100 → 95 s** to export |
 | EA app launcher | Working-memory load | Think-aloud, NASA-TLX | Frustration **90 → 20** |
 
+## The research behind it
+
+The briefs lean on findings that are much older than the interfaces they explain, and that's the point. People's perceptual and cognitive limits don't change with each software release, so a principle described in the 1950s still predicts where a 2025 interface will trip someone up.
+
+The smart TV brief rests on Gestalt grouping. A century of perception research shows that elements placed close together or made alike are seen as one group, and that grouping decides which objects people perceive in the first place ([Wagemans et al., 2012](https://doi.org/10.1037/a0029333)). Listing the sources together in one panel, with the current one set apart, works with that tendency instead of against it.
+
+The GIMP brief rests on bounded rationality. Herbert Simon argued in 1955 that people with limited knowledge and computing power don't search for the best option. They take the first one that clears a "good enough" bar ([Simon, 1955](https://doi.org/10.2307/1884852)). A novice who wants a PNG reaches for the command that looks good enough, and in GIMP that's Save, which only writes GIMP's own format. Putting "Save a copy as PNG/JPG…" right next to Save makes the good-enough choice the right one.
+
+The EA app brief rests on working memory, which holds only about three to five meaningful items at once ([Cowan, 2010](https://doi.org/10.1177/0963721409359277)). A launcher that makes people track install, verify and launch states, and then remember a separate recovery tool after an error, overloads it. To measure that load instead of guessing at it, the study used NASA-TLX, which rates mental, physical and temporal demand, performance, effort and frustration, and was built from 16 experiments with 247 participants ([Hart & Staveland, 1988](https://doi.org/10.1016/S0166-4115%2808%2962386-9)).
+
+Underneath all five sit the usability heuristics that Jakob Nielsen developed with Rolf Molich in 1990 and refined in 1994: keep people informed about what the system is doing, use their words rather than the system's, and write error messages that name the problem and suggest a fix ([Nielsen, 1994](https://www.nngroup.com/articles/ten-usability-heuristics/)). Ableton's silent recording and the EA app's "an error on our end" break the first and the last.
+
 ## 1. Combat cues in Space Marine 2
 
 Rings above enemies tell players to PARRY (light blue, with a high "ping") or DODGE (red-orange, with a harsher tone), with about half a second to react. In chaotic fights the blue ring washed out against fog and muzzle flashes, and the two tones blurred into the battle audio.
@@ -137,3 +149,11 @@ Six adults went through the flow twice: once in the current app, with a launch e
 ## What tied them together
 
 Every brief followed the same arc: measure the failure, name the principle behind it, change the interface to fit that principle, and measure again. Each one ends with a one-page memo that lists three changes in priority order. Each change comes with an effort estimate and the metric that would show it worked after release.
+
+## References
+
+- Cowan, N. (2010). The magical mystery four: How is working memory capacity limited, and why? *Current Directions in Psychological Science*, *19*(1), 51–57. [doi.org/10.1177/0963721409359277](https://doi.org/10.1177/0963721409359277)
+- Hart, S. G., & Staveland, L. E. (1988). Development of NASA-TLX (Task Load Index): Results of empirical and theoretical research. In P. A. Hancock & N. Meshkati (Eds.), *Human mental workload* (Advances in Psychology, pp. 139–183). North-Holland. [doi.org/10.1016/S0166-4115(08)62386-9](https://doi.org/10.1016/S0166-4115%2808%2962386-9)
+- Nielsen, J. (1994, updated). *10 usability heuristics for user interface design*. Nielsen Norman Group. [nngroup.com/articles/ten-usability-heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)
+- Simon, H. A. (1955). A behavioral model of rational choice. *The Quarterly Journal of Economics*, *69*(1), 99–118. [doi.org/10.2307/1884852](https://doi.org/10.2307/1884852)
+- Wagemans, J., Elder, J. H., Kubovy, M., Palmer, S. E., Peterson, M. A., Singh, M., & von der Heydt, R. (2012). A century of Gestalt psychology in visual perception: I. Perceptual grouping and figure–ground organization. *Psychological Bulletin*, *138*(6), 1172–1217. [doi.org/10.1037/a0029333](https://doi.org/10.1037/a0029333)

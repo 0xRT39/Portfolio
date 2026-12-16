@@ -25,6 +25,14 @@ The public airport-codes dataset lists every airfield on Earth, from Mount Evere
 
 *Every airfield in the dataset, colored by type. No basemap is needed: together the airfields draw the world.*
 
+## The research behind it
+
+In 1996, Ben Shneiderman boiled years of work on information visualization down to one line, the visual information-seeking mantra: overview first, zoom and filter, then details on demand ([Shneiderman, 1996](https://doi.org/10.1109/VL.1996.545307)). It's still the best answer to a spreadsheet with 85,824 rows. Nobody wants every airfield at once. They want the shape of the whole, a way to narrow it down, and the details of the one they care about. That sequence became the structure of every page in the app: a map or chart for the overview, filters beside it, and a table or tooltip for the details.
+
+Speed turned out to matter more than it looks. In a controlled study, Zhicheng Liu and Jeffrey Heer added half a second of delay to every query in an interactive visualization tool. With the delay, analysts explored less of the data and made fewer observations, generalizations and hypotheses. Those who met the delay first kept exploring less even after it was removed ([Liu & Heer, 2014](https://doi.org/10.1109/TVCG.2014.2346452)). A Streamlit app reruns its script on every interaction, so without caching it would reload its data every time someone touched a control. Caching the data, which took page switches from 3.8 seconds to 0.4, was a design decision as much as an engineering one.
+
+Color needed the same care. Red–green color vision deficiency affects about 1 in 12 men and 1 in 200 women with Northern European ancestry ([MedlinePlus Genetics, n.d.](https://medlineplus.gov/genetics/condition/color-vision-deficiency/)). The FAA chart palette gave the app its character, but every map also names each color in a text legend, so nobody has to tell magenta from blue to read it.
+
 ## One question per page
 
 Each page answers one question in plain language and opens with that question as its subtitle:
@@ -92,3 +100,9 @@ Other cleaning steps:
 ## What I'd add next
 
 I would add a search box for finding an airfield by name or code, and a comparison of two countries on the same map. The pages are built from small reusable functions, so each of these is one new page, not a rewrite.
+
+## References
+
+- Liu, Z., & Heer, J. (2014). The effects of interactive latency on exploratory visual analysis. *IEEE Transactions on Visualization and Computer Graphics*, *20*(12), 2122–2131. [doi.org/10.1109/TVCG.2014.2346452](https://doi.org/10.1109/TVCG.2014.2346452)
+- MedlinePlus Genetics. (n.d.). *Color vision deficiency*. U.S. National Library of Medicine. [medlineplus.gov/genetics/condition/color-vision-deficiency](https://medlineplus.gov/genetics/condition/color-vision-deficiency/)
+- Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. In *Proceedings 1996 IEEE Symposium on Visual Languages* (pp. 336–343). [doi.org/10.1109/VL.1996.545307](https://doi.org/10.1109/VL.1996.545307)

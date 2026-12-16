@@ -1,7 +1,7 @@
 ---
 title: SmartSlot
 subtitle: AI-Assisted Follow-Up Appointment Scheduler
-summary: AI scheduling tool helping schedulers, physicians, and patients close gaps in follow-up care, where no-show rates run 12–80%.
+summary: AI scheduling tool helping schedulers, physicians, and patients close gaps in follow-up care, where no-show rates can reach 80%.
 start: 2025-02
 end: 2025-05
 order: 7
@@ -12,7 +12,7 @@ skills: Usability testing (moderated and unmoderated) | Think-aloud testing | Se
 #   The literature, the design, the 3-person test, the 14 issues and the 12 fixes come from the HF760 files.
 ---
 
-Missed follow-up appointments delay diagnoses, let conditions get worse and leave slots empty that other patients need. Depending on the clinic, 12% to 80% of booked follow-ups go unattended. In the US the lost revenue is estimated at $150 billion a year. Our team of three designed SmartSlot, a scheduling system that uses AI to spot which follow-ups are at risk. It then gives schedulers, physicians and patients the right tools to keep each one on the calendar. I led the user research.
+Missed follow-up appointments delay diagnoses, let conditions get worse and leave slots empty that other patients need. Our team of three designed SmartSlot, a scheduling system that uses AI to spot which follow-ups are at risk. It then gives schedulers, physicians and patients the right tools to keep each one on the calendar. I led the user research.
 
 | Role | When | Tools |
 | --- | --- | --- |
@@ -21,6 +21,14 @@ Missed follow-up appointments delay diagnoses, let conditions get worse and leav
 ![SmartSlot scheduler dashboard: totals for appointments, scheduled, no-shows and cancellations, patient statistics charts, and a scheduled-appointments table with status and actions.](assets/projects/smartslot/scheduler-dashboard.webp)
 
 *The scheduler dashboard. Every appointment at risk of being missed appears in one queue.*
+
+## The research behind it
+
+A missed appointment is easy to shrug off one at a time, but across a health system it adds up. Published studies report no-show rates anywhere from 3% to 80%. A 12-year study at a large Veterans Affairs medical center in Houston found that 18.8% of appointments went unattended, at an average cost of $196 each in 2008. The same study found that mailed reminder letters made no significant difference to the no-show rate ([Kheirkhah et al., 2016](https://doi.org/10.1186/s12913-015-1243-z)), a useful warning against one-size-fits-all fixes.
+
+Prediction is the obvious next step: flag the follow-ups most likely to be missed and act early. But people are hard on algorithms. In five experiments, people who saw a forecasting algorithm make mistakes became less willing to rely on it than on a human, even after seeing it make fewer errors than the human did ([Dietvorst et al., 2015](https://doi.org/10.1037/xge0000033)). The same researchers then found what brings people back: when people could adjust the algorithm's forecasts, even slightly, the share who chose to use it rose from 32% to about three in four ([Dietvorst et al., 2018](https://doi.org/10.1287/mnsc.2016.2643)).
+
+That shaped SmartSlot's central rule: the AI recommends and a person decides. Schedulers see why a patient was flagged, and they approve or override each suggestion. That follows two of the Guidelines for Human-AI Interaction: make clear why the system did what it did, and support efficient correction ([Amershi et al., 2019](https://doi.org/10.1145/3290605.3300233)).
 
 ## Grounding the design in evidence
 
@@ -96,3 +104,10 @@ I re-tested the revised prototype with 8 participants across the three roles:
 ## What I learned
 
 The AI wasn't what made schedulers trust the system. Seeing its reasoning and having the final say did. The pop-up that explains a suggestion did more for adoption than any improvement to the model would have.
+
+## References
+
+- Amershi, S., Weld, D., Vorvoreanu, M., Fourney, A., Nushi, B., Collisson, P., Suh, J., Iqbal, S., Bennett, P. N., Inkpen, K., Teevan, J., Kikin-Gil, R., & Horvitz, E. (2019). Guidelines for human-AI interaction. In *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems* (pp. 1–13). [doi.org/10.1145/3290605.3300233](https://doi.org/10.1145/3290605.3300233)
+- Dietvorst, B. J., Simmons, J. P., & Massey, C. (2015). Algorithm aversion: People erroneously avoid algorithms after seeing them err. *Journal of Experimental Psychology: General*, *144*(1), 114–126. [doi.org/10.1037/xge0000033](https://doi.org/10.1037/xge0000033)
+- Dietvorst, B. J., Simmons, J. P., & Massey, C. (2018). Overcoming algorithm aversion: People will use imperfect algorithms if they can (even slightly) modify them. *Management Science*, *64*(3), 1155–1170. [doi.org/10.1287/mnsc.2016.2643](https://doi.org/10.1287/mnsc.2016.2643)
+- Kheirkhah, P., Feng, Q., Travis, L. M., Tavakoli-Tabasi, S., & Sharafkhaneh, A. (2016). Prevalence, predictors and economic consequences of no-shows. *BMC Health Services Research*, *16*(1), Article 13. [doi.org/10.1186/s12913-015-1243-z](https://doi.org/10.1186/s12913-015-1243-z)

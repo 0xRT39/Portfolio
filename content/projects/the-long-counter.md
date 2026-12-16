@@ -22,6 +22,14 @@ Most of Boston's independent music shops have closed. Two have not: Mr. Music, o
 
 *Mr. Music, 128 Harvard Avenue. A door, a bell, and fifty years of regulars.*
 
+## The research behind it
+
+Ethnography has an awkward place in design. Papers built on fieldwork traditionally end with a list of "implications for design", and in a widely discussed 2006 paper Paul Dourish argued that this is the wrong yardstick. In his account, ethnography's value lies less in a list of features than in the models it offers for understanding how people live, and the new ways of thinking it makes possible ([Dourish, 2006](https://doi.org/10.1145/1124772.1124855)).
+
+This project takes that seriously. The two shops do things a conversion funnel would flag as failures: browsers who never buy, free advice, unlimited time with the stock. The research question wasn't what features a music shop's app needs, but why those habits keep the shops alive. So the four implications at the end are written as models, such as what formality does to newcomers and what long customer horizons mean for metrics, rather than as a feature list.
+
+Interpretive work still needs a check. A peer double-coded 20% of the excerpts, and agreement of κ = 0.81 falls in the band that a widely cited guide describes as strong ([McHugh, 2012](https://doi.org/10.11613/BM.2012.031)).
+
 ## Method
 
 I used a different method each time, so each visit could test what the last one suggested.
@@ -73,3 +81,8 @@ Nothing in the shop asked for this. When someone broke the pattern, for example 
 ## Why it matters for UX
 
 Most product metrics reward speed: fewer steps, faster conversion. This project is my reminder that some experiences work because they are slow. The research job is to tell which kind you are designing for before you optimize it.
+
+## References
+
+- Dourish, P. (2006). Implications for design. In *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems* (pp. 541–550). [doi.org/10.1145/1124772.1124855](https://doi.org/10.1145/1124772.1124855)
+- McHugh, M. L. (2012). Interrater reliability: The kappa statistic. *Biochemia Medica*, *22*(3), 276–282. [doi.org/10.11613/BM.2012.031](https://doi.org/10.11613/BM.2012.031)

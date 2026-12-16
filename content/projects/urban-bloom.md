@@ -23,6 +23,14 @@ Urban Bloom is a nonprofit concept for UN Sustainable Development Goal 11, susta
 
 *Three versions of the systems map. Feedback at each design review pushed it from showing every connection to a concentric model you can read at a glance.*
 
+## The research behind it
+
+Food deserts can be counted. Using a 2019 directory of food stores, the USDA's Economic Research Service found 39.1 million Americans, 12.7% of the population, living in census tracts that are both low-income and more than a mile (in cities) or ten miles (in the country) from a supermarket ([Rhone et al., 2022](https://ageconsearch.umn.edu/record/323869/files/eib-236.pdf)).
+
+Community gardens are one of the few answers that neighbors build themselves, and the evidence for them is encouraging, though not conclusive. In a survey of 436 Denver residents, community gardeners ate fruit and vegetables 5.7 times a day, against 3.9 for people who didn't garden, and 56% of them met the five-a-day guideline, against 25% of non-gardeners. The authors are careful to say that a one-time survey can't show the gardens caused the difference ([Litt et al., 2011](https://doi.org/10.2105/AJPH.2010.300111)).
+
+The land matters too. In a citywide trial in Philadelphia, 541 vacant lots were randomly assigned to greening, a basic cleanup or no treatment. Greening, at about $5 a square meter, significantly reduced gun violence and crime around the lots in neighborhoods below the poverty line, and people living near treated lots reported fewer worries about going outside ([Branas et al., 2018](https://doi.org/10.1073/pnas.1718503115)). Urban Bloom puts those findings together: use the land that's already empty, in the neighborhoods that most need fresh food.
+
 ## Mapping the system first
 
 Before designing any service, we mapped everyone a community garden depends on.
@@ -87,3 +95,9 @@ The rollout runs in five phases over five years:
 ## A related talk
 
 In the same course I gave a conference-style talk, *Design Innovations for Pedestrian and Bike-Friendly Environments*, which also addressed SDG 11. It covered complete-streets design, protected bike lanes, smart signals and case studies from Copenhagen, Bogotá's Ciclovía and Times Square. It ended with a playbook for stakeholder collaboration and pilot projects.
+
+## References
+
+- Branas, C. C., South, E., Kondo, M. C., Hohl, B. C., Bourgois, P., Wiebe, D. J., & MacDonald, J. M. (2018). Citywide cluster randomized trial to restore blighted vacant land and its effects on violence, crime, and fear. *Proceedings of the National Academy of Sciences*, *115*(12), 2946–2951. [doi.org/10.1073/pnas.1718503115](https://doi.org/10.1073/pnas.1718503115)
+- Litt, J. S., Soobader, M.-J., Turbin, M. S., Hale, J. W., Buchenau, M., & Marshall, J. A. (2011). The influence of social involvement, neighborhood aesthetics, and community garden participation on fruit and vegetable consumption. *American Journal of Public Health*, *101*(8), 1466–1473. [doi.org/10.2105/AJPH.2010.300111](https://doi.org/10.2105/AJPH.2010.300111)
+- Rhone, A., Williams, R., & Dicken, C. (2022). *Low-income and low-foodstore-access census tracts, 2015–19* (Economic Information Bulletin No. 236). U.S. Department of Agriculture, Economic Research Service. [ageconsearch.umn.edu](https://ageconsearch.umn.edu/record/323869/files/eib-236.pdf)

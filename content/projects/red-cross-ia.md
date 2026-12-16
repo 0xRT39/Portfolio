@@ -25,6 +25,14 @@ RedCross.org serves blood donors, money donors, volunteers, people taking a cour
 
 *Five menu items organized around the institution became nine categories organized around what visitors want to do.*
 
+## The research behind it
+
+The American Red Cross supplies about 40% of the nation's blood ([American Red Cross, n.d.-a](https://www.redcrossblood.org/learn-about-blood/blood-facts-and-statistics)) and responds to about 65,000 disasters a year ([American Red Cross, n.d.-b](https://www.redcross.org/about-us/who-we-are/mission-and-values.html)). Its website has to work for a first-time blood donor, a corporate sponsor and someone whose home has just burned down, often from the same menu.
+
+Information foraging theory explains why the words in that menu matter so much. People follow information scent: they choose the link whose label seems most likely to lead to what they want, and when the scent fades they backtrack, switch sites or give up. Stuart Card, Peter Pirolli and their colleagues at Xerox PARC watched this happen link by link, with eye tracking and think-aloud recordings, and saw people backtrack or switch to another site when the cues stopped pointing toward their goal ([Card et al., 2001](https://doi.org/10.1145/365024.365331)). Labels like "Get Started", or acronyms that only insiders know, give off almost no scent.
+
+That's why this project used two methods built on visitors' language rather than the organization's. An open card sort asks people to group content and name the groups themselves. A tree test then checks, before anything is designed, whether people can find things in the proposed structure, and measures how often they succeed, how long it takes and how lost they get on the way.
+
 ## Phase 1: open card sort
 
 **Preparing the cards.** We started with 121 navigation labels and cut them to 81 cards:
@@ -83,3 +91,9 @@ RedCross.org serves blood donors, money donors, volunteers, people taking a cour
 ## What I'd do next
 
 We recruited mostly through friends and family, and few of them knew the Red Cross well. Next I would test with clinicians and military families, the audiences the labels were hardest for. I would also run a first-click test on a visual mock-up, because icons and page layout carry context that a text-only tree can't show.
+
+## References
+
+- American Red Cross. (n.d.-a). *US blood supply facts*. [redcrossblood.org](https://www.redcrossblood.org/learn-about-blood/blood-facts-and-statistics)
+- American Red Cross. (n.d.-b). *Mission and values*. [redcross.org](https://www.redcross.org/about-us/who-we-are/mission-and-values.html)
+- Card, S. K., Pirolli, P., Van Der Wege, M., Morrison, J. B., Reeder, R. W., Schraedley, P. K., & Boshart, J. (2001). Information scent as a driver of Web behavior graphs: Results of a protocol analysis method for Web usability. In *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems* (pp. 498–505). [doi.org/10.1145/365024.365331](https://doi.org/10.1145/365024.365331)

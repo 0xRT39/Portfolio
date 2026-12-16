@@ -31,6 +31,14 @@ An international student needs a US bank account in their first week: for the re
 
 Spring-intake students arrive in January, and the first two weeks decide a lot: housing, a phone plan, a campus job. A bank account sits underneath all of them. I wanted to know where account opening breaks for these students, and why.
 
+## The research behind it
+
+International students aren't a niche. In the 2024/25 academic year a record 1,177,766 of them studied in the United States, and 277,118 enrolled for the first time that fall ([Institute of International Education, 2025](https://www.iie.org/news/open-doors-2025-press-release/)). Many of those new arrivals hit the same wall in week one: a bank sign-up that asks for a Social Security number they don't have yet.
+
+The surprising part is that federal rules don't demand one. Under the Customer Identification Program rule, a bank has to collect a name, a date of birth, an address and an identification number. For someone who isn't a U.S. person, that number can be a passport number and its country of issue, an alien identification card number, or the number of another government-issued ID with a photo ([31 C.F.R. § 1020.220](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1020/subpart-B/section-1020.220)). So the SSN wall is a product decision, not a legal one, which means design can move it. That's why the redesign reads the passport instead of asking for an SSN.
+
+Language is the second wall. The Web Content Accessibility Guidelines treat lower secondary education, roughly seven to nine years of school, as the reading level beyond which a site should offer a simpler version, because harder text shuts out people with reading disabilities and others who struggle with written language ([W3C Web Accessibility Initiative, n.d.](https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html)). The sign-up copy I started from read at grade 11.4, and the students reading it were doing so in their second language, in their first week in a new country. That's why every label, hint and error in the redesign was rewritten to say what happened and what to do next.
+
 ## Research: three methods, one story
 
 I combined three methods so each could check the others:
@@ -193,3 +201,9 @@ I couldn't test on a live bank, so I ran the A/B test as an unmoderated prototyp
 ## Reflection
 
 A prototype test with scenario cards is not live traffic. Real verification vendors reject documents for reasons a prototype can't fake, and real students carry real stakes. The next step would be a pilot with a bank partner, measuring the same funnel on real applications. I'd also run a dedicated screen-reader test of the camera steps: guided capture is hard to make accessible, and I only covered it with a WCAG review. The lesson I'll keep: the biggest problem wasn't any one screen. It was the moment after the student pressed Submit.
+
+## References
+
+- *Customer identification program requirements for banks*, 31 C.F.R. § 1020.220. [ecfr.gov](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1020/subpart-B/section-1020.220)
+- Institute of International Education. (2025, November 17). *United States hosts 1.2 million international students at colleges and universities, totaling 6% of U.S. higher education* [Press release]. [iie.org](https://www.iie.org/news/open-doors-2025-press-release/)
+- W3C Web Accessibility Initiative. (n.d.). Understanding Success Criterion 3.1.5: Reading Level. In *Understanding WCAG 2.2*. [w3.org/WAI/WCAG22/Understanding/reading-level](https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html)

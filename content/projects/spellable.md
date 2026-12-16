@@ -22,6 +22,12 @@ Spellable teaches spelling through word roots. Learners break words into prefix,
 
 *The three screens every participant met first: home, instructions, and a word-matrix lesson.*
 
+## The research behind it
+
+English spelling looks chaotic until you see the parts. "Signature" keeps the g of "sign" because the two words share a root. Teaching children to break words into prefixes, roots and suffixes, which is what Spellable's word sums do, has real evidence behind it. A 2024 pre-registered meta-analysis of 28 studies with primary-school children in English-speaking countries found that morphology instruction improved spelling (an effect size of 0.38 right after instruction) and reading (0.27), and that the spelling gains carried over to words the children hadn't been taught ([Colenbrander et al., 2024](https://doi.org/10.1007/s10648-024-09953-3)).
+
+That's the promise. The risk is the first ten minutes. A method that works in a classroom, with a teacher explaining it, has to explain itself in an app, to a newcomer who has never heard of a word sum. If the value isn't clear quickly, the evidence never gets a chance to work. That's why this study looked only at first-time use: what newcomers do, what they understand, and how quickly they see the point.
+
 ## Study design
 
 The study had three goals:
@@ -98,3 +104,7 @@ I built the three high-priority fixes into a revised Figma prototype and ran the
 ## What I'd change
 
 We underestimated how long the sessions needed to be. Fifteen minutes left no room for people who explore slowly, and they often notice the most. Next time I would run 60-minute sessions with a buffer built in.
+
+## References
+
+- Colenbrander, D., von Hagen, A., Kohnen, S., Wegener, S., Ko, K., Beyersmann, E., Behzadnia, A., Parrila, R., & Castles, A. (2024). The effects of morphological instruction on literacy outcomes for children in English-speaking countries: A systematic review and meta-analysis. *Educational Psychology Review*, *36*(4), Article 119. [doi.org/10.1007/s10648-024-09953-3](https://doi.org/10.1007/s10648-024-09953-3)

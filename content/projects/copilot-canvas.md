@@ -36,6 +36,16 @@ An assistant that writes SQL is useful right up until it's confidently wrong. As
 
 So the goal wasn't to make analysts trust the assistant more. It was **calibrated trust**: accept right answers quickly, and catch the wrong ones.
 
+## The research behind it
+
+In 2023, researchers ran a field experiment with 758 consultants at Boston Consulting Group. On tasks that GPT-4 handled well, consultants with AI access finished more of them, faster, and their work was graded higher. Another group of consultants got a task designed to sit just outside what the model could do: a business case in which interview notes contradicted the spreadsheet. About 85% of the consultants working without AI reached the right recommendation, against about 71% of those with GPT-4 and 60% of those with GPT-4 plus a short training on prompting ([Dell'Acqua et al., 2026](https://doi.org/10.1287/orsc.2025.21838)). The authors call this the jagged technological frontier. Tasks that look equally hard to people can fall on opposite sides of what AI does well, and the answer itself doesn't tell you which side you're on.
+
+The obvious remedy, explaining the AI's answer, doesn't reliably help. In experiments with about 1,600 people, explanations did not make human–AI teams more accurate than simply showing the AI's confidence. They did make people more likely to accept the AI's recommendation, whether it was right or wrong ([Bansal et al., 2021](https://doi.org/10.1145/3411764.3445717)). In another study, what reduced over-reliance were designs that make people think before they accept, although people liked those designs less ([Buçinca et al., 2021](https://doi.org/10.1145/3449287)).
+
+Data work has its own version of the problem. When 22 professionals reviewed AI-generated analyses, most began by checking the procedure ("what did the AI do?") and switched to checking the data once something looked off. The researchers recommend linking code, explanations and intermediate data so people can move between them, and making clear which parts the AI generated ([Gu et al., 2024](https://doi.org/10.1145/3613904.3642497)).
+
+Human factors research named the goal long before chatbots: calibrated trust, where trust matches what a system can actually do. Too much trust leads to misuse and too little to disuse, and the advice is to design for appropriate trust, not more of it, partly by showing the system's process and intermediate results in a form people can follow ([Lee & See, 2004](https://doi.org/10.1518/hfes.46.1.50_30392)). Copilot Canvas turns that into an interface, with the Guidelines for Human-AI Interaction as its checklist ([Amershi et al., 2019](https://doi.org/10.1145/3290605.3300233)): steps that stream as they happen, a cited query behind every number, a confidence cue tied to something you can check, and assumptions you can correct without starting over.
+
 ## Research: where trust breaks
 
 Before designing anything, I looked at how analysts already use AI assistants on real data:
@@ -181,3 +191,12 @@ To measure the final design against a common pattern, I deployed two versions an
 ## Reflection
 
 Replay mode made the test fair, because everyone saw the same answers, but it also made it tidy. Real model output varies, and live answers would hit cases my confidence rules never met. The next step would be a pilot with one analytics team on their own warehouse, measuring how often a wrong number gets shared, not just whether it gets caught in a test. I'd also watch the needless re-checks: a cue that makes people doubt correct answers is its own kind of miscalibration. The lesson I'll keep is that trust isn't something to raise. It's something to make accurate.
+
+## References
+
+- Amershi, S., Weld, D., Vorvoreanu, M., Fourney, A., Nushi, B., Collisson, P., Suh, J., Iqbal, S., Bennett, P. N., Inkpen, K., Teevan, J., Kikin-Gil, R., & Horvitz, E. (2019). Guidelines for human-AI interaction. In *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems* (pp. 1–13). [doi.org/10.1145/3290605.3300233](https://doi.org/10.1145/3290605.3300233)
+- Bansal, G., Wu, T., Zhou, J., Fok, R., Nushi, B., Kamar, E., Ribeiro, M. T., & Weld, D. (2021). Does the whole exceed its parts? The effect of AI explanations on complementary team performance. In *Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems* (pp. 1–16). [doi.org/10.1145/3411764.3445717](https://doi.org/10.1145/3411764.3445717)
+- Buçinca, Z., Malaya, M. B., & Gajos, K. Z. (2021). To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making. *Proceedings of the ACM on Human-Computer Interaction*, *5*(CSCW1), 1–21. [doi.org/10.1145/3449287](https://doi.org/10.1145/3449287)
+- Dell’Acqua, F., McFowland, E., III, Mollick, E., Lifshitz, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality. *Organization Science*, *37*(2), 403–423. [doi.org/10.1287/orsc.2025.21838](https://doi.org/10.1287/orsc.2025.21838)
+- Gu, K., Shang, R., Althoff, T., Wang, C., & Drucker, S. M. (2024). How do analysts understand and verify AI-assisted data analyses? In *Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems* (pp. 1–22). [doi.org/10.1145/3613904.3642497](https://doi.org/10.1145/3613904.3642497)
+- Lee, J. D., & See, K. A. (2004). Trust in automation: Designing for appropriate reliance. *Human Factors*, *46*(1), 50–80. [doi.org/10.1518/hfes.46.1.50_30392](https://doi.org/10.1518/hfes.46.1.50_30392)
