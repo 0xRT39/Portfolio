@@ -783,8 +783,12 @@
 
         function drawTheme() {
             const dark = root.getAttribute('data-theme') !== 'light';
-            // The theme button is a switch: on means dark mode.
-            if (themeButton) themeButton.setAttribute('aria-checked', dark ? 'true' : 'false');
+            // The theme button is a switch: on means dark mode. Its name stays
+            // "Dark mode"; the tooltip on hover says what a click will do.
+            if (themeButton) {
+                themeButton.setAttribute('aria-checked', dark ? 'true' : 'false');
+                themeButton.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+            }
             if (themeColor) themeColor.setAttribute('content', dark ? '#000000' : '#ffffff');
         }
         function drawFont() {
