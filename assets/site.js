@@ -1388,9 +1388,9 @@
 
     // ---------- Internships: a collapsible track ----------
 
-    // The internships track starts collapsed: its heading becomes a button
-    // that shows or hides the row and its arrows. Without JavaScript it simply
-    // stays open. A link to anything inside it (a role link in the skill
+    // The internships track, right below the work roles, starts collapsed:
+    // its heading becomes a button that shows or hides the row (and its
+    // arrows) beneath it. Without JavaScript it simply stays open. A link to anything inside it (a role link in the skill
     // results, or a shared address) opens it first, so the page can scroll
     // there; this listener is added before the router's for that reason.
     function setupInternships() {
@@ -1398,7 +1398,6 @@
         const title = byId('internships-title');
         const row = byId('internships-row');
         if (!track || !title || !row) return;
-        const end = track.querySelector('.track-end');               // the line closing the open drawer
         const arrow = document.querySelector('.hscroll-step[aria-controls="internships-row"]');
         const steps = arrow ? arrow.closest('.hscroll-steps') : null;   // the internships' floating arrows
         const count = row.querySelectorAll('.role').length;
@@ -1417,7 +1416,6 @@
             button.setAttribute('aria-expanded', open ? 'true' : 'false');
             row.hidden = !open;
             if (steps && !open) steps.hidden = true;
-            if (end) end.hidden = !open;
             track.classList.toggle('is-collapsed', !open);
         }
         button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));

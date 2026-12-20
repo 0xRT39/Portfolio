@@ -1449,11 +1449,10 @@ main:focus {
     }
 }
 
-/* Internships: a dropdown beside the Experience title, collapsed by
-   default (assets/site.js). Open, the internships drop down beneath the
-   title on their own, lighter timeline (a dotted line, icons and dates in
-   the secondary colour, narrower cards), closed off from the work timeline
-   by a hairline. Each row has its own floating arrows. */
+/* Internships: a dropdown right below the work timeline, collapsed by
+   default (assets/site.js). Open, the internships drop down beneath it on
+   their own, lighter timeline (a dotted line, icons and dates in the
+   secondary colour, narrower cards). Each row has its own floating arrows. */
 .section-head {
     margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
@@ -1462,46 +1461,20 @@ main:focus {
     margin-bottom: 0;
 }
 
-/* The title, then the dropdown beside it (centred on the capitals, which
-   sit a little above the middle of the title's line). On narrow screens
-   the dropdown wraps under the title. */
-.experience-head {
-    column-gap: clamp(1.25rem, 2.5vw, 2rem);
-}
-
 .experience-head > .section-title {
     margin-right: 0;
     line-height: 1;
 }
 
-.experience-head > .track-title {
-    margin-right: auto;
-    transform: translateY(-0.06em);
+/* The dropdown's line, right below the work timeline and lined up with its
+   cards. */
+.track-head {
+    margin-top: clamp(0.75rem, 2vw, 1.25rem);
 }
 
 /* Without JavaScript the heading stays a plain heading and the drawer open. */
 .track-title {
     font-size: var(--text-h3);
-}
-
-.track-internships:not(.is-collapsed) {
-    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
-}
-
-/* The line closing the open drawer. */
-.track-end {
-    display: flex;
-    align-items: center;
-    margin-top: clamp(0.75rem, 2vw, 1.25rem);
-}
-
-.track-end-rule {
-    flex: 1;
-    border-top: 1px solid var(--rule);
-}
-
-.track-end[hidden] {
-    display: none;
 }
 
 /* A dropdown button that stands slightly proud of the page: an ink edge
@@ -3378,8 +3351,8 @@ a.result-title {
         border-top: 0;
     }
 
-    /* On paper the work roles come first, then the internships, always
-       open, under a plain heading. */
+    /* On paper the internships, after the work roles, are always open,
+       under a plain heading. */
     #experience {
         display: flex;
         flex-direction: column;
@@ -3390,10 +3363,8 @@ a.result-title {
         margin: 1.25rem 0 0;
     }
 
-    /* The dropdown is on the title's line; on paper the internships get a
-       plain heading of their own, after the work roles. */
-    .experience-head .track-title,
-    .track-end {
+    /* On paper the dropdown gives way to a plain heading. */
+    .track-head {
         display: none !important;
     }
 

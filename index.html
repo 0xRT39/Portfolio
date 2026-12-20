@@ -41,9 +41,9 @@
             });
         }
     </script>
-    <link rel="stylesheet" href="assets/site.css?v=a92d194b90">
+    <link rel="stylesheet" href="assets/site.css?v=a98cd5f7b5">
     <script src="content/site-content.js?v=4fdb29d604" defer></script>
-    <script src="assets/site.js?v=6c03de0b0b" defer></script>
+    <script src="assets/site.js?v=d110f75ecf" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -147,51 +147,11 @@
 
             <!-- Experience -->
             <section id="experience" class="section hscroll" aria-labelledby="experience-title">
-                <!-- The title and the Internships dropdown beside it. Each row
-                     carries its own arrows, floating at its sides (assets/site.js
-                     shows them when the row runs past the window). -->
+                <!-- The title. Each row carries its own arrows, floating at its
+                     sides (assets/site.js shows them when the row runs past the
+                     window). -->
                 <div class="wrap section-head experience-head">
                     <h2 id="experience-title" class="section-title">Experience</h2>
-                    <h3 id="internships-title" class="track-title">Internships</h3>
-                </div>
-                <!-- Internships: collapsed by default (assets/site.js) -->
-                <div class="track-internships">
-                    <div class="hscroll-frame">
-                        <div class="hscroll-steps" hidden>
-                            <button type="button" class="hscroll-step" data-step="-1" aria-controls="internships-row" aria-label="Show previous internships" title="Previous internships">
-                                <svg class="icon icon-left" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 3.5 3 8l4.5 4.5M3.5 8H13"/></svg>
-                            </button>
-                            <button type="button" class="hscroll-step" data-step="1" aria-controls="internships-row" aria-label="Show more internships" title="More internships">
-                                <svg class="icon icon-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M8.5 3.5 13 8l-4.5 4.5M12.5 8H3"/></svg>
-                            </button>
-                        </div>
-                        <div class="hscroll-view timeline-row" id="internships-row" data-label="Internships" role="region" aria-label="Internships, newest first. Scrolls sideways." tabindex="0">
-                            <ol class="roles" role="list">
-                                <li class="role" id="role-product-design-intern" data-skills="">
-                                    <div class="role-head">
-                                        <h4 class="role-title"><span class="role-name">Product Design Intern</span></h4>
-                                        <p class="role-org">Beacon Insurance Brokers</p>
-                                        <p class="role-dates"><time datetime="2022-05">May 2022</time><span class="role-dates-arrow" aria-hidden="true"> – </span><span class="visually-hidden"> to </span><time datetime="2022-07">Jul 2022</time></p>
-                                    </div>
-                                    <ul class="points" role="list">
-                                        <li data-skills="Qualitative and quantitative analysis|A/B testing|User Experience (UX) design|User flows">Mined 48,306 policyholder records (CRISP-DM) to locate renewal drop-off, then redesigned the 9-step policy renewal flow into 4 steps, boosting on-time renewals by 22% in an A/B test.</li>
-                                        <li data-skills="Data visualization">Restructured the brokers’ data-dense claims dashboard to surface service-level agreement (SLA)-risk claims first, shrinking average triage time from 6 minutes to 2.</li>
-                                    </ul>
-                                </li>
-                                <li class="role" id="role-accessibility-design-intern" data-skills="Voluntary Product Accessibility Template (VPAT/ACR)">
-                                    <div class="role-head">
-                                        <h4 class="role-title"><span class="role-name">Accessibility Design Intern</span></h4>
-                                        <p class="role-org">Integra Software Services</p>
-                                        <p class="role-dates"><time datetime="2019-05">May 2019</time><span class="role-dates-arrow" aria-hidden="true"> – </span><span class="visually-hidden"> to </span><time datetime="2019-06">Jun 2019</time></p>
-                                    </div>
-                                    <ul class="points" role="list">
-                                        <li data-skills="UX audits|Web Content Accessibility Guidelines (WCAG) 2.2 AA|Color contrast|Inclusive design">Audited 50+ digital publishing templates against WCAG 2.1 AA and rebuilt the monthly newsletter as an accessible template (semantic headings, 4.5:1 contrast, alt text), resolving 120+ issues and halving production time.</li>
-                                    </ul>
-                                </li>
-                            </ol>
-                        </div>
-                    </div>
-                    <div class="wrap track-end"><span class="track-end-rule" aria-hidden="true"></span></div>
                 </div>
                 <div class="hscroll-frame">
                     <div class="hscroll-steps" hidden>
@@ -282,6 +242,49 @@
                                 </ul>
                             </li>
                         </ol>
+                    </div>
+                </div>
+                <!-- Internships: a dropdown right below the work roles, collapsed
+                     by default (assets/site.js); open, the internships drop down
+                     beneath it. -->
+                <div class="track-internships">
+                    <div class="wrap track-head">
+                        <h3 id="internships-title" class="track-title">Internships</h3>
+                    </div>
+                    <div class="hscroll-frame">
+                        <div class="hscroll-steps" hidden>
+                            <button type="button" class="hscroll-step" data-step="-1" aria-controls="internships-row" aria-label="Show previous internships" title="Previous internships">
+                                <svg class="icon icon-left" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 3.5 3 8l4.5 4.5M3.5 8H13"/></svg>
+                            </button>
+                            <button type="button" class="hscroll-step" data-step="1" aria-controls="internships-row" aria-label="Show more internships" title="More internships">
+                                <svg class="icon icon-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M8.5 3.5 13 8l-4.5 4.5M12.5 8H3"/></svg>
+                            </button>
+                        </div>
+                        <div class="hscroll-view timeline-row" id="internships-row" data-label="Internships" role="region" aria-label="Internships, newest first. Scrolls sideways." tabindex="0">
+                            <ol class="roles" role="list">
+                                <li class="role" id="role-product-design-intern" data-skills="">
+                                    <div class="role-head">
+                                        <h4 class="role-title"><span class="role-name">Product Design Intern</span></h4>
+                                        <p class="role-org">Beacon Insurance Brokers</p>
+                                        <p class="role-dates"><time datetime="2022-05">May 2022</time><span class="role-dates-arrow" aria-hidden="true"> – </span><span class="visually-hidden"> to </span><time datetime="2022-07">Jul 2022</time></p>
+                                    </div>
+                                    <ul class="points" role="list">
+                                        <li data-skills="Qualitative and quantitative analysis|A/B testing|User Experience (UX) design|User flows">Mined 48,306 policyholder records (CRISP-DM) to locate renewal drop-off, then redesigned the 9-step policy renewal flow into 4 steps, boosting on-time renewals by 22% in an A/B test.</li>
+                                        <li data-skills="Data visualization">Restructured the brokers’ data-dense claims dashboard to surface service-level agreement (SLA)-risk claims first, shrinking average triage time from 6 minutes to 2.</li>
+                                    </ul>
+                                </li>
+                                <li class="role" id="role-accessibility-design-intern" data-skills="Voluntary Product Accessibility Template (VPAT/ACR)">
+                                    <div class="role-head">
+                                        <h4 class="role-title"><span class="role-name">Accessibility Design Intern</span></h4>
+                                        <p class="role-org">Integra Software Services</p>
+                                        <p class="role-dates"><time datetime="2019-05">May 2019</time><span class="role-dates-arrow" aria-hidden="true"> – </span><span class="visually-hidden"> to </span><time datetime="2019-06">Jun 2019</time></p>
+                                    </div>
+                                    <ul class="points" role="list">
+                                        <li data-skills="UX audits|Web Content Accessibility Guidelines (WCAG) 2.2 AA|Color contrast|Inclusive design">Audited 50+ digital publishing templates against WCAG 2.1 AA and rebuilt the monthly newsletter as an accessible template (semantic headings, 4.5:1 contrast, alt text), resolving 120+ issues and halving production time.</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
                     </div>
                 </div>
             </section>
