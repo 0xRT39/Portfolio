@@ -413,7 +413,7 @@ main:focus {
 /* Display choices, top right: dark mode and dyslexia-friendly font.
    They need scripts, so they only show when scripts are running. */
 .prefs {
-    --pref-size: 2.75rem;          /* the buttons' height; smaller on phones */
+    --pref-size: 3rem;             /* the buttons' height; smaller on phones */
     display: none;
     gap: 0.5rem;
 }
@@ -443,9 +443,20 @@ main:focus {
     box-shadow: inset 0 0 0 1px var(--ink);
 }
 
+/* The font button shows "Df" in the dyslexia-friendly face itself, bold.
+   OpenDyslexic spaces its letters wide; drawn close, the two read as one
+   mark. */
 #font-toggle {
+    --df-tracking: -0.22em;
     font-family: 'OpenDyslexic', 'Comic Sans MS', Verdana, sans-serif;
-    font-size: 0.875rem;
+    font-size: calc(var(--pref-size, 2.75rem) * 0.34);
+    font-weight: 700;
+    letter-spacing: var(--df-tracking);
+}
+
+/* Without the spacing after its last letter, the mark sits centred. */
+#font-toggle > span:first-child {
+    padding-right: calc(-1 * var(--df-tracking));
 }
 
 #font-toggle[aria-pressed='true'] {
@@ -614,7 +625,7 @@ main:focus {
     display: none;
     align-items: center;
     gap: 0.5rem;
-    min-height: 2.75rem;
+    min-height: 3rem;
     padding: 0 1rem;
     border: 1px solid var(--field);
     border-radius: 0;
@@ -656,11 +667,11 @@ main:focus {
     }
 
     .prefs {
-        --pref-size: 2.5rem;
+        --pref-size: 2.75rem;
     }
 
     .js .nav-toggle {
-        min-height: 2.5rem;
+        min-height: 2.75rem;
         padding-inline: 0.75rem;
     }
 
@@ -702,9 +713,18 @@ main:focus {
     }
 }
 
-/* Phones: the dyslexia-friendly name a step smaller, so it keeps its row
-   with Menu and the display buttons. */
+/* Phones: the dyslexia-friendly name a step smaller and the header's gaps
+   a little tighter, so the name keeps its row with Menu and the display
+   buttons. */
 @media (max-width: 30rem) {
+    .site-header-inner {
+        column-gap: 0.375rem;
+    }
+
+    .prefs {
+        gap: 0.375rem;
+    }
+
     :root[data-font='dyslexic'] .brand {
         font-size: 0.875rem;
     }
@@ -1119,20 +1139,29 @@ main:focus {
    cut-off cards fade. Print keeps the ordinary top-to-bottom lists. */
 
 /* Row widths are measured against the section, which spans the window.
-   Its side padding leaves room for half an arrow and a little air beside
-   each row, so on phones and tablets it is a little wider than the rest of
-   the page's; the title and the rows still line up. */
+   Its side padding leaves room beside each row for half an arrow and a
+   little air, and keeps the cards' text (a branch in from each card's
+   edge) clear of the arrow's other half. So on phones, tablets and small
+   laptops it is a little wider than the rest of the page's; the title and
+   the rows still line up. */
 .hscroll {
-    --step-size: 2.75rem;
-    --step-air: 0.75rem;           /* between an arrow and the window edge */
-    --frame: max(var(--frame-edge), var(--step-size) / 2 + var(--step-air));
+    --step-size: 3.5rem;
+    --step-air: 0.5rem;            /* between an arrow and the window edge */
+    --branch: 1.75rem;             /* from a role's left edge to its text */
+    --frame: max(var(--frame-edge), var(--step-size) / 2 + var(--step-air), var(--step-size) + var(--step-air) + 0.25rem - var(--branch));
     container-type: inline-size;
 }
 
 @media (max-width: 56rem) {
     .hscroll {
-        --step-size: 2.5rem;
-        --step-air: 0.5rem;
+        --step-size: 3rem;
+    }
+}
+
+@media (max-width: 40rem) {
+    .hscroll {
+        --step-size: 2.75rem;
+        --step-air: 0.375rem;
     }
 }
 
@@ -1186,6 +1215,12 @@ main:focus {
     cursor: pointer;
     pointer-events: auto;
     transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease, opacity 0.2s ease;
+}
+
+/* The arrow grows with its button. */
+.hscroll-step .icon {
+    width: calc(var(--step-size) * 0.375);
+    height: calc(var(--step-size) * 0.375);
 }
 
 .hscroll-step:hover {
@@ -1272,7 +1307,6 @@ main:focus {
     --role-gap: 3rem;
     --node: 7px;                   /* each role's square on the line */
     --spine-x: 3px;                /* the branch runs down the node's middle */
-    --branch: 1.75rem;             /* from a role's left edge to its text */
     --rise: 400em;                 /* how far the last point's branch reaches up (the role clips it) */
     display: flex;
     align-items: flex-start;
@@ -1410,7 +1444,7 @@ main:focus {
 }
 
 @media screen and (max-width: 40rem) {
-    .hscroll .roles {
+    .hscroll {
         --branch: 1.4rem;
     }
 }
@@ -1477,7 +1511,7 @@ main:focus {
 .track-toggle {
     display: inline-flex;
     align-items: stretch;
-    min-height: 2.75rem;
+    min-height: 3rem;
     padding: 0;
     border: 1px solid var(--ink);
     border-radius: 0;
@@ -1501,7 +1535,7 @@ main:focus {
 
 .track-toggle-count {
     justify-content: center;
-    min-width: 2.5rem;
+    min-width: 2.75rem;
     padding-inline: 0.6rem;
     border-right: 1px solid var(--field);
     font-weight: 500;
@@ -3192,9 +3226,6 @@ a.result-title {
     /* Experience sets its sizes from the same reading size. */
     #experience {
         --exp-f: var(--f);
-    }
-
-    #experience .roles {
         --branch: calc(var(--exp-f) * 1.45);
     }
 
@@ -3207,7 +3238,7 @@ a.result-title {
     }
 
     #experience .track-internships .roles > .role {
-        width: min(calc(var(--exp-f) * 34), calc(var(--row-room) * 0.88));
+        width: min(calc(var(--exp-f) * 33.5), calc(var(--row-room) * 0.88));
     }
 
     #experience .role-dates {
