@@ -1113,135 +1113,110 @@ main:focus {
 
    The work and internship timelines run across nearly the full width of
    the window and scroll sideways: with a trackpad or a swipe, Shift + mouse wheel, the arrow
-   buttons above each row, the left and right arrow keys once the row has
+   buttons at each row's sides, the left and right arrow keys once the row has
    focus, or by tabbing through it. At rest the first role lines up with the
    section title. Each row stops a short margin from the window edges, where
    cut-off cards fade. Print keeps the ordinary top-to-bottom lists. */
 
-/* Row widths are measured against the section, which spans the window. */
+/* Row widths are measured against the section, which spans the window.
+   Its side padding leaves room for half an arrow and a little air beside
+   each row, so on phones and tablets it is a little wider than the rest of
+   the page's; the title and the rows still line up. */
 .hscroll {
+    --step-size: 2.75rem;
+    --step-air: 0.75rem;           /* between an arrow and the window edge */
+    --frame: max(var(--frame-edge), var(--step-size) / 2 + var(--step-air));
     container-type: inline-size;
 }
 
-.hscroll-bar {
+@media (max-width: 56rem) {
+    .hscroll {
+        --step-size: 2.5rem;
+        --step-air: 0.5rem;
+    }
+}
+
+/* Each row sits in a frame that also holds its two arrows. The row is a
+   little wider than the page column: it stops short of each window edge
+   (--row-edge, always wide enough for half an arrow and a little air), and
+   its cards come to rest on the section's side padding (edge + pad), which
+   leaves room for the fades. */
+.hscroll-frame {
+    --steps-top: 4.75rem;          /* the arrows stay below the timeline's line... */
+    --steps-bottom: 1.5rem;        /* ...and above the scrollbar */
+    --row-edge: max(var(--frame) - 1.5rem, var(--step-size) / 2 + var(--step-air));
+    --row-pad: max(0px, var(--frame) - var(--row-edge));
+    --row-room: calc(100cqi - 2 * (var(--row-edge) + var(--row-pad)));   /* where the cards rest */
+    position: relative;
+}
+
+/* The arrows float over the row's two edges, each half over the row and
+   half beside it. While the row is being read they ride at the middle of
+   the window below the header (sticky), between the top of its cards and
+   their end. They stand proud of the page like the Internships button: an
+   ink edge with a hard shadow; they lift a little on hover and press in
+   when clicked. */
+.hscroll-steps {
+    position: absolute;
+    inset: var(--steps-top) 0 var(--steps-bottom);
+    z-index: 2;
     display: flex;
-    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
-}
-
-.hscroll-bar > :not([hidden]) {
-    margin-bottom: 1rem;
-}
-
-.hscroll-bar .filters {
-    flex: 1 1 20rem;
-}
-
-.hscroll-steps {
-    display: flex;
-    gap: 0.5rem;
-    margin-left: auto;
+    padding-inline: calc(var(--row-edge) - var(--step-size) / 2);
+    pointer-events: none;
 }
 
 .hscroll-step {
+    position: sticky;
+    top: calc(50vh + var(--header-h) / 2 - var(--step-size) / 2);
+    top: calc(50svh + var(--header-h) / 2 - var(--step-size) / 2);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: var(--step-size);
+    height: var(--step-size);
     padding: 0;
-    border: 1px solid var(--field);
+    border: 1px solid var(--ink);
     border-radius: 0;
     background: var(--paper);
     color: var(--ink);
+    box-shadow: 3px 3px 0 var(--field);
     font: inherit;
     cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease, opacity 0.2s ease;
 }
 
-/* Every square control answers a hover the same way: a heavier ink edge.
-   Pressing fills it with ink. */
 .hscroll-step:hover {
-    border-color: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--ink);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--field);
 }
 
 .hscroll-step:active:not([aria-disabled='true']) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--field);
     background: var(--ink);
     color: var(--paper);
 }
 
+/* At either end, the arrow with nowhere to go fades away. With keyboard
+   focus it stays, dimmed, so the focus never disappears from sight. */
 .hscroll-step[aria-disabled='true'] {
     border-color: var(--rule);
     box-shadow: none;
-    background: var(--paper);
+    transform: none;
     color: var(--field);
     cursor: default;
 }
 
-/* The arrows' copy that stays at the top of the window while a row is being
-   read and its own arrows have scrolled away (assets/site.js). It takes no
-   room in the page: a zero-height strip just above the row that sticks under
-   the header, with the bar hanging from its right end. It stands slightly
-   proud, like the Internships button. */
-.row-dock {
-    position: sticky;
-    top: calc(var(--header-h) + 0.75rem);
-    z-index: 5;
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-end;
-    height: 0;
-    padding-inline: var(--frame);
+.hscroll-step[aria-disabled='true']:not(:focus-visible) {
+    opacity: 0;
     pointer-events: none;
 }
 
-.row-dock-inner {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem;
-    border: 1px solid var(--ink);
-    background: var(--paper);
-    box-shadow: 3px 3px 0 var(--field);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-0.5rem);
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
-}
-
-.row-dock.is-shown .row-dock-inner {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    pointer-events: auto;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-@media (max-width: 30rem) {
-    .row-dock-label {
-        display: none;
-    }
-}
-
-.row-dock-label {
-    padding-inline: 0.5rem 0.4rem;
-    font-family: var(--serif);
-    font-size: 1.0625rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-}
-
-/* The row is a little wider than the page column. It stops short of each
-   window edge (edge), and its cards come to rest on the page's side padding
-   (edge + pad), which leaves room for the fades. On phones the row lines up
-   with the page margins. */
+/* The row itself scrolls sideways between the frame's edges. */
 .hscroll-view {
-    --row-pad: clamp(0px, var(--frame) - 1.25rem, 1.5rem);
-    --row-edge: calc(var(--frame) - var(--row-pad));   /* cards rest on the page's side padding */
-    --row-room: calc(100cqi - 2 * (var(--row-edge) + var(--row-pad)));   /* where the cards rest */
     --fade-before: 0px;
     --fade-after: 0px;
     margin: 0.5rem var(--row-edge) 0;
@@ -1444,8 +1419,7 @@ main:focus {
    default (assets/site.js). Open, the internships drop down beneath the
    title on their own, lighter timeline (a dotted line, icons and dates in
    the secondary colour, narrower cards), closed off from the work timeline
-   by a hairline that carries the work roles' arrows at its right end. Each
-   row's arrows always sit right above it, at the right. */
+   by a hairline. Each row has its own floating arrows. */
 .section-head {
     margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
@@ -1454,18 +1428,9 @@ main:focus {
     margin-bottom: 0;
 }
 
-.section-head .hscroll-bar {
-    flex: 1 1 auto;
-}
-
-.section-head .hscroll-bar > :not([hidden]) {
-    margin-bottom: 0;
-}
-
 /* The title, then the dropdown beside it (centred on the capitals, which
-   sit a little above the middle of the title's line), then the arrows at
-   the right. On narrow screens the dropdown and arrows wrap under the
-   title. */
+   sit a little above the middle of the title's line). On narrow screens
+   the dropdown wraps under the title. */
 .experience-head {
     column-gap: clamp(1.25rem, 2.5vw, 2rem);
 }
@@ -1480,10 +1445,6 @@ main:focus {
     transform: translateY(-0.06em);
 }
 
-.experience-head .hscroll-bar {
-    flex: 0 0 auto;
-}
-
 /* Without JavaScript the heading stays a plain heading and the drawer open. */
 .track-title {
     font-size: var(--text-h3);
@@ -1493,14 +1454,11 @@ main:focus {
     margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
 
-/* The line closing the open drawer, with the work roles' arrows at its end,
-   level with the line. */
+/* The line closing the open drawer. */
 .track-end {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    min-height: 2.75rem;
-    margin-top: clamp(0.5rem, 1.5vw, 1rem);
+    margin-top: clamp(0.75rem, 2vw, 1.25rem);
 }
 
 .track-end-rule {
@@ -3011,7 +2969,7 @@ a.result-title {
     .theme-switch-knob,
     .track-toggle,
     .track-toggle-icon .icon,
-    .row-dock-inner,
+    .hscroll-step,
     .chip-button,
     .skill-results::before,
     .skill-results-ghost::before {
@@ -3020,6 +2978,8 @@ a.result-title {
 
     .track-toggle:hover,
     .track-toggle[aria-expanded='true'],
+    .hscroll-step:hover,
+    .hscroll-step:active:not([aria-disabled='true']),
     :is(a, button):hover .icon {
         transform: none;
     }
@@ -3090,6 +3050,11 @@ a.result-title {
         background: none;
         border-bottom: 1px dotted GrayText;
         border-left: 1px dotted GrayText;
+    }
+
+    /* The floating arrows keep an edge: forced colours drop their shadow. */
+    .hscroll-steps > .hscroll-step {
+        border: 1px solid ButtonText;
     }
 
     /* The theme switch's knob keeps its fill, so the side it sits on still
@@ -3430,8 +3395,7 @@ a.result-title {
     }
 
     .track-toggle-count,
-    .track-toggle-icon,
-    .row-dock {
+    .track-toggle-icon {
         display: none;
     }
 

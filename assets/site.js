@@ -1292,39 +1292,21 @@
         new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-font'] });
     }
 
-    // ---------- Sideways rows (Experience and Projects) ----------
+    // ---------- Sideways rows (Experience) ----------
 
-    // Each row scrolls sideways on its own (assets/site.css). The two arrow
-    // buttons above it move by as many whole cards as fit, and grey out at
-    // either end; they only show when the row is wider than the space.
+    // Each row scrolls sideways on its own (assets/site.css). Its two arrow
+    // buttons float at its sides and move it by as many whole cards as fit.
+    // They only show when the row is wider than the space; at either end the
+    // arrow with nowhere to go is marked disabled, and the stylesheet fades
+    // it away.
     function setupRows() {
         const lessMotion = Boolean(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const docks = [];
 
         // Each pair of arrow buttons names the row it moves (aria-controls).
         document.querySelectorAll('.hscroll-steps').forEach(steps => {
             const buttons = [...steps.querySelectorAll('[data-step]')];
             const view = buttons.length ? byId(buttons[0].getAttribute('aria-controls')) : null;
             if (!view) return;
-
-            // The arrows stay within reach while the row is being read: once
-            // they have scrolled up out of sight, a copy waits at the top of the
-            // window, under the header, named after the row (.row-dock in
-            // assets/site.css). The copy is for pointers and touch only; the
-            // keyboard has the arrows themselves and the row's arrow keys.
-            const copies = buttons.map(button => {
-                const copy = el('button', { type: 'button', class: 'hscroll-step', tabindex: '-1', 'data-step': button.dataset.step });
-                const glyph = button.querySelector('svg');
-                if (glyph) copy.append(glyph.cloneNode(true));
-                copy.addEventListener('click', () => button.click());
-                return copy;
-            });
-            const dock = el('div', { class: 'row-dock', 'aria-hidden': 'true' },
-                el('div', { class: 'row-dock-inner' },
-                    view.dataset.label ? el('span', { class: 'row-dock-label' }, view.dataset.label) : null,
-                    ...copies));
-            view.before(dock);
-            docks.push({ dock, steps, view });
 
             // Moves by as many whole cards as fit between the row's side insets
             // (its snap padding, which is the same on both sides).
@@ -1349,11 +1331,10 @@
                 // Lets the stylesheet fade a side only while there is more of the row that way.
                 view.toggleAttribute('data-more-before', view.scrollLeft > 1);
                 view.toggleAttribute('data-more-after', view.scrollLeft < max - 1);
-                buttons.forEach((button, index) => {
+                for (const button of buttons) {
                     const atEnd = Number(button.dataset.step) < 0 ? view.scrollLeft <= 1 : view.scrollLeft >= max - 1;
                     button.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
-                    copies[index].setAttribute('aria-disabled', atEnd ? 'true' : 'false');
-                });
+                }
             }
 
             for (const button of buttons) {
@@ -1403,33 +1384,6 @@
                 update();
             }
         });
-
-        // Shows the copy for the row being read, if its own arrows are out of
-        // sight: at most one at a time.
-        const header = document.querySelector('.site-header');
-        let frame = 0;
-        function placeDocks() {
-            frame = 0;
-            const top = header ? header.getBoundingClientRect().bottom : 0;
-            let shown = false;
-            for (const { dock, steps, view } of docks) {
-                const row = view.getBoundingClientRect();
-                const usable = !steps.hidden && row.width > 0 && !view.closest('[hidden]');
-                const arrowsGone = steps.getBoundingClientRect().bottom < top + 4;
-                const reading = row.top < top + 24 && row.bottom > top + 160;
-                const show = usable && arrowsGone && reading && !shown;
-                if (show) shown = true;
-                dock.classList.toggle('is-shown', show);
-            }
-        }
-        const schedule = () => {
-            if (!frame) frame = requestAnimationFrame(placeDocks);
-        };
-        window.addEventListener('scroll', schedule, { passive: true });
-        window.addEventListener('resize', schedule);
-        window.addEventListener('hashchange', schedule);
-        document.addEventListener('click', schedule);   // a filter or the internships button can change a row
-        schedule();
     }
 
     // ---------- Internships: a collapsible track ----------
@@ -1444,11 +1398,9 @@
         const title = byId('internships-title');
         const row = byId('internships-row');
         if (!track || !title || !row) return;
-        const bar = document.querySelector('.internships-bar');   // the internships' arrows, on the title's line
         const end = track.querySelector('.track-end');               // the line closing the open drawer
-        const workArrow = document.querySelector('.hscroll-step[aria-controls="experience-row"]');
-        const workSteps = workArrow ? workArrow.closest('.hscroll-steps') : null;
-        const workBar = workSteps ? workSteps.parentElement : null;
+        const arrow = document.querySelector('.hscroll-step[aria-controls="internships-row"]');
+        const steps = arrow ? arrow.closest('.hscroll-steps') : null;   // the internships' floating arrows
         const count = row.querySelectorAll('.role').length;
 
         // A dropdown button: the number first ("2 Internships"), then a
@@ -1459,15 +1411,13 @@
             el('span', { class: 'track-toggle-icon' }, icon('down')));
         fill(title, button);
 
-        // Each row's arrows sit right above it: open, the title's line carries
-        // the internships' arrows and the line closing the drawer carries the
-        // work roles'; closed, the work roles' come back up to the title's line.
+        // Closed, the row's arrows go with it; open, they come back once the
+        // row has been measured again (setupRows).
         function setOpen(open) {
             button.setAttribute('aria-expanded', open ? 'true' : 'false');
             row.hidden = !open;
-            if (bar) bar.hidden = !open;
+            if (steps && !open) steps.hidden = true;
             if (end) end.hidden = !open;
-            if (workSteps && end && workBar) (open ? end : workBar).append(workSteps);
             track.classList.toggle('is-collapsed', !open);
         }
         button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
