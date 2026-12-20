@@ -113,7 +113,12 @@
         left: 'M7.5 3.5 3 8l4.5 4.5M3.5 8H13',
         right: 'M8.5 3.5 13 8l-4.5 4.5M12.5 8H3',
         down: 'M3.5 6 8 10.5 12.5 6',
-        close: 'M4 4l8 8M12 4l-8 8'
+        close: 'M4 4l8 8M12 4l-8 8',
+        // The sort orders: lines that shorten or lengthen beside an arrow,
+        // and A over Z.
+        'sort-newest': 'M1.5 4h7M1.5 8h5M1.5 12h3M12.5 2.5V13M9.5 10.5l3 3 3-3',
+        'sort-oldest': 'M1.5 4h3M1.5 8h5M1.5 12h7M12.5 13.5V3M9.5 5.5l3-3 3 3',
+        'sort-title': 'M1.5 7.5 4 1.5l2.5 6M2.5 5.5h3M1.5 9.5h5l-5 5h5M12.5 2.5V13M9.5 10.5l3 3 3-3'
     };
     function icon(name) {
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -166,16 +171,16 @@
     // the order set in content/projects. The choice is remembered.
     const SORTS = {
         newest: {
-            label: 'Newest', spoken: 'newest first',
+            label: 'Newest', spoken: 'newest first', icon: 'sort-newest',
             compare: (a, b) => cmp(b.dates && b.dates.end, a.dates && a.dates.end) || cmp(b.dates && b.dates.start, a.dates && a.dates.start)
         },
         oldest: {
-            label: 'Oldest', spoken: 'oldest first',
+            label: 'Oldest', spoken: 'oldest first', icon: 'sort-oldest',
             compare: (a, b) => cmp(a.dates && a.dates.start, b.dates && b.dates.start) || cmp(a.dates && a.dates.end, b.dates && b.dates.end)
         },
         title: {
             // Its name keeps the visible "A–Z" so speech input can say it (WCAG 2.5.3).
-            label: 'A–Z', spoken: 'A to Z', more: ', alphabetical',
+            label: 'A–Z', spoken: 'A to Z', more: ', alphabetical', icon: 'sort-title',
             compare: (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base', numeric: true })
         }
     };
@@ -252,6 +257,7 @@
         if (!box || projects.length < 2) return;
         const buttons = Object.entries(SORTS).map(([key, sort]) => {
             const button = el('button', { type: 'button', class: 'sort-option', 'aria-pressed': key === state.sort ? 'true' : 'false' },
+                icon(sort.icon),
                 sort.label,
                 sort.more ? hiddenText(sort.more) : null);
             button.addEventListener('click', () => {
