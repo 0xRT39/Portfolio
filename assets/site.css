@@ -1718,8 +1718,9 @@ main:focus {
     outline-offset: -2px;
 }
 
-/* Sort: one joined set of buttons at the right of the title's line, each
-   an icon and a word. The chosen order is tinted and edged in ink. */
+/* Sort: two joined toggles at the right of the title's line, by date and by
+   title, each an icon and a word. The one in use is tinted and edged in ink;
+   pressing it again flips it to its other order. */
 .sort {
     display: flex;
     flex-wrap: wrap;
@@ -1775,6 +1776,40 @@ main:focus {
     box-shadow: inset 0 0 0 1px var(--ink);
     background: var(--sort-tint);
     color: var(--ink);
+}
+
+/* Pressing the one in use flips it, so it answers a pointer too. */
+@media (hover: hover) {
+    .sort-option[aria-pressed='true']:hover {
+        background: color-mix(in srgb, var(--ink) 16%, var(--paper));
+    }
+}
+
+/* A toggle's word sits over its other order's word, which stays unseen, so
+   the button keeps its width when it flips. The shorter word sits in the
+   middle of that width. */
+.sort-word {
+    display: inline-grid;
+    justify-items: center;
+}
+
+.sort-word > * {
+    grid-area: 1 / 1;
+}
+
+.sort-word-alt {
+    visibility: hidden;
+}
+
+/* Flipping a toggle to its other order turns its icon over. */
+.sort-option .icon.is-flipping {
+    animation: sort-flip 0.24s ease-out;
+}
+
+@keyframes sort-flip {
+    from {
+        transform: scaleY(-1);
+    }
 }
 
 @media (pointer: coarse) {
@@ -3001,7 +3036,8 @@ a.result-title {
         transform: rotate(180deg);
     }
 
-    #internships-row:not([hidden]) {
+    #internships-row:not([hidden]),
+    .sort-option .icon.is-flipping {
         animation: none;
     }
 }
