@@ -413,6 +413,7 @@ main:focus {
 /* Display choices, top right: dark mode and dyslexia-friendly font.
    They need scripts, so they only show when scripts are running. */
 .prefs {
+    --pref-size: 2.75rem;          /* the buttons' height; smaller on phones */
     display: none;
     gap: 0.5rem;
 }
@@ -425,8 +426,8 @@ main:focus {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: var(--pref-size, 2.75rem);
+    height: var(--pref-size, 2.75rem);
     padding: 0;
     border: 1px solid var(--field);
     border-radius: 0;
@@ -461,6 +462,49 @@ main:focus {
 
 :root[data-theme='light'] .pref-button .icon-sun {
     display: block;
+}
+
+/* The theme button is a switch: a square knob that slides along a track,
+   right for dark mode (moon) and left for light mode (sun). The knob follows
+   the page's theme, so it is already in place before any script runs. */
+.pref-button.theme-switch {
+    position: relative;
+    width: calc(var(--pref-size, 2.75rem) * var(--switch-ratio, 1.75));
+}
+
+.theme-switch-knob {
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--pref-size, 2.75rem) - 0.5rem - 2px);
+    height: calc(var(--pref-size, 2.75rem) - 0.5rem - 2px);
+    background: var(--ink);
+    color: var(--paper);
+    /* The track is --switch-ratio times as wide as it is tall; the knob
+       travels the difference. */
+    transform: translateX(calc(var(--pref-size, 2.75rem) * (var(--switch-ratio, 1.75) - 1)));
+    transition: transform 0.2s ease;
+}
+
+:root[data-theme='light'] .theme-switch-knob {
+    transform: none;
+}
+
+.theme-switch .icon {
+    width: calc(var(--pref-size, 2.75rem) * 0.4);
+    height: calc(var(--pref-size, 2.75rem) * 0.4);
+    fill: currentColor;
+}
+
+/* On phones the track is a little shorter, so the name, Menu and both
+   buttons still share one row. */
+@media (max-width: 30rem) {
+    .pref-button.theme-switch {
+        --switch-ratio: 1.5;
+    }
 }
 
 /* The header's name stays hidden while the large name in the intro is on
@@ -611,9 +655,8 @@ main:focus {
         white-space: nowrap;
     }
 
-    .pref-button {
-        width: 2.5rem;
-        height: 2.5rem;
+    .prefs {
+        --pref-size: 2.5rem;
     }
 
     .js .nav-toggle {
@@ -659,6 +702,14 @@ main:focus {
     }
 }
 
+/* Phones: the dyslexia-friendly name a step smaller, so it keeps its row
+   with Menu and the display buttons. */
+@media (max-width: 30rem) {
+    :root[data-font='dyslexic'] .brand {
+        font-size: 0.875rem;
+    }
+}
+
 /* The smallest phones: a smaller name and buttons keep the header in the
    window. */
 @media (max-width: 23rem) {
@@ -670,9 +721,8 @@ main:focus {
         font-size: 1rem;
     }
 
-    .pref-button {
-        width: 2.25rem;
-        height: 2.25rem;
+    .prefs {
+        --pref-size: 2.25rem;
     }
 
     .js .nav-toggle {
@@ -2958,6 +3008,7 @@ a.result-title {
     .js.tabs-in-view .nav-toggle[aria-expanded='false'],
     .nav-list a,
     .icon,
+    .theme-switch-knob,
     .track-toggle,
     .track-toggle-icon .icon,
     .row-dock-inner,
@@ -3039,6 +3090,14 @@ a.result-title {
         background: none;
         border-bottom: 1px dotted GrayText;
         border-left: 1px dotted GrayText;
+    }
+
+    /* The theme switch's knob keeps its fill, so the side it sits on still
+       shows the mode. */
+    .theme-switch-knob {
+        forced-color-adjust: none;
+        background: ButtonText;
+        color: ButtonFace;
     }
 
     .filter[aria-pressed='true'],

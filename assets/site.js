@@ -783,7 +783,8 @@
 
         function drawTheme() {
             const dark = root.getAttribute('data-theme') !== 'light';
-            if (themeButton) themeButton.setAttribute('aria-pressed', dark ? 'true' : 'false');
+            // The theme button is a switch: on means dark mode.
+            if (themeButton) themeButton.setAttribute('aria-checked', dark ? 'true' : 'false');
             if (themeColor) themeColor.setAttribute('content', dark ? '#000000' : '#ffffff');
         }
         function drawFont() {
