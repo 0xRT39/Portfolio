@@ -1132,21 +1132,21 @@ main:focus {
 /* ---------- Sideways rows: Experience ----------
 
    The work and internship timelines run across nearly the full width of
-   the window and scroll sideways: with a trackpad or a swipe, Shift + mouse wheel, the arrow
-   buttons at each row's sides, the left and right arrow keys once the row has
+   the window and scroll sideways: with a trackpad or a swipe, Shift + mouse wheel, the click
+   areas with a chevron at each row's sides, the left and right arrow keys once the row has
    focus, or by tabbing through it. At rest the first role lines up with the
    section title. Each row stops a short margin from the window edges, where
    cut-off cards fade. Print keeps the ordinary top-to-bottom lists. */
 
 /* Row widths are measured against the section, which spans the window.
-   Its side padding holds the arrows: a bar each side, as wide as the
+   Its side padding holds the click areas, one each side, as wide as the
    padding. So on phones, tablets and small laptops the padding is a little
-   wider than the rest of the page's, to give the bars some width; the
+   wider than the rest of the page's, to give the areas some width; the
    title and the rows still line up. */
 .hscroll {
-    --bar-min: 2rem;               /* the bars' narrowest width */
-    --bar-inset: 0.25rem;          /* between a bar and the window edge */
-    --bar-gap: 0.5rem;             /* between a bar and the cards */
+    --bar-min: 2rem;               /* the side areas' narrowest width */
+    --bar-inset: 0.25rem;          /* between an area and the window edge */
+    --bar-gap: 0.5rem;             /* between an area and the cards */
     --branch: 1.75rem;             /* from a role's left edge to its text */
     --frame: max(var(--frame-edge), var(--bar-inset) + var(--bar-min) + var(--bar-gap));
     container-type: inline-size;
@@ -1159,11 +1159,11 @@ main:focus {
     }
 }
 
-/* Each row sits in a frame that also holds its two arrows. The row runs
-   between the bars, a small gap from each (--row-edge), and its cards come
+/* Each row sits in a frame that also holds its two side areas. The row
+   runs between them, a small gap from each (--row-edge), and its cards come
    to rest on the section's side padding (edge + pad). */
 .hscroll-frame {
-    --steps-top: 4.75rem;          /* the bars start below the timeline's line... */
+    --steps-top: 4.75rem;          /* the areas start below the timeline's line... */
     --steps-bottom: 1.5rem;        /* ...and stop above the scrollbar */
     --row-edge: calc(var(--frame) - var(--bar-gap));
     --row-pad: var(--bar-gap);
@@ -1171,12 +1171,13 @@ main:focus {
     position: relative;
 }
 
-/* The arrows are two tall bars filling the side padding, one each side of
-   the row, from the top of its cards to their end. While a long row is
-   being read each bar stays in view (sticky), never taller than the window
-   below the header, with its arrow in the middle. Like every square
-   control they take a heavier ink edge on hover and fill with ink when
-   pressed. */
+/* Each side of a row is a click area: the strip of side padding beside it,
+   from the top of its cards to their end, with a tall, thin chevron in the
+   middle. At rest nothing else shows: no edge, no fill. Hovered, the strip
+   takes a faint ink tint and the chevron darkens and leans the way the row
+   will move; pressed, the tint deepens. While a long row is being read
+   each strip stays in view (sticky), never taller than the window below
+   the header. */
 .hscroll-steps {
     position: absolute;
     inset: var(--steps-top) 0 var(--steps-bottom);
@@ -1189,6 +1190,8 @@ main:focus {
 }
 
 .hscroll-step {
+    --step-tint: color-mix(in srgb, var(--ink) 7%, var(--paper));
+    --step-press: color-mix(in srgb, var(--ink) 14%, var(--paper));
     position: sticky;
     top: calc(var(--header-h) + 0.75rem);
     display: inline-flex;
@@ -1199,56 +1202,69 @@ main:focus {
     max-height: calc(100vh - var(--header-h) - 1.5rem);
     max-height: calc(100svh - var(--header-h) - 1.5rem);
     padding: 0;
-    border: 1px solid var(--field);
+    border: 0;
     border-radius: 0;
-    background: var(--paper);
-    color: var(--ink);
+    background: transparent;
+    color: var(--graphite);
     font: inherit;
     cursor: pointer;
     pointer-events: auto;
-    transition: background-color 0.15s ease, color 0.15s ease, opacity 0.2s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
+/* The chevron is four times as tall as it is wide, so it reads as a way
+   sideways along the whole strip. Its line keeps the icons' 1.5px at any
+   size. */
 .hscroll-step .icon {
     width: 1.125rem;
-    height: 1.125rem;
+    height: 4.5rem;
+}
+
+.hscroll-step .icon path {
+    vector-effect: non-scaling-stroke;
 }
 
 @media (max-width: 56rem) {
     .hscroll-step .icon {
-        width: 1rem;
-        height: 1rem;
+        width: 0.875rem;
+        height: 3.5rem;
     }
 }
 
-/* The ring stays inside the window beside the left bar. */
+/* The ring stays inside the window beside the left strip. */
 .hscroll-step:focus-visible {
     outline-offset: 2px;
 }
 
-.hscroll-step:hover {
-    border-color: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--ink);
+/* Hover only where there is a pointer to hover with, so a tap leaves no
+   tint behind. */
+@media (hover: hover) {
+    .hscroll-step:hover:not([aria-disabled='true']) {
+        background: var(--step-tint);
+        color: var(--ink);
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hscroll-step:hover:not([aria-disabled='true']) > .icon-chevron-left {
+        transform: translateX(-3px);
+    }
+
+    .hscroll-step:hover:not([aria-disabled='true']) > .icon-chevron-right {
+        transform: translateX(3px);
+    }
 }
 
 .hscroll-step:active:not([aria-disabled='true']) {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--step-press);
+    color: var(--ink);
 }
 
-/* At either end, the arrow with nowhere to go fades away. With keyboard
-   focus it stays, dimmed, so the focus never disappears from sight. */
+/* At either end the chevron with nowhere to go stays where it is, faint,
+   and its strip stops answering the pointer. */
 .hscroll-step[aria-disabled='true'] {
-    border-color: var(--rule);
-    box-shadow: none;
-    color: var(--field);
+    color: color-mix(in srgb, var(--field) 45%, var(--paper));
     cursor: default;
-}
-
-.hscroll-step[aria-disabled='true']:not(:focus-visible) {
-    opacity: 0;
-    pointer-events: none;
 }
 
 /* The row itself scrolls sideways between the frame's edges. */
@@ -3101,9 +3117,18 @@ a.result-title {
         border-left: 1px dotted GrayText;
     }
 
-    /* The floating arrows keep an edge: forced colours drop their shadow. */
-    .hscroll-steps > .hscroll-step {
-        border: 1px solid ButtonText;
+    /* The rows' side areas stay bare: the chevron alone, in the button
+       colour, grey with nowhere to go, highlighted under the pointer. */
+    .hscroll-step {
+        color: ButtonText;
+    }
+
+    .hscroll-step[aria-disabled='true'] {
+        color: GrayText;
+    }
+
+    .hscroll-step:hover:not([aria-disabled='true']) {
+        color: Highlight;
     }
 
     /* The theme switch's knob keeps its fill, so the side it sits on still
