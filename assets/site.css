@@ -1173,11 +1173,11 @@ main:focus {
 
 /* Each side of a row is a click area: the strip of side padding beside it,
    from the top of its cards to their end, with a tall, thin chevron in the
-   middle. At rest nothing else shows: no edge, no fill. Hovered, the strip
-   takes a faint ink tint and the chevron darkens and leans the way the row
-   will move; pressed, the tint deepens. While a long row is being read
-   each strip stays in view (sticky), never taller than the window below
-   the header. */
+   middle. The strip itself never shows, not even under the pointer: only
+   the chevron answers. Hovered or pressed it turns ink and its line grows
+   heavier, as the square controls' edges do, and it leans the way the row
+   will move. While a long row is being read each strip stays in view
+   (sticky), never taller than the window below the header. */
 .hscroll-steps {
     position: absolute;
     inset: var(--steps-top) 0 var(--steps-bottom);
@@ -1190,8 +1190,6 @@ main:focus {
 }
 
 .hscroll-step {
-    --step-tint: color-mix(in srgb, var(--ink) 7%, var(--paper));
-    --step-press: color-mix(in srgb, var(--ink) 14%, var(--paper));
     position: sticky;
     top: calc(var(--header-h) + 0.75rem);
     display: inline-flex;
@@ -1209,7 +1207,7 @@ main:focus {
     font: inherit;
     cursor: pointer;
     pointer-events: auto;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: color 0.15s ease;
 }
 
 /* The chevron is four times as tall as it is wide, so it reads as a way
@@ -1218,6 +1216,7 @@ main:focus {
 .hscroll-step .icon {
     width: 1.125rem;
     height: 4.5rem;
+    transition: transform 0.15s ease, stroke-width 0.15s ease;
 }
 
 .hscroll-step .icon path {
@@ -1236,12 +1235,15 @@ main:focus {
     outline-offset: 2px;
 }
 
-/* Hover only where there is a pointer to hover with, so a tap leaves no
-   tint behind. */
+/* Hover only where there is a pointer to hover with, so a tap leaves
+   nothing behind. */
 @media (hover: hover) {
     .hscroll-step:hover:not([aria-disabled='true']) {
-        background: var(--step-tint);
         color: var(--ink);
+    }
+
+    .hscroll-step:hover:not([aria-disabled='true']) > .icon {
+        stroke-width: 2;
     }
 }
 
@@ -1256,8 +1258,11 @@ main:focus {
 }
 
 .hscroll-step:active:not([aria-disabled='true']) {
-    background: var(--step-press);
     color: var(--ink);
+}
+
+.hscroll-step:active:not([aria-disabled='true']) > .icon {
+    stroke-width: 2;
 }
 
 /* At either end the chevron with nowhere to go stays where it is, faint,
@@ -3036,6 +3041,7 @@ a.result-title {
     .track-toggle,
     .track-toggle-icon .icon,
     .hscroll-step,
+    .hscroll-step .icon,
     .chip-button,
     .skill-results::before,
     .skill-results-ghost::before {
