@@ -114,12 +114,11 @@
         right: 'M8.5 3.5 13 8l-4.5 4.5M12.5 8H3',
         down: 'M3.5 6 8 10.5 12.5 6',
         close: 'M4 4l8 8M12 4l-8 8',
-        // The sort orders, each beside a downward arrow: lines that shorten
-        // (newest first) or lengthen (oldest first), A over Z, Z over A.
-        'sort-newest': 'M1.5 4h7M1.5 8h5M1.5 12h3M12.5 2.5V13M9.5 10.5l3 3 3-3',
-        'sort-oldest': 'M1.5 4h3M1.5 8h5M1.5 12h7M12.5 2.5V13M9.5 10.5l3 3 3-3',
-        'sort-title': 'M1.5 7.5 4 1.5l2.5 6M2.5 5.5h3M1.5 9.5h5l-5 5h5M12.5 2.5V13M9.5 10.5l3 3 3-3',
-        'sort-title-desc': 'M1.5 1.5h5l-5 5h5M1.5 14.5 4 8.5l2.5 6M2.5 12.5h3M12.5 2.5V13M9.5 10.5l3 3 3-3'
+        // The sort icons: an arrow on the left (see sortIcon) beside lines
+        // that shorten, for the dates, or A over Z, for the titles.
+        'sort-arrow': 'M4 2.5V12M1.5 10.5 4 13l2.5-2.5',
+        'sort-date': 'M9 4h6M9 8h4.5M9 12h3',
+        'sort-title': 'M9.5 7.25 11.75 2 14 7.25M10.25 5.5h3M9.5 9.25H14l-4.5 5H14'
     };
     function icon(name) {
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -132,6 +131,18 @@
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         path.setAttribute('d', ICON_PATHS[name]);
         svg.append(path);
+        return svg;
+    }
+
+    // A sort toggle's icon: the lines or the letters stay as they are, and
+    // only the arrow turns (CSS), down for the usual order, up for its reverse.
+    function sortIcon(name) {
+        const svg = icon(name);
+        svg.lastChild.setAttribute('class', 'sort-glyph');
+        const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        arrow.setAttribute('class', 'sort-arrow');
+        arrow.setAttribute('d', ICON_PATHS['sort-arrow']);
+        svg.prepend(arrow);
         return svg;
     }
 
@@ -175,11 +186,11 @@
     const byTitle = (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base', numeric: true });
     const SORTS = {
         newest: {
-            label: 'Newest', spoken: 'newest first', icon: 'sort-newest',
+            label: 'Newest', spoken: 'newest first', icon: 'sort-date',
             compare: (a, b) => cmp(b.dates && b.dates.end, a.dates && a.dates.end) || cmp(b.dates && b.dates.start, a.dates && a.dates.start)
         },
         oldest: {
-            label: 'Oldest', spoken: 'oldest first', icon: 'sort-oldest',
+            label: 'Oldest', spoken: 'oldest first', icon: 'sort-date',
             compare: (a, b) => cmp(a.dates && a.dates.start, b.dates && b.dates.start) || cmp(a.dates && a.dates.end, b.dates && b.dates.end)
         },
         // Their names keep the visible "A–Z" and "Z–A" so speech input can say them (WCAG 2.5.3).
@@ -188,7 +199,7 @@
             compare: byTitle
         },
         'title-desc': {
-            label: 'Z–A', spoken: 'Z to A', more: ', reverse alphabetical', icon: 'sort-title-desc',
+            label: 'Z–A', spoken: 'Z to A', more: ', reverse alphabetical', icon: 'sort-title',
             compare: (a, b) => byTitle(b, a)
         }
     };
@@ -266,20 +277,22 @@
         const box = byId('projects-sort');
         if (!box || projects.length < 2) return;
         // A toggle shows the order it gives. Pressing the one in use flips it
-        // to its other order, and its icon turns over; pressing the other one
-        // switches to the order it shows.
-        const toggles = SORT_TOGGLES.map(orders => ({
-            orders,
-            shown: orders.includes(state.sort) ? state.sort : orders[0],
-            button: el('button', { type: 'button', class: 'sort-option' })
-        }));
+        // to its other order, and the arrow in its icon points the other
+        // way; pressing the other one switches to the order it shows. The
+        // other order's word sits unseen under this one, so the button keeps
+        // its width when it flips.
+        const toggles = SORT_TOGGLES.map(orders => {
+            const glyph = sortIcon(SORTS[orders[0]].icon);
+            const word = el('span');
+            const alt = el('span', { class: 'sort-word-alt', 'aria-hidden': 'true' });
+            const button = el('button', { type: 'button', class: 'sort-option' }, glyph, el('span', { class: 'sort-word' }, word, alt));
+            return { orders, shown: orders.includes(state.sort) ? state.sort : orders[0], button, glyph, word, alt };
+        });
 
-        function draw(toggle, flipped) {
+        function draw(toggle) {
             const sort = SORTS[toggle.shown];
             const other = SORTS[toggle.orders.find(key => key !== toggle.shown)];
             const inUse = toggle.shown === state.sort;
-            const glyph = icon(sort.icon);
-            if (flipped) glyph.classList.add('is-flipping');
             toggle.button.setAttribute('aria-pressed', inUse ? 'true' : 'false');
             // The name is the word plus, for A–Z and Z–A, a few words for
             // screen readers. (Given as a hidden span, they came out as
@@ -287,24 +300,20 @@
             toggle.button.setAttribute('aria-label', sort.label + (sort.more || ''));
             // The tooltip says what a press does.
             toggle.button.title = `Sort ${(inUse ? other : sort).spoken}`;
-            // The other order's word sits unseen under this one, so the
-            // button keeps its width when it flips.
-            fill(toggle.button, glyph,
-                el('span', { class: 'sort-word' },
-                    el('span', null, sort.label),
-                    el('span', { class: 'sort-word-alt', 'aria-hidden': 'true' }, other.label)));
+            toggle.glyph.classList.toggle('is-up', toggle.shown !== toggle.orders[0]);
+            toggle.word.textContent = sort.label;
+            toggle.alt.textContent = other.label;
         }
 
         for (const toggle of toggles) {
             toggle.button.addEventListener('click', () => {
-                const flipped = toggle.shown === state.sort;
-                if (flipped) toggle.shown = toggle.orders.find(key => key !== toggle.shown);
+                if (toggle.shown === state.sort) toggle.shown = toggle.orders.find(key => key !== toggle.shown);
                 state.sort = toggle.shown;
                 try { localStorage.setItem('projectSort', state.sort); } catch (error) { /* not kept: fine */ }
-                for (const each of toggles) draw(each, flipped && each === toggle);
+                for (const each of toggles) draw(each);
                 changed();
             });
-            draw(toggle, false);
+            draw(toggle);
         }
         box.append(el('span', { class: 'sort-options' }, ...toggles.map(toggle => toggle.button)));
         box.hidden = false;

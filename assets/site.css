@@ -1822,15 +1822,24 @@ main:focus {
     visibility: hidden;
 }
 
-/* Flipping a toggle to its other order turns its icon over. */
-.sort-option .icon.is-flipping {
-    animation: sort-flip 0.24s ease-out;
+/* The sort icons: an arrow beside lines, for the dates, or beside A over
+   Z, for the titles. Only the arrow changes, at once: down for a toggle's
+   usual order (newest first, A to Z), up for its reverse. (Turning it
+   round in motion swept it across the letters.) The letters are drawn a
+   little lighter so A and Z stay apart at this size, their sharp corners
+   cut short. */
+.sort-option .sort-arrow {
+    transform-box: fill-box;
+    transform-origin: center;
 }
 
-@keyframes sort-flip {
-    from {
-        transform: scaleY(-1);
-    }
+.sort-option .icon.is-up .sort-arrow {
+    transform: rotate(180deg);
+}
+
+.icon-sort-title .sort-glyph {
+    stroke-width: 1.25;
+    stroke-miterlimit: 1.5;
 }
 
 @media (pointer: coarse) {
@@ -3058,8 +3067,7 @@ a.result-title {
         transform: rotate(180deg);
     }
 
-    #internships-row:not([hidden]),
-    .sort-option .icon.is-flipping {
+    #internships-row:not([hidden]) {
         animation: none;
     }
 }
