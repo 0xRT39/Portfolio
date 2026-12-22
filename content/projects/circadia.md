@@ -12,11 +12,11 @@ skills: Competitive analysis | Personas | Low- and high-fidelity prototyping | R
 #   comfort 2.8 to 4.6). The research, the states, the logic, the hardware and the build come from the HF766 files.
 ---
 
-Many adults with ADHD have irregular body rhythms. Energy peaks and dips are hard to predict, and overstimulation often goes unnoticed until it has already turned into overwhelm. Circadia is a wristband that senses those changes and turns them into light and vibration the wearer can feel, early enough to do something about it. I worked on it with three classmates, focusing on the sensing logic and the Arduino code.
+Many adults with ADHD have irregular body rhythms. Energy peaks and dips are hard to predict, and overstimulation often goes unnoticed until it has already turned into overwhelm. Circadia is a wristband that senses those changes and turns them into light and vibration the wearer can feel, early enough to do something about it. I took it from research to a working prototype: the states, the sensing logic, the Arduino code and the band itself.
 
-| Role | When | Tools |
-| --- | --- | --- |
-| Interaction designer and prototype engineer | Sep–Dec 2025 | Arduino UNO R4, Grove sensors, C++, Bambu Studio, 3D modeling |
+| When | Tools |
+| --- | --- |
+| Sep–Dec 2025 | Arduino UNO R4, Grove sensors, C++, Bambu Studio, 3D modeling |
 
 ![The working Circadia prototype on a wooden table: a wristband with an LCD module showing the current state and heart rate.](assets/projects/circadia/working-prototype.webp)
 
@@ -32,17 +32,17 @@ That detail became a design rule. Circadia's job is self-awareness on the wearer
 
 ## The opportunity
 
-We benchmarked 7 products and reviewed 21 studies:
+I benchmarked 7 products and reviewed 21 studies:
 
 - **Oura and Empatica E4** measure the body in detail, but report back afterwards, on a screen.
 - **Apollo Neuro and Dodow** offer calming cues, but don't adapt them to what the wearer's body is doing in the moment.
 - **No product closed the loop:** sensing a change as it happens and responding through more than one sense.
 
-The research also showed that people with ADHD are often less aware of their own body signals. It showed that a cue felt through more than one sense gets noticed more reliably than a single one. That became our brief: make internal state external, without asking the wearer to watch a screen.
+The research also showed that people with ADHD are often less aware of their own body signals. It showed that a cue felt through more than one sense gets noticed more reliably than a single one. That became the brief: make internal state external, without asking the wearer to watch a screen.
 
 ## Three states, not a dashboard
 
-We designed three states. Each has its own light and vibration pattern, so the wearer can tell them apart without looking.
+I designed three states. Each has its own light and vibration pattern, so the wearer can tell them apart without looking.
 
 - **Focus** is the default. A soft, cool light and almost no vibration, so the wearer's attention stays on their work.
 - **Regulation** says "pause and check in". A warm, bright light and medium pulses every few seconds. It is meant to be clear but not alarming.
@@ -70,7 +70,7 @@ The code runs to more than 800 lines. Four sensors (ambient light, infrared skin
 - **2-of-3 voting.** A state only changes when at least two signals agree.
 - **A 2.5-second dwell.** A new state has to hold for 2.5 seconds before the band switches, so a door slam doesn't trigger an alert.
 
-To fit the course timeline we cut a 12-part, $120 build down to an MVP. The humidity and pressure sensor, the heat pad and the speaker were deferred to a later version. Shipping delays forced a second 3D model to fit replacement parts. We also moved the band from rigid PLA to flexible TPU.
+To fit the course timeline I cut a 12-part, $120 build down to an MVP. The humidity and pressure sensor, the heat pad and the speaker were deferred to a later version. Shipping delays forced a second 3D model to fit replacement parts. I also moved the band from rigid PLA to flexible TPU.
 
 ![Four renders of the housing as it evolved: an orange case with sensor windows, a black-and-gray case, a gray shell, and the final teal band.](assets/projects/circadia/housing-iterations.webp)
 
@@ -88,7 +88,7 @@ To fit the course timeline we cut a 12-part, $120 build down to an MVP. The humi
 
 ## What I learned
 
-For a device worn on the body, a false alarm costs more than a missed one. A band that buzzes for no reason trains its wearer to ignore it. The fallback rules and the dwell timer, which are invisible features, did more for trust than anything visible we designed.
+For a device worn on the body, a false alarm costs more than a missed one. A band that buzzes for no reason trains its wearer to ignore it. The fallback rules and the dwell timer, which are invisible features, did more for trust than anything visible I designed.
 
 ## References
 

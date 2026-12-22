@@ -18,11 +18,11 @@ skills: User research | UX research | Research planning (plans, screeners, moder
 
 Before a wheelchair user goes somewhere new, they need answers a map doesn't give. Is the entrance step-free? Is there an accessible restroom? Is that still true, and who checked? And the app that answers has to work for people who don't tap: some use a switch, some use their voice.
 
-Over ten weeks I designed and tested an app for finding accessible places and tracking wheelchair trips. I ran the project on my own, together with 12 wheelchair users: I recruited them through an accessible survey, ran a co-design session with each of them, and tested two versions with every person on their own phone and in their own way: touch, a switch or voice.
+Over ten weeks I designed and tested an app for finding accessible places and tracking wheelchair trips. I worked with 12 wheelchair users throughout: I recruited them through an accessible survey, ran a co-design session with each of them, and tested two versions with every person on their own phone and in their own way: touch, a switch or voice.
 
-| Role | When | Tools |
-| --- | --- | --- |
-| Solo researcher and product designer | Jan–Mar 2023 | Google Forms, Figma, Framer, Excel |
+| When | Tools |
+| --- | --- |
+| Jan–Mar 2023 | Google Forms, Figma, Framer, Excel |
 
 ![Three phone screens of the same home screen. Touch: four large tiles for finding a place, tracking a trip, step-free routes and community, above a weekly goal of 6.2 of 10 km. Switch: a bar at the top reads "Row 2 of 4, press to choose", and the second row of tiles has a black and yellow highlight. Voice: a sheet shows what was heard, "find cafes near me", above four example commands and their synonyms.](assets/projects/wheelchair-access-interface/three-ways-in.webp)
 

@@ -19,11 +19,11 @@ skills: Card sorting | Tree testing | System Usability Scale (SUS) | End-to-end 
 
 An independent restaurant runs on a patchwork: a billing machine at the counter, handwritten kitchen order tickets (KOTs), a notebook of regulars, and the manager's gut feel for how much dal to make tomorrow. Slick Manager puts all of it into one B2B web app with four modules: a point of sale (POS) for captains and cashiers, a kitchen display for KOTs, a customer relationship manager (CRM) for regulars, and an AI forecast that suggests how much to prep, so less food ends up in the bin.
 
-I was the only designer, from discovery to launch, working with three developers and the three restaurants that piloted it in Mumbai. Over ten months I defined the information architecture (IA) for 60+ screens with card sorting and tree testing, designed the four modules, and redesigned the forecast so managers could see why it suggested what it did, and change it.
+I took it from discovery to launch in ten months, with three pilot restaurants in Mumbai. I defined the information architecture (IA) for 60+ screens with card sorting and tree testing, designed and built the four modules, and redesigned the forecast so managers could see why it suggested what it did, and change it.
 
-| Role | When | Tools |
-| --- | --- | --- |
-| Product designer and researcher | Jul 2022–Apr 2023 | Optimal Workshop (OptimalSort, Treejack), Figma, FigJam |
+| When | Tools |
+| --- | --- |
+| Jul 2022–Apr 2023 | Optimal Workshop (OptimalSort, Treejack), Figma, FigJam |
 
 ![The Slick Manager home screen for a restaurant manager in a browser window, in warm orange and cream. A dark sidebar lists Home, Orders, Kitchen, Guests, Prep and waste, Menu, Stock and Reports. The page greets Meera and shows today's sales of 1,84,320 rupees, 214 covers with a ring for the 236 expected, a 14-minute average ticket time on a small clock and 3.1 kg of leftovers logged; live orders by table; kitchen load by station with one late ticket; tomorrow's prep plan with 290 covers expected and three dishes that need a look; stock running low; and regulars booked tonight.](assets/projects/slick-manager/manager-home.webp)
 
@@ -74,10 +74,10 @@ I ran a remote, unmoderated open card sort in OptimalSort with 15 managers, from
 
 The card sort gave the new structure its eight sections, and every one of the 64 screens has a place in it. Settings (outlets, team and roles, taxes and printers: 3 screens) moved into the account menu.
 
-![Before and after. Before: a taped-on note listing 14 menu items in the order they were built, from Dashboard, Billing, Tables and KOT through Items, Categories, Customers, Loyalty, Purchase, Stock, Vendors and Forecast to Reports and Settings, with handwritten notes asking whether Items is menu or stock and marking Forecast as unclear. A hand-drawn arrow leads to After: 8 sections named for the job, each with its screen count: Home 1, Orders (POS) 14, Kitchen (KOT) 6, Guests (CRM) 9, Prep and waste (forecast) 7, Menu 8, Stock 9 and Reports 7. Cashiers and captains start in Orders, chefs in Kitchen, managers on Home and owners in Reports.](assets/projects/slick-manager/ia-before-after.webp "columns 28 72")
+![Before and after. Before: a list of 14 menu items in the order they were built, from Dashboard, Billing, Tables and KOT through Items, Categories, Customers, Loyalty, Purchase, Stock, Vendors and Forecast to Reports and Settings. After: 8 sections named for the job, each with its screen count and main screens: Home 1, Orders (POS) 14, Kitchen (KOT) 6, Guests (CRM) 9, Prep and waste (forecast) 7, Menu 8, Stock 9 and Reports 7.](assets/projects/slick-manager/ia-before-after.webp "columns 26 74")
 
-- **Before:** 14 items, in build order. Every role saw every item.
-- **After:** 8 sections named for the job. Each role starts where its work is.
+- **Before:** 14 items, in build order, shown to every role. "Items" could mean menu or stock, and "Forecast" was unclear.
+- **After:** 8 sections, sorted by the job. Cashiers and captains start in Orders, chefs in Kitchen, managers on Home and owners in Reports.
 
 *The four modules became Orders, Kitchen, Guests and Prep & waste, with Menu, Stock and Reports shared by all of them.*
 
@@ -85,19 +85,19 @@ The card sort gave the new structure its eight sections, and every one of the 64
 
 Before anything was drawn, I tested both trees in Treejack with the same 15 managers, on 10 tasks, in counterbalanced order. Success rose from 41% to 87%, and directness, finding the place without backtracking, from 25% to 71%. The biggest jumps came on the two forecast tasks: finding last week's most-wasted dishes (3 managers to 13) and reviewing tomorrow's prep (5 to 15).
 
-![Dot plot of tree test results for 10 tasks, the number of 15 managers who found the right place with the old menu and with the new sections. Every task improved, for example voiding an item on a bill from 10 to 15, marking a dish sold out from 5 to 14, finding the most-wasted dishes from 3 to 13 and reviewing tomorrow's prep from 5 to 15; those two forecast tasks are highlighted, each up by 10. Across all 10 tasks, success rose from 41% to 87%.](assets/projects/slick-manager/tree-test-results.webp)
+![Dot plot of tree test results for 10 tasks, the number of 15 managers who found the right place with the old menu and with the new sections. Every task improved, for example voiding an item on a bill from 10 to 15, marking a dish sold out from 5 to 14, finding the most-wasted dishes from 3 to 13 and reviewing tomorrow's prep from 5 to 15; those two forecast tasks are highlighted. Across all 10 tasks, success rose from 41% to 87%.](assets/projects/slick-manager/tree-test-results.webp)
 
-*Each row is one task; dots show how many of the 15 managers found the right place in each tree.*
+*Each row is one task; dots show how many of the 15 managers found the right place in each tree. The two highlighted rows are the forecast tasks, each up by 10.*
 
 ## Designing the four modules
 
-I mapped each role's main flows in FigJam, then designed the modules in Figma with one set of components and variables, and handed them over in Dev Mode with every state specified, from empty tables to a failed print. The look came from the restaurants themselves: turmeric and saffron oranges on a cream ground, a soft serif for headings and numbers, a small drawing of each dish so captains can spot it at a glance, and kitchen tickets shaped like the paper slips cooks already knew, with a dark theme in the same colours.
+I mapped each role's main flows in FigJam, then designed the modules in Figma with one set of components and variables, and specified every state in Dev Mode before building it, from empty tables to a failed print. The look came from the restaurants themselves: turmeric and saffron oranges on a cream ground, a soft serif for headings and numbers, a small drawing of each dish so captains can spot it at a glance, and kitchen tickets shaped like the paper slips cooks already knew, with a dark theme in the same colours.
 
 ### Orders: a POS built for the rush
 
 The POS runs on a tablet. Dishes can be found by category, by name or by the short codes cashiers already know by heart. Each dish shows the vegetarian or non-vegetarian mark by shape as well as colour, and a dish the kitchen has run out of says so before anyone orders it. New items are marked until they're sent, and Send KOT routes each item to the right kitchen station. The POS keeps working offline and syncs when the connection comes back.
 
-![A tablet showing the POS for table 12. Tabs for dine-in, takeaway and delivery sit above a search box. A category list on the left has Mains selected; a grid of dishes shows a small drawing of each dish with its price, code and vegetarian or non-vegetarian mark, and malai kofta carries a sold-out-tonight stamp. The order panel on the right lists two paneer tikka already sent, and new dal makhani, butter chicken marked less spicy and garlic naan, a note of a guest's peanut allergy, a total of 2,625 rupees and a large Send KOT button for 3 new items.](assets/projects/slick-manager/pos.webp)
+![The POS screen for table 12. Tabs for dine-in, takeaway and delivery sit above a search box. A category list on the left has Mains selected; a grid of dishes shows a small drawing of each dish with its price, code and vegetarian or non-vegetarian mark, and malai kofta carries a sold-out-tonight stamp. The order panel on the right lists two paneer tikka already sent, and new dal makhani, butter chicken marked less spicy and garlic naan, a note of a guest's peanut allergy, a total of 2,625 rupees and a large Send KOT button for 3 new items.](assets/projects/slick-manager/pos.webp)
 
 *Codes, categories and search lead to the same dishes; new items stay marked until the KOT goes to the kitchen.*
 
@@ -164,11 +164,11 @@ A forecast is weakest exactly when managers notice it most: a new dish, a day of
 
 ### Acceptance rose from 55% to 83%
 
-We ran v3 for eight weeks in the same three restaurants. Managers accepted 83% of 2,296 dish suggestions, against 55% for v1. Acceptance climbed through the first four weeks as managers watched the track record build, then held at about 86%. Leftover food weighed at closing fell from 7.4 kg to 5.8 kg a day per restaurant, about a fifth less.
+I ran v3 for eight weeks in the same three restaurants. Managers accepted 83% of 2,296 dish suggestions, against 55% for v1. Acceptance climbed through the first four weeks, then held at about 86%. Leftover food weighed at closing fell from 7.4 kg to 5.8 kg a day per restaurant, about a fifth less.
 
-![Line chart of the share of dish suggestions accepted each week. v1, over 4 weeks from 14 November to 5 December 2022: between 53% and 57%, an average of 55%. After the redesign in December and January, v3 over 8 weeks from 30 January to 20 March 2023: rising from 71% to 85% in four weeks, where a handwritten note says the track record builds, and holding around 86%, an average of 83%.](assets/projects/slick-manager/forecast-acceptance.webp)
+![Line chart of the share of dish suggestions accepted each week. v1, over 4 weeks from 14 November to 5 December 2022: between 53% and 57%, an average of 55%. After the redesign in December and January, v3 over 8 weeks from 30 January to 20 March 2023: rising from 71% to 85% in four weeks and holding around 86%, an average of 83%.](assets/projects/slick-manager/forecast-acceptance.webp)
 
-*Accepted means the manager kept the suggestion or changed it by 15% or less.*
+*The track record builds over the first four weeks of v3, and acceptance rises with it. Accepted means the manager kept the suggestion or changed it by 15% or less.*
 
 ## Results
 

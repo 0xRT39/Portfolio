@@ -12,11 +12,11 @@ skills: User research | UX research | Usability testing (moderated and unmoderat
 #   Paint difficulty 4/5 to 2/5, SUS 54 to 79). The protocol, session and three findings come from the HF750 files.
 ---
 
-The ROG Ally X is a gaming handheld that runs full Windows 11. That raises a question its marketing doesn't answer: can it replace a laptop when there is no mouse, keyboard or monitor to plug in? I designed and ran this study on my own, from the research questions and a 17-page protocol through moderation, analysis and a findings deck.
+The ROG Ally X is a gaming handheld that runs full Windows 11. That raises a question its marketing doesn't answer: can it replace a laptop when there is no mouse, keyboard or monitor to plug in? I designed and ran this study, from the research questions and a 17-page protocol through moderation, analysis and a findings deck.
 
-| Role | When | Tools |
-| --- | --- | --- |
-| Sole researcher | Feb–Apr 2025 | Screen, video and audio capture, Figma |
+| When | Tools |
+| --- | --- |
+| Feb–Apr 2025 | Screen, video and audio capture, Figma |
 
 ## One 30-minute session, run from a full device reset
 

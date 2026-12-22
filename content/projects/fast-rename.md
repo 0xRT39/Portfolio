@@ -12,11 +12,11 @@ skills: Heuristic evaluation | Expert review | Personas | Journey mapping | User
 #   and the modeled 3-4 week turnaround. Everything else comes from the HF710 files.
 ---
 
-Changing your name after marriage in Massachusetts means three separate journeys: the Social Security Administration, the RMV for a REAL ID license, and the State Department for a passport. Each has its own forms, its own rules about what counts as an original document, and its own in-person visit. Over one semester I worked on this problem with two teams of four. The first team audited the process as it stands. The second turned that audit into a concierge service.
+Changing your name after marriage in Massachusetts means three separate journeys: the Social Security Administration, the RMV for a REAL ID license, and the State Department for a passport. Each has its own forms, its own rules about what counts as an original document, and its own in-person visit. Over one semester I worked on this problem in two halves. First I audited the process as it stands. Then I turned that audit into a concierge service.
 
-| Role | When | Tools |
-| --- | --- | --- |
-| Strategy designer, then sprint decider and prototype-plan lead | Sep–Dec 2025 | FigJam, Figma, Trello, Slack |
+| When | Tools |
+| --- | --- |
+| Sep–Dec 2025 | FigJam, Figma, Trello, Slack |
 
 ![Future-state experience map for Fast Rename: eight columns from Discover to Aftercare, with rows of sticky notes for user actions, system actions, touchpoints, feelings, pain points, opportunities, error paths, success metrics and tier differences.](assets/projects/fast-rename/experience-map.webp)
 
@@ -34,9 +34,9 @@ That framing explains the project's pivot. Screen heuristics judge one website a
 
 ## The problem
 
-I started with screen-level heuristics and quickly saw they missed the point. The worst failures happened between agencies, not on any one website. So we switched to Morville's UX Honeycomb, which scores a whole experience on seven qualities: useful, usable, desirable, findable, accessible, credible and valuable. I took the passport leg of the audit.
+I started with screen-level heuristics and quickly saw they missed the point. The worst failures happened between agencies, not on any one website. So I switched to Morville's UX Honeycomb, which scores a whole experience on seven qualities: useful, usable, desirable, findable, accessible, credible and valuable.
 
-What we found:
+What I found:
 
 - **The full process took 6–8 months and cost $230 or more.** Phone appointment lines could mean waits of up to 3 hours.
 - The SSA asked for the same information more than once. The RMV sent people back and forth between its website and email confirmations. The passport forms had names made of easily confused letters and numbers.
@@ -48,7 +48,7 @@ What we found:
 
 ## Reframing the service
 
-Our main insight was that the person, not the government, carries the coordination work. Three separate applications and three separate visits could become one intake and one identity check, with the service handling all three agencies.
+The main insight was that the person, not the government, carries the coordination work. Three separate applications and three separate visits could become one intake and one identity check, with the service handling all three agencies.
 
 ![Two diagrams side by side. Before: three parallel rows (SSN, passport, driver's license), each with its own application and in-person visit. After: one application and one in-person verification that branch out to all three.](assets/projects/fast-rename/before-after-service-model.webp)
 
@@ -57,7 +57,7 @@ Our main insight was that the person, not the government, carries the coordinati
 
 *Three parallel journeys become one intake that branches to all three agencies.*
 
-In the second half of the semester the brief changed. We now had a retail partner with national reach and existing identity services. We designed three tiers around one persona: Kira, 27, who needs her name changed before a work trip and a contract signing six weeks away.
+In the second half of the semester the brief changed. The service now had a retail partner with national reach and existing identity services. I designed three tiers around one persona: Kira, 27, who needs her name changed before a work trip and a contract signing six weeks away.
 
 - **Fast, $299:** Social Security and a MA REAL ID license, with one visit to the store.
 - **Faster, $429:** adds the passport, with a 7-day turnaround.
@@ -67,13 +67,13 @@ In the second half of the semester the brief changed. We now had a retail partne
 
 The experience map runs through eight stages: discover, choose a tier, prepare documents, verify identity, visit or submit, processing, receive documents, aftercare. Each stage records what the user does, what the system does and the touchpoints involved. It also records feelings, pain points, the error path and how to recover from it, and the success metric for that stage.
 
-We wrote more than 30 requirements. They included WCAG 2.0 AA and Section 508, support for non-Latin and hyphenated names, people who had been married before, and people living outside the US.
+I wrote more than 30 requirements. They included WCAG 2.0 AA and Section 508, support for non-Latin and hyphenated names, people who had been married before, and people living outside the US.
 
 ![High-fidelity tier-selection screen showing the three plans side by side with prices and what each includes.](assets/projects/fast-rename/tier-selection-prototype.webp)
 
 *Tier selection in the high-fidelity prototype. The service recommends a tier from the documents the person needs.*
 
-I led the prototype plan, which has four levels. Each level has a rule for when to stop iterating and a sign-off gate for five stakeholder groups.
+I wrote the prototype plan, which has four levels. Each level has a rule for when to stop iterating and a sign-off gate for five stakeholder groups.
 
 1. Paper sketches to check the core flow.
 2. Clickable wireframes to check the steps, labels and information architecture.
@@ -94,7 +94,7 @@ The target was to cut end-to-end time by 50%.
 
 ## What I learned
 
-The pivot from screen heuristics to the Honeycomb was the most useful decision in the project. It moved our attention from screens to the hand-offs between agencies, which is where people actually lose time. Halfway through we also changed teams and the pricing model. Agreeing early on two weekly check-ins and one shared FigJam board meant we spent the change rebuilding the service, not our ways of working.
+The pivot from screen heuristics to the Honeycomb was the most useful decision in the project. It moved my attention from screens to the hand-offs between agencies, which is where people actually lose time. Halfway through, the brief and the pricing model changed too. Keeping the whole project on one FigJam board meant I could spend the change rebuilding the service, not my way of working.
 
 ## References
 

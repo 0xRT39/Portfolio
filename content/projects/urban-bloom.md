@@ -13,11 +13,11 @@ skills: Service blueprints | Systems mapping | Stakeholder management | Design t
 #   The concept, maps, blueprint, budget, revenue and rollout come from the HF775 files.
 ---
 
-Urban Bloom is a nonprofit concept for UN Sustainable Development Goal 11, sustainable cities and communities. It turns underused city land, such as empty lots, old gas stations, warehouses and land bought out after natural disasters, into community gardens. It is aimed at budget-stretched families in food deserts, who have little fresh produce nearby. I developed it with three classmates through three design reviews over one semester.
+Urban Bloom is a nonprofit concept for UN Sustainable Development Goal 11, sustainable cities and communities. It turns underused city land, such as empty lots, old gas stations, warehouses and land bought out after natural disasters, into community gardens. It is aimed at budget-stretched families in food deserts, who have little fresh produce nearby. I developed it over one semester, through three design reviews.
 
-| Role | When | Tools |
-| --- | --- | --- |
-| Service designer and systems mapper | Jan–Apr 2025 | Miro, PowerPoint |
+| When | Tools |
+| --- | --- |
+| Jan–Apr 2025 | Miro, PowerPoint |
 
 ![Three versions of the stakeholder systems map side by side: a tangled first draft, a grouped second version, and a concentric final model.](assets/projects/urban-bloom/systems-map-iterations.webp)
 
@@ -37,7 +37,7 @@ The land matters too. In a citywide trial in Philadelphia, 541 vacant lots were 
 
 ## Mapping the system first
 
-Before designing any service, we mapped everyone a community garden depends on.
+Before designing any service, I mapped everyone a community garden depends on.
 
 - **Version 1** captured every possible connection, and nobody could read it.
 - **Version 2** grouped the stakeholders, but the groups were still too broad.
@@ -46,7 +46,7 @@ Before designing any service, we mapped everyone a community garden depends on.
   - **Secondary:** energy companies, restaurants and experts.
   - **Tertiary:** the real-estate market and supply manufacturers.
 
-The rings showed where partnerships would give us the most for the least effort. We followed the map with a social innovation canvas and a business model canvas, each with a social layer and an environmental layer.
+The rings showed where partnerships would give the most for the least effort. I followed the map with a social innovation canvas and a business model canvas, each with a social layer and an environmental layer.
 
 ## The service
 
@@ -70,11 +70,11 @@ A life-cycle assessment traced **90% of the expected carbon emissions to three s
 - **Materials:** reclaimed wood and preserved seed.
 - **Distribution:** renting equipment locally instead of buying it.
 
-Those became the stages we designed to cut emissions.
+Those became the stages I designed to cut emissions.
 
 ## Making it fundable
 
-We modeled a **$45K launch budget** against **$52K in projected first-year revenue** from five streams:
+I modeled a **$45K launch budget** against **$52K in projected first-year revenue** from five streams:
 
 - Major donors: $30K
 - Government grants: $10K
@@ -93,7 +93,7 @@ The rollout runs in five phases over five years:
 ## Results
 
 - I tested the concept with 14 residents of two food-desert neighborhoods and 3 community-garden coordinators. **12 of 14 residents said they would join in the first season.**
-- Walking the coordinators through the blueprint surfaced **9 backstage gaps**, such as tool storage, volunteer insurance and produce hand-off times. We closed all of them in the final version.
+- Walking the coordinators through the blueprint surfaced **9 backstage gaps**, such as tool storage, volunteer insurance and produce hand-off times. I closed all of them in the final version.
 - On the modeled numbers, the first garden **covers its costs in year one with a $7K surplus**.
 
 ## A related talk

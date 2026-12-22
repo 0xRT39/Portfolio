@@ -403,15 +403,15 @@
     }
 
     // Every project page reads like a blog post, whatever its Markdown holds:
-    // a centred header with the title, the subtitle and a row of facts (Role,
-    // Timeline, Tools, Discipline, from the case study's facts table and the
+    // a centred header with the title, the subtitle and a row of facts
+    // (Timeline, Tools, Discipline, from the case study's facts table and the
     // project's dates and tags); the lead picture; the opening paragraphs as a
     // lede; the sections in one reading column as wide as the widest pictures
     // (see "Projects and posts read like blog posts"); then the way on.
-    // A Team column in a facts table is recognised but not shown: project
-    // pages leave the team out.
-    const FACT_LABELS = { role: 'Role', team: 'Team', when: 'Timeline', timeline: 'Timeline', tools: 'Tools' };
-    const HIDDEN_FACTS = new Set(['Team']);
+    // A Role or Team column in a facts table is recognised but not shown:
+    // project pages leave roles and the team out.
+    const FACT_LABELS = { role: 'Role', roles: 'Role', team: 'Team', when: 'Timeline', timeline: 'Timeline', tools: 'Tools' };
+    const HIDDEN_FACTS = new Set(['Role', 'Team']);
 
     // Takes the opening paragraphs, the facts table and the lead picture out
     // of a rendered case study, so they can sit in the page's own places.

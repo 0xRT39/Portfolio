@@ -12,11 +12,11 @@ skills: Usability testing (moderated and unmoderated) | Think-aloud testing | Se
 #   The literature, the design, the 3-person test, the 14 issues and the 12 fixes come from the HF760 files.
 ---
 
-Missed follow-up appointments delay diagnoses, let conditions get worse and leave slots empty that other patients need. Our team of three designed SmartSlot, a scheduling system that uses AI to spot which follow-ups are at risk. It then gives schedulers, physicians and patients the right tools to keep each one on the calendar. I led the user research.
+Missed follow-up appointments delay diagnoses, let conditions get worse and leave slots empty that other patients need. I designed SmartSlot, a scheduling system that uses AI to spot which follow-ups are at risk. It then gives schedulers, physicians and patients the right tools to keep each one on the calendar.
 
-| Role | When | Tools |
-| --- | --- | --- |
-| Research lead and designer | Feb–May 2025 | Figma, Zoom, spreadsheet coding |
+| When | Tools |
+| --- | --- |
+| Feb–May 2025 | Figma, Zoom, spreadsheet coding |
 
 ![SmartSlot scheduler dashboard: totals for appointments, scheduled, no-shows and cancellations, patient statistics charts, and a scheduled-appointments table with status and actions.](assets/projects/smartslot/scheduler-dashboard.webp)
 
@@ -32,7 +32,7 @@ That shaped SmartSlot's central rule: the AI recommends and a person decides. Sc
 
 ## Grounding the design in evidence
 
-We reviewed 27 peer-reviewed sources. They showed why follow-ups fail:
+I reviewed 27 peer-reviewed sources. They showed why follow-ups fail:
 
 - **Forgetting** accounts for about 27% of missed appointments.
 - **Transport problems** account for about 21%.
@@ -51,7 +51,7 @@ The literature also showed that any single fix (reminders, rides or overbooking)
 
 ## Designing for trust
 
-An AI that double-books patients affects people's care, so we built safeguards into the design:
+An AI that double-books patients affects people's care, so I built safeguards into the design:
 
 - **Staff approve every AI suggestion** before it takes effect. The AI recommends; a person decides.
 - **Same-day care guarantees.** If a double-booked slot overflows, the second patient is still seen that day.
@@ -79,7 +79,7 @@ I planned and moderated think-aloud tests covering three roles: a scheduler, a p
 
 ## Fixing it
 
-We delivered 12 before-and-after fixes, including:
+I delivered 12 before-and-after fixes, including:
 
 - an AI suggestion pop-up
 - patient queues ordered by urgency

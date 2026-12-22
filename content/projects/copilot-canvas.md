@@ -22,9 +22,9 @@ skills: User research | UX research | User interviews | Contextual inquiry | Aff
 
 Analysts have started asking AI assistants for numbers: write the SQL, run it, sum it up in a sentence. Getting an answer is easy. Knowing whether to trust it is the hard part. Copilot Canvas is my prototype of an AI assistant for data analysts, which I designed and coded in Next.js and TypeScript. It lets analysts follow how each answer was made, see what it assumed, and fix a wrong assumption without starting over. Over four months I researched where trust breaks, built the interface against a REST API, and tested it in three moderated rounds and an unmoderated Maze study.
 
-| Role | When | Tools |
-| --- | --- | --- |
-| Designer and front-end developer | Mar–Jun 2026 | Figma, VS Code, Next.js, TypeScript, Dovetail, Maze |
+| When | Tools |
+| --- | --- |
+| Mar–Jun 2026 | Figma, VS Code, Next.js, TypeScript, Dovetail, Maze |
 
 ![The Copilot Canvas interface: a sidebar with the data source, a thread where the assistant answers which region lost the most repeat customers, and a canvas with a bar chart and the SQL behind it. Five numbered markers point to the streamed steps, a citation, the "Check 1 assumption" cue, the editable assumptions and the source on the canvas.](assets/projects/copilot-canvas/assistant-overview.webp)
 
@@ -197,21 +197,21 @@ I ran three rounds of remote, think-aloud sessions, each about 60 minutes with 4
 
 Version 1, April, 4 analysts.
 
-- **What we saw:** analysts read "87% confident" as accuracy (3 of 4). Citations sat at the end as footnotes, and no one opened one (4 of 4). Fixing an assumption meant editing SQL, so two analysts gave up.
+- **What I saw:** analysts read "87% confident" as accuracy (3 of 4). Citations sat at the end as footnotes, and no one opened one (4 of 4). Fixing an assumption meant editing SQL, so two analysts gave up.
 - **What changed:** levels instead of a percentage, citation chips inside the answer, and assumption chips you can edit.
 
 ### Round 2: 19 of 24
 
 Version 2, May, 4 analysts.
 
-- **What we saw:** "Medium confidence" didn't say what to check (2 of 4). Text jumped as citations loaded, and people lost their place (3 of 4). Stop was hidden in the composer.
+- **What I saw:** "Medium confidence" didn't say what to check (2 of 4). Text jumped as citations loaded, and people lost their place (3 of 4). Stop was hidden in the composer.
 - **What changed:** "Check 1 assumption", with a link to it; space held for the chips while the answer streams; Stop inside the answer, plus Esc.
 
 ### Round 3: 23 of 24
 
 Version 3, late May, 4 analysts.
 
-- **What we saw:** all 4 found and fixed the fiscal-quarter mistake. One analyst missed test orders counted in a total. Analysts asked to keep both answers after a re-run.
+- **What I saw:** all 4 found and fixed the fiscal-quarter mistake. One analyst missed test orders counted in a total. Analysts asked to keep both answers after a re-run.
 - **What changed:** excluded rows counted in every citation, and "Keep both" after a re-run. The design was then ready for the Maze study.
 
 ## Results: an unmoderated Maze study

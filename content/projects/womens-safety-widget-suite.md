@@ -18,11 +18,11 @@ skills: User research | UX research | Research planning (plans, screeners, moder
 
 Most of the women I spoke to already had a safety routine. They shared their live location, called someone and stayed on the line, or walked home with a friend. What let them down was the phone: in the moment, finding the right app and the right screen took too long. Women's Safety Widgets is my answer, a set of Android home-screen widgets that switch on when she leaves a safe space and put help one tap away.
 
-I ran the project on my own over one semester, from the first interview to the last timed trial: 20 contextual inquiries, four personas, the widgets and their set-up flow, and a test of the SOS flow under simulated stress.
+I ran the project over one semester, from the first interview to the last timed trial: 20 contextual inquiries, four personas, the widgets and their set-up flow, and a test of the SOS flow under simulated stress.
 
-| Role | When | Tools |
-| --- | --- | --- |
-| Solo researcher and product designer | Jul–Dec 2022 | Google Forms, Miro, FigJam, Figma, Excel |
+| When | Tools |
+| --- | --- |
+| Jul–Dec 2022 | Google Forms, Miro, FigJam, Figma, Excel |
 
 ![Three phone screens. A home screen where a large red SOS widget sits above four smaller widgets: Alert, Quick Capture, Check-in and Fake Call. A red countdown screen showing 3 above a Cancel button. An SOS sent screen confirming that three friends were told, 112 is being called and her live location is being shared.](assets/projects/womens-safety-widget-suite/sos-widget-screens.webp)
 
