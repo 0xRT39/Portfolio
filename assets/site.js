@@ -440,10 +440,9 @@
             next = next.nextElementSibling;
         }
         if (next && isPicture(next)) {
-            const caption = next.nextElementSibling && isCaption(next.nextElementSibling) ? next.nextElementSibling : null;
-            if (caption) caption.classList.add('caption');
-            lead = [next, caption].filter(Boolean);
-            lead.forEach(node => node.remove());
+            const { notes, caption } = wordsUnder(next);
+            lead = [next, notes, caption];
+            lead.forEach(node => { if (node) node.remove(); });
             if (leadTitle) leadTitle.remove();
         }
         return { intro, facts, lead, leadTitle };
@@ -527,7 +526,7 @@
         // The lead picture (or a post's cover picture, named in its
         // frontmatter) opens the article, wider than the text.
         if (lead) {
-            const figure = makeFigure(lead[0], lead[1] || null);
+            const figure = makeFigure(...lead);
             figure.classList.add('is-lead');
             if (leadTitle) {
                 leadTitle.classList.add('lead-title');
@@ -1687,7 +1686,8 @@
     //
     // The text runs in one centred reading column, with the pictures between
     // the paragraphs. Each picture and the italic line under it become a
-    // figure and its caption. Landscape pictures with pixels to spare, strips
+    // figure and its caption; a list between the two becomes subtitles, one
+    // under each screen in the picture. Landscape pictures with pixels to spare, strips
     // of screens and wide tables run wider than the text (.is-wide); other
     // pictures keep to the text's width. Pictures that follow one another sit
     // side by side in a row, all the same height. A long article gets a list
@@ -1708,6 +1708,47 @@
             && node.textContent.trim() === node.firstElementChild.textContent.trim();
     }
 
+    // The words that belong to a picture, written right under it: a list with
+    // a line for each screen in it (its subtitles), then the italic caption.
+    // A list only counts when a caption follows it, so an ordinary list after
+    // a picture stays in the text.
+    function wordsUnder(picture) {
+        const first = picture.nextElementSibling;
+        const second = first && first.nextElementSibling;
+        if (first && isCaption(first)) return { notes: null, caption: first };
+        if (first && first.matches('ol, ul') && second && isCaption(second)) return { notes: first, caption: second };
+        return { notes: null, caption: null };
+    }
+
+    // A picture's subtitles: one under each screen, lined up with it, as real
+    // text instead of words drawn into the picture. Numbered lists keep their
+    // numbers (they match markers in the picture, or the screens from left to
+    // right). The screens share the width evenly unless the picture's title in
+    // the Markdown says otherwise: "columns 1 1.4" sets their shares, and "-"
+    // leaves a column empty (scripts/build.js turns it into data-columns).
+    function makeNotes(list, columns) {
+        const items = [...list.children];
+        const shares = columns ? columns.split(' ') : items.map(() => '1');
+        const notes = el(list.matches('ol') ? 'ol' : 'ul', { class: 'shot-notes' });
+        // Two halves of about the same width stay side by side on a phone.
+        const widths = shares.map(Number);
+        if (items.length === 2 && Math.min(...widths) / Math.max(...widths) > 0.55) notes.classList.add('is-pair');
+        notes.style.setProperty('--cols', shares.map(share => `minmax(0, ${share === '-' ? 1 : share}fr)`).join(' '));
+        notes.style.setProperty('--from', String(shares.findIndex(share => share !== '-') + 1));
+        for (const item of items) {
+            // "**Name:** what to notice". The name goes on a line of its own;
+            // its colon is still there for screen readers.
+            const words = el('div', null, ...item.childNodes);
+            const name = words.firstElementChild;
+            if (name && name.matches('strong') && name.textContent.trim().endsWith(':')) {
+                name.textContent = name.textContent.trim().slice(0, -1);
+                name.append(hiddenText(': '));
+            }
+            notes.append(el('li', null, words));
+        }
+        return el('div', { class: 'shot-notes-box' }, notes);
+    }
+
     // Width over height, from the size written into the page (so it is known
     // before the picture has loaded).
     function aspectOf(image) {
@@ -1716,9 +1757,10 @@
         return w && h ? w / h : 1.5;
     }
 
-    // A picture (a paragraph holding one image) and its caption, as a figure.
-    // The originals are left where they are, for the caller to remove.
-    function makeFigure(picture, caption) {
+    // A picture (a paragraph holding one image), its subtitles and its
+    // caption, as a figure. The originals are left where they are, for the
+    // caller to remove.
+    function makeFigure(picture, notes, caption) {
         const image = picture.querySelector('img');
         const figure = el('figure', { class: 'post-figure' }, image);
         const aspect = aspectOf(image);
@@ -1728,6 +1770,7 @@
         if (pixels) figure.style.setProperty('--w', String(pixels));
         if (aspect > STRIP_RATIO) figure.classList.add('is-strip');
         if (aspect > STRIP_RATIO || (aspect >= WIDE_RATIO && pixels >= WIDE_PIXELS)) figure.classList.add('is-wide');
+        if (notes) figure.append(makeNotes(notes, image.dataset.columns));
         if (caption) {
             // The caption's words without the italic wrapper: the whole caption
             // is set in italics.
@@ -1741,13 +1784,13 @@
         const nodes = [...body.children];
         for (let i = 0; i < nodes.length; i += 1) {
             if (!isPicture(nodes[i])) continue;
-            // The run of pictures starting here, each with its caption.
+            // The run of pictures starting here, each with its own words.
             const run = [];
             let j = i;
             while (j < nodes.length && isPicture(nodes[j])) {
-                const caption = nodes[j + 1] && isCaption(nodes[j + 1]) ? nodes[j + 1] : null;
-                run.push([nodes[j], caption]);
-                j += caption ? 2 : 1;
+                const { notes, caption } = wordsUnder(nodes[j]);
+                run.push([nodes[j], notes, caption]);
+                j += 1 + (notes ? 1 : 0) + (caption ? 1 : 0);
             }
             const anchor = nodes[i];
             // Strips stand alone; the pictures between them sit in rows.
@@ -1764,8 +1807,8 @@
                 }
                 row = [];
             };
-            for (const [picture, caption] of run) {
-                const figure = makeFigure(picture, caption);
+            for (const parts of run) {
+                const figure = makeFigure(...parts);
                 if (figure.classList.contains('is-strip')) {
                     placeRow();
                     anchor.before(figure);
@@ -1774,9 +1817,8 @@
                 }
             }
             placeRow();
-            for (const [picture, caption] of run) {
-                picture.remove();
-                if (caption) caption.remove();
+            for (const parts of run) {
+                for (const node of parts) if (node) node.remove();
             }
             i = j - 1;
         }

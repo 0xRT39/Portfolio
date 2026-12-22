@@ -26,7 +26,11 @@ I ran the project on my own over one semester, from the first interview to the l
 
 ![Three phone screens. A home screen where a large red SOS widget sits above four smaller widgets: Alert, Quick Capture, Check-in and Fake Call. A red countdown screen showing 3 above a Cancel button. An SOS sent screen confirming that three friends were told, 112 is being called and her live location is being shared.](assets/projects/womens-safety-widget-suite/sos-widget-screens.webp)
 
-*SOS from the home screen: one tap, three seconds to cancel, then her friends hear and 112 is called.*
+1. **SOS on the home screen:** The widgets switch on when she leaves a safe space. SOS is the largest target.
+2. **Three seconds to cancel:** The countdown vibrates and says who will be told and what happens next.
+3. **Help on the way:** Friends get her message and live location, and 112 hears her recorded message first.
+
+*The SOS flow, from the home screen to help on the way.*
 
 ## The problem
 
@@ -131,11 +135,27 @@ The insights pointed one way: make the help women already use faster, quieter an
 
 ### SOS: from 5 taps to 1
 
-In my first prototype, in October 2022, SOS lived inside the app: open the app, open the SOS tab, choose Alert, confirm contacts, then Send. That's five taps, each needing a look at the screen. The widget puts SOS on the home screen as the largest target, within reach of one thumb. Insight 2 shaped the safety net. Every SOS starts a three-second countdown with strong vibration and a full-width Cancel button, and nothing is sent if she cancels. These are small microinteractions with a big job: the vibration tells her that a press in her pocket has started something, and the countdown says who will be told.
+In my first prototype, in October 2022, SOS lived inside the app. It took five taps, each needing a look at the screen.
 
-![Before and after. Before: five wireframe screens in a row, from the home screen through the app home, SOS options and contacts to a confirm screen, each with the target to tap outlined in red; mean task time 10.4 seconds, with 9 errors in 24 trials. After: three screens, a home screen with a large SOS widget, a red countdown showing 3 and an SOS sent screen; mean task time 3.9 seconds, 62% less, with 1 error in 24 trials.](assets/projects/womens-safety-widget-suite/sos-before-after.webp)
+![Five wireframe screens in a row, each with the target to tap outlined in red: the home screen, the app home, the SOS options, the contacts and a confirm screen.](assets/projects/womens-safety-widget-suite/sos-before.webp)
 
-*Five taps inside the app became one tap on the home screen. The times come from the stress test below.*
+1. Open the app
+2. Open the SOS tab
+3. Choose Alert
+4. Confirm contacts
+5. Send
+
+*Before: SOS inside the app. Mean task time 10.4 s, with 9 errors in 24 trials.*
+
+The widget version, from November, puts SOS on the home screen as the largest target, within reach of one thumb. Insight 2 shaped the safety net. Every SOS starts a three-second countdown with strong vibration and a full-width Cancel button, and nothing is sent if she cancels. These are small microinteractions with a big job: the vibration tells her that a press in her pocket has started something, and the countdown says who will be told.
+
+![Three wireframe screens in a row: a home screen with a large SOS widget, a red countdown showing 3 above a Cancel button, and an SOS sent screen.](assets/projects/womens-safety-widget-suite/sos-after.webp "columns - 1 1 1 -")
+
+- Tap SOS once
+- Three seconds to cancel
+- Friends told, 112 called
+
+*After: the SOS widget, one tap on the home screen. Mean task time 3.9 s, 62% less, with 1 error in 24 trials. Both times come from the stress test below.*
 
 ### The rest of the set
 
@@ -143,7 +163,12 @@ The other widgets answer the quieter needs from the research: proof she can send
 
 ![Four phone screens. Quick Capture: a camera view of a vehicle's number plate, with a sheet confirming that the photo, her location and a message went to three friends. Check-in: home by 10:40 pm, with buttons to add 15 or 30 minutes. Safe spaces: a map with circles around home and college, and the days on which the widgets switch on after 7 pm. Who hears what: Friends and Family groups and, for each widget, who it tells.](assets/projects/womens-safety-widget-suite/more-widgets.webp)
 
-*Quick Capture, Check-in, safe spaces and contact groups. Family hears only if she adds them.*
+1. **Quick Capture:** One tap sends a photo of the vehicle with her location.
+2. **Check-in:** Friends hear only if she isn't home by the time she set.
+3. **Safe spaces:** The widgets switch on when she leaves these places, and after 7 pm.
+4. **Who hears what:** She picks who each widget tells. Family is never added without her.
+
+*Two of the other widgets, and two screens from the set-up flow.*
 
 ### Guidelines I designed to
 

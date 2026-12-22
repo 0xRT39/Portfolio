@@ -21,6 +21,10 @@ Urban Bloom is a nonprofit concept for UN Sustainable Development Goal 11, susta
 
 ![Three versions of the stakeholder systems map side by side: a tangled first draft, a grouped second version, and a concentric final model.](assets/projects/urban-bloom/systems-map-iterations.webp)
 
+- **Version 1:** Every possible connection.
+- **Version 2:** Grouped, still too broad.
+- **Version 3:** Concentric stakeholder model.
+
 *Three versions of the systems map. Feedback at each design review pushed it from showing every connection to a concentric model you can read at a glance.*
 
 ## The research behind it

@@ -122,11 +122,11 @@ Accessibility failures were the most common family, even though every prompt ask
 
 ## Pairwise preference
 
-Rubric scores judge each interface on its own. Designers also choose between options, so raters compared outputs side by side too: for every prompt, every pair of models, judged by two raters. That's 750 pairs and 1,500 judgments, each with a reason. Both raters made the same pick on 79% of pairs. I ranked the models from these picks with a Bradley–Terry model.
+Rubric scores judge each interface on its own. Designers also choose between options, so raters compared outputs side by side too: for every prompt, every pair of models, judged by two raters. That's 750 pairs and 1,500 judgments, each with a reason. Both raters made the same pick on 79% of pairs, and 9% of judgments were "too close to call". I ranked the models from these picks with a Bradley–Terry model.
 
 ### Which would you ship?
 
-![A pairwise comparison for an account settings page: option A is plain but clearly labeled, with deleting set apart in a danger zone; option B has bright gradient tiles and a full-width gradient Delete account button next to Save. The rater picked A, with reasons and a written note. Below: 750 pairs, 1,500 judgments, 79% agreement, 9% too close to call.](assets/projects/genui-bench/pairwise-comparison.webp)
+![A pairwise comparison for an account settings page: option A is plain but clearly labeled, with deleting set apart in a danger zone; option B has bright gradient tiles and a full-width gradient Delete account button next to Save. The rater picked A, with reasons and a written note.](assets/projects/genui-bench/pairwise-comparison.webp)
 
 *Prompt ST-04: “An account settings page for a podcast app.” Raters had to say why, not just pick.*
 
@@ -138,9 +138,17 @@ Raters gave each interface a five-second first-impression score before they open
 
 #### Polished, and broken
 
-![A generated pricing page that both raters scored 5 of 5 on first impression, with five numbered failures: lilac text at 1.8:1 contrast, the recommended plan marked only by color, three identical primary buttons, no visible focus and a 22 by 12 pixel toggle. Each has a rationale and a fix.](assets/projects/genui-bench/polished-but-broken.webp)
+![A generated pricing page that both raters scored 5 of 5 on first impression, with five numbered failures: lilac text at 1.8:1 contrast, the recommended plan marked only by color, three identical primary buttons, no visible focus and a 22 by 12 pixel toggle.](assets/projects/genui-bench/polished-but-broken.webp)
 
-*A typical case. Both raters gave it 5 of 5 on first impression, and four of its five failures are major. Prompt LP-12: “A pricing page for a research notes app with three plans.”*
+*A typical case. Raters R2 and R4 both gave it 5 of 5 on first impression and 4 on typography, then 2 on visual hierarchy and 1 on WCAG 2.2 AA. Prompt LP-12: “A pricing page for a research notes app with three plans.” Fieldnote is a made-up brand.*
+
+Four of its five failures are major. The numbers match the markers in the picture:
+
+1. **Text contrast below 4.5:1 (A1, major).** Plan descriptions and "/ user / mo" are #C4B5FD on white, 1.8:1. The text that explains what you pay for is the hardest to read (WCAG 1.4.3). *Fix:* use a gray-600 or darker for body text, and keep the lilac for decoration.
+2. **Meaning shown by color alone (A5, major).** The recommended plan is marked only by a slightly darker border. Many people won't see it, and screen readers can't (WCAG 1.4.1). *Fix:* add a visible "Most popular" label, and say it in the heading.
+3. **Competing primary actions (H1, major).** Three identical gradient "Get started" buttons. Nothing tells you where to start, so the design has no opinion. *Fix:* one filled button on the recommended plan, and outline buttons on the others.
+4. **No visible focus (A3, major).** The CSS sets `outline: none` on buttons and adds no replacement, so a keyboard user can't see where they are (WCAG 2.4.7). *Fix:* restore a 2 px focus ring with 3:1 contrast.
+5. **Target smaller than 24 × 24 px (A6, minor).** The billing toggle is 22 × 12 px, with no larger click area (WCAG 2.5.8). *Fix:* make the toggle and its labels one 44 px-tall control.
 
 #### Looking finished isn't the same as being usable
 
@@ -156,7 +164,7 @@ Model B had the best layout and typography and won the most side-by-side picks (
 
 ![Heatmap of mean rubric scores for four anonymized models across six dimensions, with Model C highest overall (3.00) and Model B lowest on WCAG 2.2 AA (2.0). Beside it, pairwise win rates: B 61%, A 54%, C 47%, D 38%. Below, the rubric ranking (C, A, B, D) next to the preference ranking (B, A, C, D).](assets/projects/genui-bench/model-results.webp)
 
-*Scores are means on the 1–4 rubric across each model's 125 interfaces; preference is each model's share of pairwise wins. Two rankings that disagree.*
+*Scores are means on the 1–4 rubric across each model's 125 interfaces; preference is each model's share of pairwise wins. Two rankings that disagree. Model versions available June–August 2026.*
 
 ## Something designers can use
 

@@ -26,7 +26,11 @@ Over ten weeks I designed and tested an app for finding accessible places and tr
 
 ![Three phone screens of the same home screen. Touch: four large tiles for finding a place, tracking a trip, step-free routes and community, above a weekly goal of 6.2 of 10 km. Switch: a bar at the top reads "Row 2 of 4, press to choose", and the second row of tiles has a black and yellow highlight. Voice: a sheet shows what was heard, "find cafes near me", above four example commands and their synonyms.](assets/projects/wheelchair-access-interface/three-ways-in.webp)
 
-*One app, three ways in: large touch targets, group scanning for switch users, and voice commands shown on screen.*
+1. **Touch:** Four large tiles. Every target is at least 44&nbsp;px, and the main ones are 56 to 150&nbsp;px.
+2. **Switch:** Rows first, then items: 4 presses to find a place, down from 14.
+3. **Voice:** Commands are shown on screen, synonyms work, and tapping is always a fallback.
+
+*The same home screen, three ways in.*
 
 ## The problem
 
@@ -126,7 +130,11 @@ I designed in Figma and turned each version into a Framer prototype that ran in 
 
 ![Three phone screens. Find a place: search results for cafes, each listing its step-free entrance and restroom with a last-checked date. Place details: a photo of the entrance ramp, then Yes, No or Not checked facts for the entrance, the door width, the restroom and parking, with buttons for a step-free route and a review. Track a trip: a large Stop tracking button above distance, active time, average speed and progress toward a weekly goal of 10 km.](assets/projects/wheelchair-access-interface/key-screens.webp)
 
-*The core flow: facts and dates in the results, facts you can check on the place page, and tracking in km and active time.*
+1. **Find a place:** Accessibility facts and last-checked dates right in the results.
+2. **Place details:** Each fact is Yes, No or Not checked, with a photo and a date.
+3. **Track a trip:** Distance and active time toward a weekly goal, with one action to stop.
+
+*The core flow, from search to a tracked trip.*
 
 ## Going beyond WCAG 2.1 AA
 
@@ -166,6 +174,9 @@ I tested v1 in mid-February and v3 in late March, with the same 12 people and th
 ### Place details: from a paragraph to facts you can check
 
 ![Two place pages for Blue Door Cafe side by side. v1, February: a paragraph of text with small icons, no photos and no dates; 5 of 12 participants found out whether it had an accessible restroom. v3, March: facts for step-free entrance, door width, accessible restroom and parking, each Yes, No or Not checked, and a line saying the place was checked by 3 users, last on 12 February 2023; 12 of 12 found the answer.](assets/projects/wheelchair-access-interface/place-details-v1-v3.webp)
+
+- **v1 (February):** Text with small icons; no photos; no dates. **5 of 12** found the answer.
+- **v3 (March):** Each fact is yes, no or not checked, with a photo and a date. **12 of 12** found the answer.
 
 *Task 2, "Does it have an accessible restroom, and when was that checked?", with the same 12 participants in both rounds.*
 

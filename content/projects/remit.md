@@ -25,7 +25,12 @@ An international student needs a US bank account in their first week: for the re
 
 ![Four phone screens from the redesigned Remit sign-up: a checklist of what you need, a guided passport scan, a choice of where you'll live, and a status screen that shows each check with a time estimate.](assets/projects/remit/onboarding-screens.webp)
 
-*The redesigned flow: say what's needed up front, read the passport instead of asking for an SSN, accept a school address, and always show what happens next.*
+1. **Say what's needed:** SSN and a US phone are optional, and labeled that way.
+2. **Read the passport:** The scan fills in the details, so there's less to type.
+3. **Honest address options:** A school address works until you have your own.
+4. **Always show what's next:** Every check has a time estimate and a promise to notify.
+
+*Four screens from the redesigned sign-up.*
 
 ## The problem
 
@@ -145,17 +150,38 @@ I set four principles from the research:
 
 The new flow replaces 9 steps with 7. The SSN question disappears from the critical path. The passport scan fills in the name, date of birth and nationality, so students type less and make fewer mismatches. Address gets three honest options, including "use my school's address for now". And a status screen replaces the silent wait.
 
-![Before-and-after flow diagram. Before: 9 steps starting with SSN and a US-only address, ending in a silent wait. After: 7 steps starting with a checklist and a passport scan, offering a school address, and ending with a status screen that has time estimates.](assets/projects/remit/flow-before-after.webp)
+![Flow diagram of 9 steps: SSN and date of birth, name and email, US phone verified by text, US home address with no P.O. box, employment and income, upload ID, selfie, review, and "Under review". Six steps carry a blocker: no SSN 58%, no US phone 29%, no US address 44%, I-20 rejected 37%, selfie failed 18%, no update 33%.](assets/projects/remit/flow-before.webp)
 
-*Before and after: the SSN leaves the critical path and the silent wait becomes a status screen.*
+*Before: the common pattern across the sign-up flows I reviewed. The percentages are the share of surveyed students who hit that blocker (n = 203).*
+
+![Flow diagram of 7 steps: what you'll need, scan passport, check your name, add your I-20, address and phone, selfie, and review and send, then a status screen with time estimates. Notes under the steps say what makes each one easier, such as a school address or a PDF of the I-20.](assets/projects/remit/flow-after.webp)
+
+*After: Remit. Employment and income moved to after account opening, where they're only needed for overdrafts.*
 
 ### Wireframes to high fidelity
 
-I sketched the identity steps as grayscale wireframes in Figma, then tested them in two moderated rounds with 6 students each. Round 1 showed that people misread "family name" and "given name", and that a single "Upload document" button left them unsure which document to use. Round 2 confirmed the fixes: names shown in passport order with a "My name has one part" option, and separate, labeled capture steps for the passport and the I-20.
+I sketched the identity steps as grayscale wireframes in Figma, then tested them in two moderated rounds with 6 students each. Round 1 found the three problems below, and the fixes went into the high-fidelity screens. Round 2 confirmed them: there were no name swaps or wrong documents, and 1 of 6 students needed a selfie retry.
 
-![Wireframes to high fidelity for the passport and name steps: three grayscale wireframes annotated with Round 1 findings, next to the final high-fidelity screens.](assets/projects/remit/wireframes-to-high-fidelity.webp)
+![The name step, twice. The wireframe has three empty fields: given name, family name and middle name. The finished screen, Check your name, shows the surname Sharma and the given names Ananya as read from the passport, with a switch for "My name has only one part".](assets/projects/remit/wireframe-to-screen-name.webp)
 
-*Each annotation is a Round 1 finding and the change it led to. In Round 2 there were no name swaps or wrong documents, and 1 of 6 students needed a selfie retry.*
+- **Wireframe**
+- **High fidelity**
+
+*4 of 6 students swapped their family and given names. Now the names are pre-filled from the passport, in passport order, with a one-part-name option.*
+
+![The document step, twice. The wireframe has one box, Upload document. The finished screen, Add your I-20, offers to upload the PDF or take a photo of page 1, and shows a file matched to the passport.](assets/projects/remit/wireframe-to-screen-i20.webp)
+
+- **Wireframe**
+- **High fidelity**
+
+*5 of 6 weren't sure which document to upload. Now the passport and the I-20 are separate, named steps, with PDF upload.*
+
+![The selfie step, twice. The wireframe has an empty oval and a Take photo button. The finished screen, Take a quick selfie, adds two tips under the oval: bright spot, and glasses off if you can.](assets/projects/remit/wireframe-to-screen-selfie.webp)
+
+- **Wireframe**
+- **High fidelity**
+
+*3 of 6 failed the selfie in dim light. Now light and glasses tips show before the camera opens.*
 
 ## A UX writing pass
 
@@ -178,7 +204,7 @@ I designed mobile-first, because most students applied on their phones, often on
 
 ![The same identity step on a phone and in a desktop browser. The desktop version uses two columns, a progress list on the left, and drag-and-drop upload for the I-20 PDF. Beneath them are swatches of the Figma variables for color, type and spacing.](assets/projects/remit/responsive-web.webp)
 
-*One component set, two layouts. Figma variables keep color, type and spacing in step across platforms.*
+*One component set, two layouts. The color variables are one collection, checked for WCAG 2.2 AA contrast. The type and spacing variables have two modes, so the same names switch values by platform.*
 
 ## Testing it: an A/B test
 

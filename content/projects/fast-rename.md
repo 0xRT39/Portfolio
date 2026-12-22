@@ -52,7 +52,10 @@ Our main insight was that the person, not the government, carries the coordinati
 
 ![Two diagrams side by side. Before: three parallel rows (SSN, passport, driver's license), each with its own application and in-person visit. After: one application and one in-person verification that branch out to all three.](assets/projects/fast-rename/before-after-service-model.webp)
 
-*Before and after: three parallel journeys become one intake that branches to all three agencies.*
+- **Before**
+- **After**
+
+*Three parallel journeys become one intake that branches to all three agencies.*
 
 In the second half of the semester the brief changed. We now had a retail partner with national reach and existing identity services. We designed three tiers around one persona: Kira, 27, who needs her name changed before a work trip and a contract signing six weeks away.
 

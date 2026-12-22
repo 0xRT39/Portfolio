@@ -21,7 +21,10 @@ RedCross.org serves blood donors, money donors, volunteers, people taking a cour
 
 ## Top-level navigation, before and after the card sort
 
-![Before and after: the original five top-level menu items (plus Get Help, out of scope) next to the proposed nine task-based categories, with three label fixes listed underneath.](assets/projects/red-cross-ia/ia-before-after.webp)
+![Before and after: the original five top-level menu items (plus Get Help, out of scope) next to the proposed nine task-based categories: Donating Blood, Donations, Mission & Impact, Certifications, Get Involved, Host a Blood Drive, Marketing & Finance, Who We Serve and Water Safety.](assets/projects/red-cross-ia/ia-before-after.webp "columns 38 62")
+
+- **Original:** redcross.org
+- **Proposed:** 9 task-based categories
 
 *Five menu items organized around the institution became nine categories organized around what visitors want to do.*
 
@@ -77,7 +80,11 @@ That's why this project used two methods built on visitors' language rather than
 1. Does the new structure make navigation more efficient?
 2. Do the renamed labels raise success and reduce lostness?
 
-**The new structure.** It has nine task-based top-level categories. Acronyms are spelled out, and training is split into community classes and professional certifications.
+**The new structure.** It has nine task-based top-level categories. Training is split into community classes and professional certifications, and three labels that only insiders understood were reworded:
+
+- ALS/PALS became "Advanced Life Support / Pediatric Advanced Life Support".
+- AEDs became "Automatic external defibrillator (AED)".
+- Military Families became "Service in the Armed Forces".
 
 **The test.** 51 participants each saw one structure: the original (n = 24) or the new one (n = 27). Both groups did the same eight tasks, including finding support for a military family, checking whether you can give blood today, a nurse looking for advanced life support training, and donating a vehicle.
 

@@ -28,7 +28,13 @@ Analysts have started asking AI assistants for numbers: write the SQL, run it, s
 
 ![The Copilot Canvas interface: a sidebar with the data source, a thread where the assistant answers which region lost the most repeat customers, and a canvas with a bar chart and the SQL behind it. Five numbered markers point to the streamed steps, a citation, the "Check 1 assumption" cue, the editable assumptions and the source on the canvas.](assets/projects/copilot-canvas/assistant-overview.webp)
 
-*One answer in Copilot Canvas: steps you can follow, numbers that cite their query, a confidence cue with a reason, and assumptions you can edit.*
+1. **Steps you can follow:** The answer streams step by step, and you can stop it at any point.
+2. **Every number cites a query:** Each figure links to the query and rows that produced it.
+3. **Confidence with a reason:** It says what to check, not a score.
+4. **Assumptions you can edit:** Change one and run it again; the thread stays.
+5. **Canvas:** The chart and its source sit side by side. Nothing lands here unless you add it.
+
+*One answer in Copilot Canvas. The numbers match the markers in the picture.*
 
 ## The problem
 
@@ -94,23 +100,52 @@ The goal was calibrated trust: help analysts accept right answers quickly and ca
 
 A long answer that appears all at once is too late to stop. Copilot Canvas streams the answer as a series of typed events: reading the schema, writing the query, running it, writing the answer. The interface shows real progress, not a spinner. You can stop at any point with the Stop button in the answer or with Esc, and anything already finished is kept.
 
-Streaming text is hard for screen readers, so the live region announces each step and the finished answer, instead of every word. I checked this with VoiceOver and NVDA. Space for the confidence cue and the chips is held while the text streams, so the words never move under the reader's eyes.
+Streaming text is hard for screen readers, so the live region announces each step and the finished answer, instead of every word. With reduced motion turned on, the typing effect switches off and the answer appears a sentence at a time. I checked this with VoiceOver and NVDA. Space for the confidence cue and the chips is held while the text streams, so the words never move under the reader's eyes.
 
-![Five states of one answer, from 0.0 to 4.1 seconds: reading the schema, writing the query, running it with a progress bar, writing the answer with placeholders held for chips, and done. Below them, the TypeScript StreamEvent type and four accessibility notes.](assets/projects/copilot-canvas/streaming-states.webp)
+![Five states of one answer, from 0.0 to 4.1 seconds: reading the schema, writing the query, running it with a progress bar, writing the answer with placeholders held for chips, and done.](assets/projects/copilot-canvas/streaming-states.webp)
 
-*One answer, five states. The same event type drives the server and the interface.*
+1. **Reading the schema:** 0.0 s
+2. **Writing the query:** 0.6 s
+3. **Running it:** 1.4 s
+4. **Writing the answer:** 2.6 s
+5. **Done:** 4.1 s
+
+*One answer, five states.*
+
+One event type drives all of it, shared by the server and the browser:
+
+```ts
+type StreamEvent =
+  | { type: 'step'; id: string; label: string; status: 'running' | 'done' }
+  | { type: 'sql'; queryId: string; delta: string }
+  | { type: 'result'; queryId: string; rowCount: number; excluded: number; ms: number }
+  | { type: 'text'; delta: string }
+  | { type: 'citation'; n: number; queryId: string; columns: string[] }
+  | { type: 'assumption'; id: string; label: string; value: string; editable: boolean }
+  | { type: 'confidence'; level: 'verified' | 'check' | 'ask'; reasons: string[] }
+  | { type: 'error'; code: ErrorCode; recoverable: boolean; kept: string[] }
+  | { type: 'done' };
+```
 
 ## Confidence that gives a reason
 
-The confidence cue changed more than anything else across the three moderated rounds. Version 1 showed a percentage ("87% confident"). Three of four analysts read that as "the number is 87% accurate", and nobody could say what to check. Version 2 used levels; "Medium" was clearer but still didn't say what to do. Version 3 names what to check, such as "Check 1 assumption", and links straight to it.
-
-The level comes from checks the app can verify. Did the query run? Did every column match the schema? Did the assistant have to interpret a term or leave rows out? A language model's sense of how sure it is isn't reliable enough to show as a number. When a term could mean two things, the assistant asks before it runs anything.
+The confidence cue changed more than anything else across the three moderated rounds. It went from a percentage, to levels, to a cue that names what to check and links straight to it.
 
 ### From a score to a reason
 
-![Three versions of the confidence cue: a percentage in Round 1, levels in Round 2, and "Check 1 assumption" with a reason in Round 3, each with what we saw and what changed. Below, the three levels in version 3: Verified, Check N assumptions, and Ask first.](assets/projects/copilot-canvas/confidence-iterations.webp)
+![Three versions of the confidence cue: a percentage in Round 1, levels in Round 2, and "Check 1 assumption" with a reason in Round 3: "Last quarter" was read as calendar Q4, but your fiscal Q4 is November to January, with a Change it link.](assets/projects/copilot-canvas/confidence-iterations.webp)
 
-*By Round 3, all four analysts found and fixed the planted fiscal-quarter mistake.*
+1. **Round 1, a percentage:** 3 of 4 read "87%" as "the number is 87% accurate". None could say what to check, so they checked everything or nothing. I dropped the number and used levels.
+2. **Round 2, levels:** Clearer, but "Medium" didn't say what to do. 2 of 4 ignored it and missed the planted date-range mistake. So the cue now says what to check, and links to it.
+3. **Round 3, a reason you can act on:** 4 of 4 found and fixed the fiscal-quarter mistake. Analysts called it "a colleague flagging something", not a score. This version went into the Maze study.
+
+*The same answer with each version of the cue.*
+
+The level comes from checks the app can verify, because a language model's own sense of how sure it is isn't reliable enough to show as a number:
+
+- **Verified:** the query ran, every column matched the schema, and nothing had to be interpreted.
+- **Check N assumptions:** it ran, but it had to interpret a term (a date range, a definition) or leave rows out. Each one is listed and editable.
+- **Ask first:** a term could mean two things, or the data may not hold the answer. It asks a question instead of guessing.
 
 ## Correct it, don't start over
 
@@ -120,6 +155,10 @@ The analyst stays in control. Nothing reaches the canvas or a report until they 
 
 ![Three steps: an open editor on the "Last quarter" assumption with fiscal Q4 selected, a SQL diff where only the date lines change, and the updated answer marked Verified, with what changed and a choice to replace the chart or keep both.](assets/projects/copilot-canvas/editable-assumptions.webp)
 
+1. **Fix the assumption**
+2. **See exactly what changes**
+3. **Re-run, compare, then decide**
+
 *In Round 1, fixing an assumption meant rewriting the prompt or the SQL. Now every assumption is a control, and the earlier answer is never lost.*
 
 ## When something goes wrong, keep the work
@@ -127,6 +166,11 @@ The analyst stays in control. Nothing reaches the canvas or a report until they 
 In the research, analysts rarely lost trust over a single mistake. They lost it when a failure threw away their work or left them no way forward. Every error state follows the same rules: say what happened in plain words, keep everything that worked, offer the most likely fix as the first button, and never blame the person.
 
 ![Four error states: a failed query that offers to use customers.region, an ambiguous request that asks which "active customers" is meant, a dropped connection that keeps the finished query and offers to resume, and a request to change data that the read-only assistant turns into a draft for review.](assets/projects/copilot-canvas/error-recovery.webp)
+
+1. **The query failed:** Say what broke, and offer the fix.
+2. **The request is ambiguous:** Ask, don't guess (G10).
+3. **The connection dropped:** Keep what finished, resume the rest.
+4. **It's outside what it can do:** Be clear about limits (G1).
 
 *Four failures, one pattern: explain, keep the work, offer the next step.*
 
@@ -136,7 +180,7 @@ I built the prototype in Next.js and TypeScript instead of Figma alone, because 
 
 - The **REST API** is a set of Next.js route handlers. Asking a question streams typed events back. Re-running sends the edited assumptions, and each citation fetches its SQL, rows and timing.
 - The **model call** returns structured output: the plan, the SQL, the assumptions, and answer text that marks each figure with the query it came from. Writing and testing that prompt was most of the prompt engineering.
-- The **query runner** checks the SQL against the schema, then runs it on a read-only copy of a made-up dataset: Larkhill Outdoor, a fictional outdoor-gear retailer with about 400,000 orders.
+- The **query runner** checks the SQL against the schema, then runs it on a read-only copy of a dataset I generated for this project: Larkhill Outdoor, a made-up outdoor-gear retailer with 6 tables and about 400,000 orders over 3 years.
 - **Replay mode** for testing plays back scripted event streams at realistic speed. Every participant saw the same answers, including the planted mistakes.
 
 ### How the prototype works
@@ -172,7 +216,7 @@ Version 3, late May, 4 analysts.
 
 ## Results: an unmoderated Maze study
 
-To measure the final design against a common pattern, I deployed two versions and tested them in Maze with 60 analysts, 30 per version. The baseline was a plain chat: the answer as text, with the SQL behind a "Show query" toggle. Both used the same 6 tasks and the same replayed answers. Maze tracks paths by page address and the prototype is a single page, so each task ended with a question asking for the number, which I scored against the answer key.
+To measure the final design against a common pattern, I deployed two versions and tested them in Maze with 60 analysts, 30 per version. The baseline was a plain chat: the answer as text, with the SQL behind a "Show query" toggle. Both used the same 6 tasks and the same replayed answers. Maze tracks paths by page address and the prototype is a single page, so each task ended with a question asking for the number, which I scored against the answer key. Each session ended with the System Usability Scale.
 
 ### More right answers, and more caught mistakes
 

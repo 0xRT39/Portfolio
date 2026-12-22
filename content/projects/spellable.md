@@ -66,6 +66,9 @@ We presented the onboarding finding as "first-time onboarding needs a clearer ha
 
 ![Two phone screens: the Spellable confirmation email, and the Spellable web app in the phone's browser that its Confirm my account link opens.](assets/projects/spellable/confirmation-to-web-app.webp)
 
+- **Confirmation email**
+- **Web app experience**
+
 *The confirmation email's link opened the web app, not the app people had just downloaded.*
 
 The counts behind the sign-up problem:

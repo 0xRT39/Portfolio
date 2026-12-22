@@ -46,6 +46,10 @@ Recipe steps, applied in order to the inverted picture:
            so it turns the same near-black as the others. {rgb, except:
            [shapes]}.
 
+A recipe can also state the page's colour, for a picture whose shadows cover
+so much of the page that it can't be measured: "page": {"angle": 160,
+"stops": [[0, "#E6F5F0"], [1, "#FFFFFF"]]}, as in a CSS linear-gradient.
+
 Where a kept shape meets inverted pixels, each edge pixel is re-blended
 from the two sides (its share of each is read from the original), so no
 light or dark fringe is left round it.
@@ -351,6 +355,17 @@ class Picture:
             self._page = np.clip(terms(xx, yy) @ coef, 0, 255).astype(np.float32)
         return self._page
 
+    def set_page(self, spec):
+        """The page colour as the recipe states it, drawn as CSS draws
+        linear-gradient(angle, stops)."""
+        a = np.deg2rad(spec['angle'])
+        dx, dy = np.sin(a), -np.cos(a)
+        yy, xx = np.mgrid[0:self.h, 0:self.w].astype(np.float32) + 0.5
+        t = ((xx - self.w / 2) * dx + (yy - self.h / 2) * dy) / (abs(self.w * dx) + abs(self.h * dy)) + 0.5
+        at = [stop for stop, _ in spec['stops']]
+        rgb = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for _, c in spec['stops']], np.float32)
+        self._page = np.stack([np.interp(t, at, rgb[:, i]) for i in range(3)], -1).astype(np.float32)
+
     def _shadow(self, near, obj, band):
         """A drop shadow darkens whatever is under it. Measure how much on the
         plain page pixels (against the page colour without shadows), spread
@@ -447,6 +462,8 @@ def main():
         src = os.path.join(PICTURES, name)
         dst = src[:-len('.webp')] + '.dark.webp'
         pic = Picture(src)
+        if 'page' in recipe:
+            pic.set_page(recipe['page'])
         pic.run(recipe['steps'])
         pic.save(dst, recipe.get('quality', 90))
         print(f'{name} -> {os.path.basename(dst)} ({os.path.getsize(dst) // 1024} KB)')

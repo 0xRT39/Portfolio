@@ -63,9 +63,19 @@ I ran a reaction-time study with 8 players, 4 veterans and 4 newcomers. It cover
 
 **Result:** median reaction time fell from **250 to 200 ms** and missed cues from **20% to 8%**. Mix-ups between parry and dodge fell from **11% to 3%**.
 
-![Four close-ups of the warning rings. The default PARRY and DODGE rings blend into the scene, and the redesigned rings have a crisp dark outline.](assets/projects/applied-cognition-research-series/combat-cues-before-after.webp)
+![Two close-ups of the light-blue PARRY ring over a dark forest scene. The default ring blends into the scene, and the redesigned ring has a crisp dark outline.](assets/projects/applied-cognition-research-series/combat-cue-parry.webp)
 
-*Default and redesigned cues. The outline keeps each ring at 7:1 contrast or better.*
+- **Default**
+- **Redesigned**
+
+*The PARRY cue. The outline keeps each ring at 7:1 contrast or better.*
+
+![Two close-ups of the red-orange DODGE ring around an enemy. The default ring blends into the enemy behind it, and the redesigned ring has a crisp dark outline.](assets/projects/applied-cognition-research-series/combat-cue-dodge.webp)
+
+- **Default**
+- **Redesigned**
+
+*The DODGE cue, with the same outline and a ring 30% thicker than the original.*
 
 ## 2. Switching inputs on a Samsung smart TV
 
@@ -79,7 +89,10 @@ I tested a redesign that opens the sidebar with the sources already listed and t
 
 ![Two TV screenshots. Before: the sidebar shows a collapsed Connected Devices item. After: the sidebar opens with every input source listed.](assets/projects/applied-cognition-research-series/tv-input-before-after.webp)
 
-*Before and after: the redesign removes the Connected Devices step.*
+- **Before:** Sources are hidden under Connected Devices.
+- **After:** Sources open with the sidebar.
+
+*The redesign removes the Connected Devices step.*
 
 ## 3. From jam to song in Ableton Live 12
 
@@ -94,6 +107,9 @@ I interviewed 5 beginners about how they thought Live records, then watched them
 **Result:** I built a prototype with three changes: a hint the first time Play is pressed, a labeled Record to Arrangement button with a confirmation, and a labeled Back to Arrangement state. With it, the share of beginners who finished unaided rose from **1 of 5 to 5 of 6**, and the time to a first recorded song fell from **11 to 4 minutes**.
 
 ![Two Ableton Live screenshots: Session View with a grid of clip slots, and Arrangement View with a linear timeline.](assets/projects/applied-cognition-research-series/ableton-two-views.webp)
+
+- **Session View:** Launch loops.
+- **Arrangement View:** The timeline.
 
 *The two views beginners have to connect.*
 
@@ -138,9 +154,12 @@ Six adults went through the flow twice: once in the current app, with a launch e
 
 **Result:** on NASA-TLX, frustration fell from **90 to 20** and mental demand from **85 to 40**. Recovery without help rose from **2 of 6 to 6 of 6** participants.
 
-![Two EA app dialogs: a launch-failure message with no cause or fix, and a separate App Recovery restart prompt.](assets/projects/applied-cognition-research-series/ea-error-and-recovery.webp)
+![Two EA app dialogs: a launch-failure message with no cause or fix, and a separate App Recovery restart prompt.](assets/projects/applied-cognition-research-series/ea-error-and-recovery.webp "columns 924 773")
 
-*The current error and its only recovery path.*
+- **The launch error**
+- **The only recovery path offered**
+
+*Two screens from the current EA app.*
 
 ![Three screens from the redesigned EA app interface: the Install, Verify, Play progress card while installing, the rewritten launch error with Repair, Reinstall and Cancel, and the repair running inside the same card.](assets/projects/applied-cognition-research-series/prototype-ea.webp)
 

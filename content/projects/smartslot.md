@@ -72,6 +72,9 @@ I planned and moderated think-aloud tests covering three roles: a scheduler, a p
 
 ![Before and after: the original dashboard next to the revised one, where an AI suggestion pop-up explains a recommended slot for review.](assets/projects/smartslot/before-after-ai-suggestion.webp)
 
+- **Before**
+- **After:** AI suggestion pop-up
+
 *The fix with the most impact: the AI's suggestion now appears in a pop-up that the scheduler reviews, instead of being invisible.*
 
 ## Fixing it
@@ -85,13 +88,25 @@ We delivered 12 before-and-after fixes, including:
 - a current-provider card on mobile
 - clearer labels throughout
 
-![Patient app before and after: a provider list with no context next to one that shows My Current Provider first, and a plain availability grid next to a color-coded one.](assets/projects/smartslot/before-after-patient-app.webp)
+![Two versions of the patient app's provider pop-up. Before: a list of two providers to reschedule with. After: My Current Provider, Dr. Amy Martinez, comes first, above the same list.](assets/projects/smartslot/before-after-provider.webp)
 
-*Rescheduling on mobile, before and after. The patient now sees their current provider, and slots are color-coded by availability.*
+- **Before**
+- **After:** Current provider
+
+*Rescheduling on mobile. The patient now sees their current provider.*
+
+![Two versions of the patient app's booking calendar. Before: busy slots in four different colors and free slots in gray. After: busy slots in orange and free slots in light green, under the title Reschedule My Appointment.](assets/projects/smartslot/before-after-slots.webp)
+
+- **Before**
+- **After:** Color-coded slots
+
+*Slots are now color-coded by availability.*
+
+Physicians got a calendar that flags missed appointments, so someone can follow up.
 
 ![Physician calendar view with a mini-month, the day's appointments in a sidebar and missed appointments flagged in the weekly grid.](assets/projects/smartslot/physician-calendar.webp)
 
-*The physician calendar, with missed appointments flagged for follow-up.*
+*The physician calendar, with the day's appointments in the sidebar and missed ones flagged in the week.*
 
 ## Results
 

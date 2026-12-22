@@ -222,6 +222,13 @@ function renderMarkdown(markdown) {
             const dark = darkVersion(src);
             return `<img loading="lazy" decoding="async"${box} src="${src}"${dark ? ` data-dark="${dark}"` : ''}`;
         })
+        // A picture's title such as "columns 1 1.4" is not a tooltip: it says
+        // how the picture's width is shared between its screens, for the
+        // subtitles under them (makeNotes in assets/site.js).
+        .replace(/(<img [^>]*?) title="columns ((?:-|\d+(?:\.\d+)?)(?: (?:-|\d+(?:\.\d+)?))*)"/g, '$1 data-columns="$2"')
+        // Code can be wider than the page and scroll sideways, so the keyboard
+        // has to be able to reach it.
+        .replace(/<pre>/g, '<pre tabindex="0" role="region" aria-label="Code">')
         .replace(/<h([2-4])[^>]*>([\s\S]*?)<\/h\1>|<table>/g, labelTables())
         .replace(/<\/table>/g, '</table></div>');
 }
