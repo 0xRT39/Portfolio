@@ -1154,7 +1154,7 @@
             if (internships.length) parts.push(count(internships.length, 'internship'));
             if (found.inProjects.length) parts.push(count(found.inProjects.length, 'project'));
 
-            const closeButton = el('button', { type: 'button', class: 'btn skill-results-close' }, icon('close'), 'Close');
+            const closeButton = el('button', { type: 'button', class: 'btn skill-results-close', 'aria-label': 'Close', title: 'Close' }, icon('close'));
             closeButton.addEventListener('click', () => {
                 const last = active && active.button;
                 close();

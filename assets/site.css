@@ -2044,7 +2044,7 @@ main:focus {
     transition: none;
 }
 
-/* The Close button on the left, then the skill and where it was used. */
+/* The close button on the left, then the skill and where it was used. */
 .skill-results-head {
     display: flex;
     flex-wrap: wrap;
@@ -2069,11 +2069,18 @@ main:focus {
     font-size: var(--text-small);
 }
 
+/* Only the cross, in a square; its name is in the aria-label and the tooltip. */
 .skill-results-close {
     flex: none;
-    gap: 0.5rem;
+    width: 2.75rem;
     min-height: 2.75rem;
-    padding: 0.5rem 1rem;
+    padding: 0;
+}
+
+.skill-results-close .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke-width: 1.2;   /* 1.5px at this size, like the other icons */
 }
 
 .skill-results-group {
