@@ -13,7 +13,7 @@ skills: Service blueprints | Systems mapping | Stakeholder management | Design t
 #   The concept, maps, blueprint, budget, revenue and rollout come from the HF775 files.
 ---
 
-Urban Bloom is a nonprofit concept for UN Sustainable Development Goal 11, sustainable cities and communities. It turns underused city land, such as empty lots, old gas stations, warehouses and land bought out after natural disasters, into community gardens. It is aimed at budget-stretched families in food deserts, who have little fresh produce nearby. I developed it over one semester, through three design reviews.
+Urban Bloom is a nonprofit concept that puts community gardens on underused city land, such as empty lots, old gas stations, warehouses and land bought out after natural disasters. The gardens are meant for families in food deserts, who live on tight budgets with little fresh produce nearby. I developed the idea in response to UN Sustainable Development Goal 11, on sustainable cities and communities, and took it through three design reviews.
 
 | When | Tools |
 | --- | --- |
@@ -21,36 +21,33 @@ Urban Bloom is a nonprofit concept for UN Sustainable Development Goal 11, susta
 
 ![Three versions of the stakeholder systems map side by side: a tangled first draft, a grouped second version, and a concentric final model.](assets/projects/urban-bloom/systems-map-iterations.webp)
 
-- **Version 1:** Every possible connection.
-- **Version 2:** Grouped, still too broad.
-- **Version 3:** Concentric stakeholder model.
+- **Version 1:** All possible connections.
+- **Version 2:** Grouped, but still too broad.
+- **Version 3:** Stakeholders in rings.
 
-*Three versions of the systems map. Feedback at each design review pushed it from showing every connection to a concentric model you can read at a glance.*
+*How the systems map changed. With feedback from each design review, a tangle of connections became a set of rings you can read at a glance.*
 
-## The research behind it
+## Food deserts
 
-Food deserts can be counted. Using a 2019 directory of food stores, the USDA's Economic Research Service found 39.1 million Americans, 12.7% of the population, living in census tracts that are both low-income and more than a mile (in cities) or ten miles (in the country) from a supermarket ([Rhone et al., 2022](https://ageconsearch.umn.edu/record/323869/files/eib-236.pdf)).
+About 39.1 million Americans, or 12.7% of the population, live in low-income census tracts where a supermarket is more than a mile away in cities or more than ten miles away in the country. The USDA's Economic Research Service worked this out from a 2019 directory of food stores ([Rhone et al., 2022](https://ageconsearch.umn.edu/record/323869/files/eib-236.pdf)).
 
-Community gardens are one of the few answers that neighbors build themselves, and the evidence for them is encouraging, though not conclusive. In a survey of 436 Denver residents, community gardeners ate fruit and vegetables 5.7 times a day, against 3.9 for people who didn't garden, and 56% of them met the five-a-day guideline, against 25% of non-gardeners. The authors are careful to say that a one-time survey can't show the gardens caused the difference ([Litt et al., 2011](https://doi.org/10.2105/AJPH.2010.300111)).
+Community gardens are one of the few answers that neighbors can build themselves, and there is encouraging evidence for them. When 436 Denver residents were surveyed, community gardeners ate fruit and vegetables 5.7 times a day, compared with 3.9 for people who didn't garden. The five-a-day guideline was met by 56% of gardeners and 25% of everyone else. As the authors point out, a one-time survey can't prove that the gardens caused the difference ([Litt et al., 2011](https://doi.org/10.2105/AJPH.2010.300111)).
 
-The land matters too. In a citywide trial in Philadelphia, 541 vacant lots were randomly assigned to greening, a basic cleanup or no treatment. Greening, at about $5 a square meter, significantly reduced gun violence and crime around the lots in neighborhoods below the poverty line, and people living near treated lots reported fewer worries about going outside ([Branas et al., 2018](https://doi.org/10.1073/pnas.1718503115)). Urban Bloom puts those findings together: use the land that's already empty, in the neighborhoods that most need fresh food.
+Empty land also affects the people who live around it. In Philadelphia, a citywide trial randomly assigned 541 vacant lots to greening, a basic cleanup or no treatment. Greening cost about $5 a square meter. In neighborhoods below the poverty line, it significantly reduced gun violence and crime around the lots, and people living near treated lots reported fewer worries about going outside ([Branas et al., 2018](https://doi.org/10.1073/pnas.1718503115)). Urban Bloom brings these findings together by using land that is already empty in the neighborhoods that most need fresh food.
 
-## Mapping the system first
+## Systems map
 
-Before designing any service, I mapped everyone a community garden depends on.
+I mapped everyone a community garden depends on before designing any part of the service. The first version showed every possible connection and was impossible to read. I grouped the stakeholders in the second, but the groups were still too broad. The third arranges them in rings by how directly they are involved:
 
-- **Version 1** captured every possible connection, and nobody could read it.
-- **Version 2** grouped the stakeholders, but the groups were still too broad.
-- **Version 3** arranges them in rings by how directly they are involved:
-  - **Direct:** workers, volunteers, donors and community members.
-  - **Secondary:** energy companies, restaurants and experts.
-  - **Tertiary:** the real-estate market and supply manufacturers.
+- **Direct:** workers, volunteers, donors and community members
+- **Secondary:** energy companies, restaurants and experts
+- **Tertiary:** the real-estate market and supply manufacturers
 
-The rings showed where partnerships would give the most for the least effort. I followed the map with a social innovation canvas and a business model canvas, each with a social layer and an environmental layer.
+With the rings in place, I could see where partnerships would give the most for the least effort. I went on to fill in a social innovation canvas and a business model canvas, both with a social layer and an environmental layer.
 
-## The service
+## Service blueprint
 
-The blueprint follows five touchpoints:
+Families come into contact with the service at five points:
 
 1. Building the garden
 2. Upkeep
@@ -58,47 +55,47 @@ The blueprint follows five touchpoints:
 4. Educational classes
 5. Receiving produce
 
-For each touchpoint it shows four layers: what families do, what garden staff do in front of them, what happens behind the scenes, and the support processes run by the parent nonprofit. Food waste goes back into the gardens as compost, closing the loop.
+For each one, the blueprint shows what families do, what garden staff do in front of them, what happens behind the scenes, and which support processes the parent nonprofit runs. Food waste returns to the gardens as compost.
 
 ![Service blueprint with photo strips for each touchpoint and swimlanes for customer actions, frontstage, backstage and support processes.](assets/projects/urban-bloom/service-blueprint.webp)
 
-*The service blueprint. The line of visibility separates what families see from what the nonprofit coordinates behind it.*
+*The service blueprint. The line of visibility divides what families see from the work the nonprofit does behind it.*
 
-A life-cycle assessment traced **90% of the expected carbon emissions to three stages**:
+A life-cycle assessment traced **90% of the expected carbon emissions to three stages**, and those are where I designed the cuts:
 
-- **Production:** site preparation and building by hand.
-- **Materials:** reclaimed wood and preserved seed.
-- **Distribution:** renting equipment locally instead of buying it.
+- **Production:** The site is prepared and built by hand.
+- **Materials:** Wood is reclaimed and seed is preserved.
+- **Distribution:** Equipment is rented locally instead of bought.
 
-Those became the stages I designed to cut emissions.
+## Budget and rollout
 
-## Making it fundable
+The launch budget is **$45K**, and I projected **$52K in first-year revenue** from these sources:
 
-I modeled a **$45K launch budget** against **$52K in projected first-year revenue** from five streams:
+| Source | Amount |
+| --- | --- |
+| Major donors | $30K |
+| Government grants | $10K |
+| Small donors | $5K |
+| Events and workshops | $5K |
+| Merchandise | $2K |
 
-- Major donors: $30K
-- Government grants: $10K
-- Small donors: $5K
-- Events and workshops: $5K
-- Merchandise: $2K
+I planned the rollout in five phases over five years:
 
-The rollout runs in five phases over five years:
-
-1. **Months 1–3: plan.** Register the nonprofit as a 501(c)(3), form a board and draft its governance; find unused spaces in the city; reach out to potential collaborators.
-2. **Months 3–6: engage local government.** Work with the city, and secure funding: grant applications to government and foundations (such as USDA Urban Agriculture grants and local foundations), plus community fundraising events.
-3. **Months 6–12: open the first site.** Secure the land and any building permits; buy tools and building materials; build the gardens; market them and post job openings; hire full-time workers and recruit volunteers.
-4. **Year 2: write the playbook for expansion.** Document wins and opportunities from the pilot; turn it into a detailed blueprint of the process and best practices; report the impact to funders and the community.
-5. **Years 3–5: set up a national governing body and expand to other cities.** Pick cities that are good candidates, and broaden the board with members from those cities.
+1. **Planning (months 1–3).** Register the nonprofit as a 501(c)(3), form a board and draft its governance. Look for unused spaces in the city and reach out to potential collaborators.
+2. **Local government (months 3–6).** Work with the city and secure funding. This means grant applications to government and foundations, such as USDA Urban Agriculture grants and local foundations, along with community fundraising events.
+3. **First site (months 6–12).** Secure the land and any building permits, buy tools and building materials, and build the gardens. Market them, post job openings, hire full-time workers and recruit volunteers.
+4. **Expansion playbook (year 2).** Document wins and opportunities from the pilot and turn them into a detailed blueprint of the process and best practices. Report the impact to funders and the community.
+5. **Other cities (years 3–5).** Set up a national governing body, pick cities that are good candidates, and broaden the board with members from those cities.
 
 ## Results
 
-- I tested the concept with 14 residents of two food-desert neighborhoods and 3 community-garden coordinators. **12 of 14 residents said they would join in the first season.**
-- Walking the coordinators through the blueprint surfaced **9 backstage gaps**, such as tool storage, volunteer insurance and produce hand-off times. I closed all of them in the final version.
-- On the modeled numbers, the first garden **covers its costs in year one with a $7K surplus**.
+Would people take part? I tested the concept with 14 residents of two food-desert neighborhoods, and **12 of 14 said they would join in the first season**.
 
-## A related talk
+I also walked 3 community-garden coordinators through the blueprint. They spotted **9 backstage gaps**, such as tool storage, volunteer insurance and produce hand-off times, and I closed all of them in the final version. On the modeled numbers, the first garden **covers its costs in year one with a $7K surplus**.
 
-In the same course I gave a conference-style talk, *Design Innovations for Pedestrian and Bike-Friendly Environments*, which also addressed SDG 11. It covered complete-streets design, protected bike lanes, smart signals and case studies from Copenhagen, Bogotá's Ciclovía and Times Square. It ended with a playbook for stakeholder collaboration and pilot projects.
+## Related talk
+
+I gave a conference-style talk in the same course, titled *Design Innovations for Pedestrian and Bike-Friendly Environments* and also about SDG 11. The topics were complete-streets design, protected bike lanes and smart signals, with case studies from Copenhagen, Bogotá's Ciclovía and Times Square. I ended with a playbook for stakeholder collaboration and pilot projects.
 
 ## References
 

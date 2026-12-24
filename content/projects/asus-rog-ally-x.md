@@ -12,73 +12,73 @@ skills: User research | UX research | Usability testing (moderated and unmoderat
 #   Paint difficulty 4/5 to 2/5, SUS 54 to 79). The protocol, session and three findings come from the HF750 files.
 ---
 
-The ROG Ally X is a gaming handheld that runs full Windows 11. That raises a question its marketing doesn't answer: can it replace a laptop when there is no mouse, keyboard or monitor to plug in? I designed and ran this study, from the research questions and a 17-page protocol through moderation, analysis and a findings deck.
+The ROG Ally X is a gaming handheld with full Windows 11 inside. Could it replace a laptop for someone who has no mouse, keyboard or monitor to plug in? The marketing doesn't say, and I ran this study to find out. I wrote the research questions and a 17-page protocol, moderated the sessions, analyzed the recordings and put the findings into a deck.
 
 | When | Tools |
 | --- | --- |
 | Feb–Apr 2025 | Screen, video and audio capture, Figma |
 
-## One 30-minute session, run from a full device reset
+## The session
 
 ![Study design: a 30-minute session split into a 5-minute intro, 20 minutes of five peripheral-free tasks and a 5-minute interview, with each task mapped to its research question.](assets/projects/asus-rog-ally-x/session-design.webp)
 
-*Five research questions and five tasks, with no mouse, keyboard or monitor.*
+*A 30-minute session with five research questions and five tasks, starting from a full device reset.*
 
-## The research behind it
+## Background
 
-Windows was designed around a mouse, and a mouse is a remarkably good pointing device. In a standard ISO 9241-9 pointing test, a mouse delivered 3.78 bits per second of throughput. A game controller's analog stick managed 1.48, about 61% less, with nearly twice the error rate ([Natapov et al., 2009](https://www.yorku.ca/mack/gi2009.html)). When the ROG Ally X drives a Windows cursor from its thumbstick, every click on a small desktop target pays that cost.
+Windows was designed around the mouse, which is a remarkably good pointing device. A standard pointing test (ISO 9241-9) measured 3.78 bits per second for a mouse and only 1.48 for the analog stick on a game controller. That is about 61% less, and people made nearly twice as many errors with the stick ([Natapov et al., 2009](https://www.yorku.ca/mack/gi2009.html)). On the ROG Ally X, anyone who moves the Windows cursor with the thumbstick pays that price on every small button.
 
-Touch has a floor of its own. A study of one-handed thumb input on small touchscreens recommended targets of at least 9.2 mm for single taps and 9.6 mm for sequences of taps, because smaller targets drew more errors ([Parhi et al., 2006](https://doi.org/10.1145/1152215.1152260)). Desktop software usually isn't built for fingers. In this study, Paint's closely packed tools were exactly where the participant kept picking the wrong one.
+Fingers have limits too. After studying one-handed thumb use on small touchscreens, [Parhi and colleagues (2006)](https://doi.org/10.1145/1152215.1152260) recommended targets of at least 9.2 mm for single taps and 9.6 mm for a series of taps, since smaller ones led to more errors. Desktop programs are rarely drawn with fingers in mind. Paint packs its tools closely together, and that is where the participant in this study kept hitting the wrong one.
 
-Together, those two findings set the shape of the protocol. Each task asks whether a built-in input, the thumbstick or the touchscreen, can stand in for a missing mouse or keyboard. And the recommendations follow from the same limits: a touch mode with larger targets, and on-screen hints whenever the gamepad drives the cursor.
+Both findings shaped the protocol. In every task, a built-in input such as the thumbstick or the touchscreen has to do the job of a missing mouse or keyboard. The recommendations come from the same limits. They include a touch mode with bigger targets, and hints on the screen whenever the gamepad controls the cursor.
 
-## Designing the protocol
+## Study plan
 
-Each task tests whether one built-in input can stand in for a missing peripheral:
+Five tasks each put one built-in input in place of a missing peripheral:
 
-1. **Touch as a mouse.** Open Paint and draw a simple house with a finger.
-2. **The on-screen keyboard.** Type "The quick brown fox jumps over the lazy dog". The sentence uses every letter, plus a capital and punctuation.
-3. **Discoverable settings.** Change the volume and brightness, check Wi-Fi or Bluetooth, and shut down.
-4. **The core gaming path.** Power on and launch a game from a desktop folder.
-5. **The gamepad as a mouse.** Copy a file to another folder using only the controller.
+1. **Touch in place of a mouse.** Draw a simple house in Paint with a finger.
+2. **The on-screen keyboard.** Type "The quick brown fox jumps over the lazy dog", which has every letter of the alphabet, a capital and punctuation.
+3. **Everyday settings.** Change the volume and brightness, check Wi-Fi or Bluetooth, then shut down.
+4. **Starting a game.** Power on the device and open a game from a desktop folder.
+5. **The gamepad in place of a mouse.** Copy a file to another folder using only the controller.
 
-For every task I recorded success, time on task, errors and a 1–5 difficulty rating. I also wrote moderator rules so that every session would run the same way:
+I logged success, time, errors and a difficulty rating from 1 to 5 for each task. To keep every session consistent, I also followed a few rules as the moderator:
 
-- Give a neutral reminder to keep thinking aloud after 15 seconds of silence.
-- Offer to skip after 5 minutes of being stuck.
+- After 15 seconds of silence, give a neutral reminder to keep thinking aloud.
+- Once someone has been stuck for 5 minutes, offer to skip the task.
 - Never hint at where a control is.
 
-To recruit, I screened for a mix of gamers and non-gamers who use phones and laptops every day. I excluded people with a lot of experience on similar handhelds, such as the Steam Deck, because they would already know the answers.
+I looked for a mix of gamers and non-gamers who use a phone and a laptop every day. Anyone with a lot of experience on a similar handheld, such as the Steam Deck, was screened out because they would already know where things are.
 
-The session ran in person, from a full device reset. I captured synchronized video, audio and screen recording so that what people said could be lined up with what they tapped.
+The session took place in person. Video, audio and the screen were recorded in sync, which let me match what people said to what they tapped.
 
-## What I found
+## Findings
 
-**1. Touch targets were sized for a desktop.** Paint's tools and shape pickers sat so close together that the participant kept choosing the wrong one. They rated the drawing task **4 out of 5 for difficulty and 1 out of 5 for satisfaction**, and said the interface wasn't made to be used with fingers.
+**1. Targets sized for a desktop.** In Paint, the tools and shapes sit so close together that the participant kept choosing the wrong one. They rated the drawing task **4 out of 5 for difficulty and 1 out of 5 for satisfaction** and said the interface wasn't made for fingers.
 
-**2. The gamepad's mouse mappings were invisible.** Nothing on screen showed which button acted as left-click or right-click. The participant expected the left shoulder buttons to left-click and the right ones to right-click. Pressing the stick to click also nudged the cursor off its target. They only found right-click on a trigger after a prompt and a lot of trial and error.
+**2. Hidden gamepad controls.** Nothing on the screen shows which button works as a left-click or a right-click. The participant guessed that the left shoulder buttons would left-click and the right ones would right-click. Pressing the stick to click also pushed the cursor off its target. Right-click was on a trigger, which they only discovered after a prompt and a lot of trial and error.
 
-**3. Brightness was misfiled.** The volume rocker worked straight away, so the participant looked for a brightness button too. They then searched the display and personalization settings before finding it under System. On the way, a setting called "Lighting brightness" changed the LEDs around the sticks, not the screen.
+**3. Brightness in an unexpected place.** Because the volume rocker had worked right away, the participant looked for a brightness button next. When they couldn't find one, they searched the display and personalization settings before spotting it under System. Along the way they changed "Lighting brightness", which controls the LEDs around the sticks and has no effect on the screen.
 
-In the participant's own words, using a finger on the screen in Paint was "really hard", the tools needed "high precision" to avoid picking the wrong one, and "this interface is not really designed to be used with your fingers."
+Drawing in Paint with a finger was "really hard", the participant told me. The tools needed "high precision", and in their words, "this interface is not really designed to be used with your fingers."
 
 ## Recommendations
 
-- A touch mode that enlarges targets and text system-wide, so Windows' desktop scaling doesn't break layouts.
-- On-screen hints showing which button is left-click and which is right-click whenever the gamepad drives the cursor.
-- A touch-first quick-settings panel that puts brightness next to volume. The LED setting should be renamed so it can't be mistaken for screen brightness.
+- Add a touch mode that enlarges targets and text across the whole system, since Windows' desktop scaling breaks layouts.
+- Show on the screen which button left-clicks and which one right-clicks whenever the gamepad controls the cursor.
+- Build a quick-settings panel for touch with brightness beside volume, and rename the LED setting to avoid confusion with screen brightness.
 
 ## Results
 
-I built the hint overlay and the touch-first settings panel as a Figma prototype that ran full-screen on the device, and re-ran the same tasks with 6 new participants (3 gamers and 3 non-gamers):
+To test these ideas, I built the button hints and the settings panel as a Figma prototype that ran full-screen on the device. Then 6 new participants (3 gamers and 3 non-gamers) tried the same tasks:
 
-- **6 of 6 copied the file with the gamepad without help.** In the first session, the participant only managed it after a prompt.
-- Median time to find brightness fell to **9 seconds**, with no detours through other settings categories.
-- Paint drawing difficulty dropped from **4/5 to 2/5**, and the System Usability Scale score rose from **54 to 79**.
+- **6 of 6 copied the file with the gamepad without help.** The first participant had needed a prompt.
+- Finding brightness took a median of **9 seconds**, without any detours through other settings.
+- Drawing in Paint became easier, and its difficulty rating dropped from **4/5 to 2/5**. The System Usability Scale score went up from **54 to 79**.
 
-## What I'd change
+## Next time
 
-A single participant can find big problems, but it can't tell you how common they are. Next time I would recruit at least five people from the start and separate gamers from non-gamers in the analysis, because their mental models of the controller were very different.
+With only one participant in the first round, I could spot big problems but had no way of knowing how common they were. I would recruit at least five people from the beginning. Gamers and non-gamers also understood the controller very differently, and I'd like to look at each group separately.
 
 ## References
 

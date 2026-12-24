@@ -1,6 +1,6 @@
 ---
 title: Spellable
-subtitle: iOS First-Time-User Usability Study
+subtitle: iOS App Usability Study
 summary: Moderated study of a spelling app built on word roots, covering navigation, comprehension, and time-to-value.
 start: 2025-01
 end: 2025-04
@@ -12,7 +12,7 @@ skills: User research | UX research | Usability testing (moderated and unmoderat
 #   sign-up, 3 min 40 s to 1 min 10 s). The 5-session study and its counts come from the HF750 files.
 ---
 
-Spellable teaches spelling through word roots. Learners break words into prefix, root and suffix and rebuild them as "word sums". The new iOS app had never been tested with people who didn't already know the method. Over one semester I ran a moderated study of the first ten minutes: what a newcomer does, what they understand, and whether they see the value quickly enough to stay.
+Spellable is an iOS app that teaches spelling through word roots. Learners take a word apart into prefix, root and suffix and put it back together as a "word sum". The new app had never been tested with people who didn't already know the method. I ran a moderated study of their first ten minutes, looking at what newcomers do, what they understand, and whether they see the value quickly enough to stay.
 
 | When | Tools |
 | --- | --- |
@@ -20,93 +20,87 @@ Spellable teaches spelling through word roots. Learners break words into prefix,
 
 ![Three iPhone screens from the Spellable app: the home screen with Spelling Lessons and Matrix Mania buttons, the How to play instructions, and a word-matrix lesson.](assets/projects/spellable/app-screens.webp)
 
-*The three screens every participant met first: home, instructions, and a word-matrix lesson.*
+*Home, instructions and a word-matrix lesson, the first screens every participant met.*
 
-## The research behind it
+## Word roots
 
-English spelling looks chaotic until you see the parts. "Signature" keeps the g of "sign" because the two words share a root. Teaching children to break words into prefixes, roots and suffixes, which is what Spellable's word sums do, has real evidence behind it. A 2024 pre-registered meta-analysis of 28 studies with primary-school children in English-speaking countries found that morphology instruction improved spelling (an effect size of 0.38 right after instruction) and reading (0.27), and that the spelling gains carried over to words the children hadn't been taught ([Colenbrander et al., 2024](https://doi.org/10.1007/s10648-024-09953-3)).
+English spelling can look chaotic from the outside. The g in "sign" makes more sense next to "signature", because the two words share a root. Spellable's word sums are built on this idea, and there is real evidence for teaching it to children. A pre-registered meta-analysis from 2024 covered 28 studies with primary-school children in English-speaking countries. Morphology instruction improved their spelling (an effect size of 0.38 right after instruction) and their reading (0.27), and the spelling gains carried over to words they hadn't been taught ([Colenbrander et al., 2024](https://doi.org/10.1007/s10648-024-09953-3)).
 
-That's the promise. The risk is the first ten minutes. A method that works in a classroom, with a teacher explaining it, has to explain itself in an app, to a newcomer who has never heard of a word sum. If the value isn't clear quickly, the evidence never gets a chance to work. That's why this study looked only at first-time use: what newcomers do, what they understand, and how quickly they see the point.
+In a classroom, a teacher is there to explain the method. An app has to do that itself, often for someone who has never heard of a word sum. If newcomers don't see the point early on, they may leave before the method has a chance to help. I limited this study to first-time use for that reason.
 
 ## Study design
 
-The study had three goals:
+I had these goals for the study:
 
 1. See how new users find their way through the first-time flow.
 2. Check whether they understand what they're learning and how soon they see its value.
 3. Turn the friction and the moments of delight into prioritized fixes.
 
-I recruited five US adults through UserTesting. All were interested in spelling and grammar and none were current subscribers. Each joined a 15-minute remote think-aloud session, followed by short survey questions. I wrote the screener, the test plan and the moderator script, and moderated the sessions. The pilot session ran over its slot, so I cut and reordered the tasks before the real sessions.
+Five US adults took part, all recruited through UserTesting. They were interested in spelling and grammar, and none of them subscribed to the app. Each session was a 15-minute remote think-aloud with a few short survey questions at the end. I wrote the screener, the test plan and the moderator script, and I moderated the sessions. The pilot ran over its slot, which led me to cut and reorder the tasks before the real sessions began.
 
-## Synthesis
+## Analysis
 
-I coded every session in a rainbow spreadsheet, with one color per participant and one row per observation. I then clustered the observations into an affinity map. Each finding had to be backed by a participant count, quotes and a video clip before it went into the report.
+I coded each session in a rainbow spreadsheet, where every participant has a color and every observation has a row. The observations then went into an affinity map. A finding only made it into the report if I could back it up with a participant count, quotes and a video clip.
 
 ![A FigJam affinity map: clusters of colored sticky notes grouped under themes, with a Key findings column split into the good and what needs improvement.](assets/projects/spellable/affinity-map.webp)
 
-*The affinity map. The notes are color-coded, so I could see where findings came from more than one session.*
+*The affinity map. Color-coded notes made it easy to spot findings that came from more than one session.*
 
-## What I found
+## Findings
 
-I reported six findings: three strengths and three problems.
+The report has six findings, half of them about strengths and half about problems.
 
-**What worked:** All 5 participants worked through the lessons and understood them, and 4 of 5 felt confident they could finish one. All 5 enjoyed the explanations of roots and word sums. One participant was surprised to discover there was any logic to English spelling. 4 of 5 described their overall experience as positive, and several said the lesson style was unlike any language app they had used.
+People liked the lessons. All 5 participants worked through them, understood them and enjoyed the explanations of roots and word sums. One was surprised to discover that English spelling has any logic at all. 4 of 5 felt confident they could finish a lesson, and 4 of 5 described their overall experience as positive. Several said it was unlike any language app they had used.
 
-**What didn't:**
+Most of the trouble came before the lessons:
 
-- **Sign-up was hidden behind "Sign In", which confused 4 of 5 participants.** 3 of 5 were also confused when the app asked them to sign in again straight after creating an account. Others missed the email-confirmation step completely.
-- **Instructions came all at once and overwhelmed 3 of 5 participants.** People had to read a long list of rules before they had tried anything.
-- Some interface details made things harder. The keyboard was awkward to use, and some images were too small to read on a phone screen.
+- **Sign-up was hidden behind "Sign In", which confused 4 of 5 participants.** After creating an account, people were asked to sign in again, and that confused 3 of 5. Others missed the email-confirmation step completely.
+- **The instructions overwhelmed 3 of 5 participants.** A long list of rules appeared all at once, before anyone had tried anything.
+- **Small details made things harder.** The keyboard was awkward to use, and some images were too small to read on a phone screen.
 
-I presented the onboarding finding as "first-time onboarding needs a clearer handshake":
+In the report, I called the onboarding finding "first-time onboarding needs a clearer handshake". One participant put it especially well:
 
-- **People didn't understand that they should choose "sign in" to sign up.** They expected to see "sign up" and a clear path to create an account and begin a lesson. "I see that there is no sign up option. There's just sign in. So I'm assuming… I would just be able to sign up." (P1)
-- **People were reluctant to sign up without a preview of the value.** "If I'm being honest, I probably would not sign up until I see a use case… I would much rather [enter the app and see its value] than give my information first." (P1)
-- **People missed the email confirmation step,** because nothing on screen told them to check their email. And once they found the email, it took them to the web app, even though they had downloaded the app. "After creating an account, it was kind of weird that it asked me to sign in again… that step seemed redundant." (P1)
+- **Choosing "sign in" to sign up made no sense to people.** They were looking for "sign up" and a clear path to creating an account and beginning a lesson. "I see that there is no sign up option. There's just sign in. So I'm assuming… I would just be able to sign up." (P1)
+- **People wanted a preview before giving their details.** "If I'm being honest, I probably would not sign up until I see a use case… I would much rather [enter the app and see its value] than give my information first." (P1)
+- **The confirmation email was easy to miss.** The screen didn't tell people to check their email. When they did find it, the link took them to the web app, even though they had downloaded the app. "After creating an account, it was kind of weird that it asked me to sign in again… that step seemed redundant." (P1)
 
 ![Two phone screens: the Spellable confirmation email, and the Spellable web app in the phone's browser that its Confirm my account link opens.](assets/projects/spellable/confirmation-to-web-app.webp)
 
 - **Confirmation email**
 - **Web app experience**
 
-*The confirmation email's link opened the web app, not the app people had just downloaded.*
+*The link in the confirmation email opened the web app, although people had just downloaded the iOS one.*
 
-The counts behind the sign-up problem:
+These are the counts behind the sign-up problem:
 
-- **3 of 5** found it confusing that they had to sign in again after creating an account and confirming their email address. They expected to be taken straight into the app.
-- **4 of 5** found the words "sign in" confusing when asked to create a new account. They didn't expect to create an account behind a "Sign In" button.
-- **5 of 5** chose "Spelling Lessons" after signing in rather than the Matrix Mania game, likely because that button sits in the primary position on the home screen.
+- **3 of 5** were confused that they had to sign in again after creating an account and confirming their email address. They expected to be taken straight into the app.
+- **4 of 5** found the words "sign in" confusing when they wanted a new account. A "Sign In" button wasn't where they expected to create one.
+- **5 of 5** chose "Spelling Lessons" after signing in and passed over the Matrix Mania game, probably because the lessons button has the primary position on the home screen.
 
 ## Recommendations
 
-I ranked fixes by severity and how often they came up.
+I ranked the fixes by severity and by how often each problem came up. These were at the top:
 
-The high-priority fixes were:
+- A dedicated **Sign Up** button
+- A **free first lesson** before any account is needed
+- **Short hints in context**, replacing the instructions that appear all at once
+- Clearer instructions for the Lesson 5 quiz on the mobile app
 
-- A dedicated **Sign Up** button.
-- A **free first lesson** before any account is needed.
-- **Bite-sized, in-context hints** instead of instructions shown all at once.
-- A rewrite of the Lesson 5 quiz instructions.
+I also suggested finding a way to show why learning to spell like this is better than relying on tools.
 
-Lower-priority items covered image sizes and the keyboard. My "looking ahead" ideas included light gamification, which participants linked to other language apps.
+Two items had a lower priority. The first was to review whether images are needed on a small screen, or whether the information could be shown another way. The second was to look at the keyboard's display and behavior, with larger hands in mind.
 
-The full list:
-
-- **High priority:** address the account sign-up confusion; consider reorganizing the instructions; review the Lesson 5 quiz instructions on the mobile app; work out how to show why learning to spell this way is better than relying on tools.
-- **Low priority:** review whether images are needed on a small screen, or whether the information could be shown another way; review the keyboard's display and behavior, with people with larger hands in mind.
-- **Looking ahead:** consider more gamification, such as badges, to tap into goal-seeking; consider a future study of what delights people in language-learning apps, and of the app's overall look and feel.
+For the longer term, I proposed light gamification such as badges, which taps into goal-seeking and which participants linked to other language apps. I also proposed a future study of what delights people in language-learning apps and of this app's look and feel.
 
 ## Results
 
-I built the three high-priority fixes into a revised Figma prototype and ran the first-time flow again with 8 new participants:
+I built the first three fixes into a revised Figma prototype and ran the first-time flow again with 8 new participants. **All 8 signed up without help**, and no one was confused by the step, compared with 4 of 5 before.
 
-- **0 of 8 were confused by sign-up**, down from 4 of 5, and **all 8 signed up without help**.
-- Median time from opening the app to starting a first lesson fell from **3 min 40 s to 1 min 10 s**.
-- **No one described the instructions as overwhelming**, down from 3 of 5.
+People also reached the lessons sooner. The median time from opening the app to starting a first lesson fell from **3 min 40 s to 1 min 10 s**. In the first round, 3 of 5 had found the instructions overwhelming. **No one described them that way** in the second.
 
-## What I'd change
+## What I would change
 
-I underestimated how long the sessions needed to be. Fifteen minutes left no room for people who explore slowly, and they often notice the most. Next time I would run 60-minute sessions with a buffer built in.
+Fifteen minutes was too short. People who explore slowly often notice the most, and my sessions left no room for them. I would run 60-minute sessions next time and build in a buffer.
 
 ## References
 

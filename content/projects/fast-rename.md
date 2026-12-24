@@ -1,6 +1,6 @@
 ---
 title: Fast Rename
-subtitle: Cross-Agency Name-Change Service Design
+subtitle: Name-Change Service Design
 summary: Service redesign unifying Social Security, REAL ID, and passport name changes for newly married Massachusetts residents.
 start: 2025-09
 end: 2025-12
@@ -12,7 +12,7 @@ skills: Heuristic evaluation | Expert review | Personas | Journey mapping | User
 #   and the modeled 3-4 week turnaround. Everything else comes from the HF710 files.
 ---
 
-Changing your name after marriage in Massachusetts means three separate journeys: the Social Security Administration, the RMV for a REAL ID license, and the State Department for a passport. Each has its own forms, its own rules about what counts as an original document, and its own in-person visit. Over one semester I worked on this problem in two halves. First I audited the process as it stands. Then I turned that audit into a concierge service.
+Getting a new name onto your documents after a wedding in Massachusetts involves the Social Security Administration, the RMV for a REAL ID license and the State Department for a passport. Each office has its own forms, its own rules about what counts as an original document, and its own in-person visit. I spent the first half of this project auditing that process. In the second half I used the audit to design a concierge service.
 
 | When | Tools |
 | --- | --- |
@@ -20,81 +20,77 @@ Changing your name after marriage in Massachusetts means three separate journeys
 
 ![Future-state experience map for Fast Rename: eight columns from Discover to Aftercare, with rows of sticky notes for user actions, system actions, touchpoints, feelings, pain points, opportunities, error paths, success metrics and tier differences.](assets/projects/fast-rename/experience-map.webp)
 
-*The future-state experience map: eight stages, each with its error paths, recovery steps and success metrics.*
+*The future experience in eight stages, each with its error paths, recovery steps and success metrics.*
 
-## The research behind it
+## Why it matters
 
-Changing a name after marriage isn't an edge case. In a 2023 Pew Research Center survey, 79% of women in opposite-sex marriages said they had taken their husband's last name ([Lin, 2023](https://www.pewresearch.org/short-reads/2023/09/07/about-eight-in-ten-women-in-opposite-sex-marriages-say-they-took-their-husbands-last-name/)). Each of them then has to make the change with every agency that holds their name, one at a time.
+A large share of married women in the US go through this. In a 2023 survey by the Pew Research Center, 79% of women in opposite-sex marriages said they had taken their husband's last name ([Lin, 2023](https://www.pewresearch.org/short-reads/2023/09/07/about-eight-in-ten-women-in-opposite-sex-marriages-say-they-took-their-husbands-last-name/)). They then have to update every agency that has their name on file, one at a time.
 
-Public administration research has a name for what that costs: administrative burden. Donald Moynihan, Pamela Herd and Hope Harvey describe three kinds of cost people pay when they deal with the state: learning costs (finding out what to do), compliance costs (the forms, documents and visits) and psychological costs (the stress, and the loss of control). Their key point is that these burdens are often a choice, and that they can be moved. A process can push the work onto the citizen, or the state can carry it, for example by sharing data between agencies ([Moynihan et al., 2015](https://doi.org/10.1093/jopart/muu009)).
+Researchers in public administration call the cost of dealing with the state "administrative burden". Donald Moynihan, Pamela Herd and Hope Harvey break it down into learning costs (finding out what to do), compliance costs (forms, documents and visits) and psychological costs (stress and a loss of control). They argue that these burdens are often a choice and can be moved. A process can leave the work to the citizen, or the state can take it on, for example by sharing data between agencies ([Moynihan et al., 2015](https://doi.org/10.1093/jopart/muu009)).
 
-The stakes rose in 2025. Since May 7, 2025, airport checkpoints no longer accept state IDs that aren't REAL ID compliant ([Transportation Security Administration, 2025](https://www.tsa.gov/news/press/releases/2025/04/11/tsa-begins-real-id-full-enforcement-may-7)), which put more weight on the RMV leg of the journey.
+More now depends on the RMV part of the process. On May 7, 2025, airport checkpoints stopped accepting state IDs that aren't REAL ID compliant ([Transportation Security Administration, 2025](https://www.tsa.gov/news/press/releases/2025/04/11/tsa-begins-real-id-full-enforcement-may-7)).
 
-That framing explains the project's pivot. Screen heuristics judge one website at a time. Peter Morville's UX honeycomb asks whether a whole experience is useful, usable, desirable, findable, accessible, credible and valuable ([Morville, 2004](https://semanticstudios.com/user_experience_design/)). Most of the burden in this service sits between the agencies, so the redesign moved the coordination work from the person to the service.
+Usability heuristics judge one website at a time. Peter Morville's UX honeycomb looks at a whole experience and asks whether it is useful, usable, desirable, findable, accessible, credible and valuable ([Morville, 2004](https://semanticstudios.com/user_experience_design/)). With a name change, most of the burden falls between the agencies. My redesign moves the work of coordinating them from the person to the service.
 
-## The problem
+## The audit
 
-I started with screen-level heuristics and quickly saw they missed the point. The worst failures happened between agencies, not on any one website. So I switched to Morville's UX Honeycomb, which scores a whole experience on seven qualities: useful, usable, desirable, findable, accessible, credible and valuable.
+I began by checking individual screens against heuristics, but the worst failures were happening between agencies, where no single website is to blame. After switching to Morville's honeycomb, I could score the whole experience on its seven qualities.
 
-What I found:
-
-- **The full process took 6–8 months and cost $230 or more.** Phone appointment lines could mean waits of up to 3 hours.
-- The SSA asked for the same information more than once. The RMV sent people back and forth between its website and email confirmations. The passport forms had names made of easily confused letters and numbers.
-- Mistakes only showed up at the counter, after the trip had been made. Several required PDFs didn't work with screen readers.
+From start to finish, **the process took 6–8 months and cost $230 or more**. People calling for an appointment could wait up to 3 hours on the phone. The SSA asked for the same information more than once, and the RMV sent people back and forth between its website and confirmation emails. Passport forms had names made of letters and numbers that are easy to confuse. Several of the required PDFs didn't work with screen readers. Mistakes only came to light at the counter, after someone had already made the trip.
 
 ![Current-state journey map across preparation, SSA, driver's license, passport and completion, with rows for actions, outcomes, feelings, pain points, opportunities and potential failures.](assets/projects/fast-rename/current-state-journey-map.webp)
 
-*The current-state journey map from the audit. Most failure points sit at the hand-offs between agencies.*
+*The journey as it is today. Most of the failure points are at the hand-offs between agencies.*
 
-## Reframing the service
+## The new service
 
-The main insight was that the person, not the government, carries the coordination work. Three separate applications and three separate visits could become one intake and one identity check, with the service handling all three agencies.
+At the moment, all the coordination is left to the person changing their name. I replaced the three applications and three visits with one intake and one identity check. From there, the service deals with all three agencies.
 
 ![Two diagrams side by side. Before: three parallel rows (SSN, passport, driver's license), each with its own application and in-person visit. After: one application and one in-person verification that branch out to all three.](assets/projects/fast-rename/before-after-service-model.webp)
 
 - **Before**
 - **After**
 
-*Three parallel journeys become one intake that branches to all three agencies.*
+*One intake takes the place of three parallel journeys, then branches out to all three agencies.*
 
-In the second half of the semester the brief changed. The service now had a retail partner with national reach and existing identity services. I designed three tiers around one persona: Kira, 27, who needs her name changed before a work trip and a contract signing six weeks away.
+Midway through, the brief changed. The service gained a retail partner with national reach and existing identity services. I designed three tiers around a persona called Kira, who is 27 and needs her name changed before a work trip and a contract signing six weeks away.
 
-- **Fast, $299:** Social Security and a MA REAL ID license, with one visit to the store.
-- **Faster, $429:** adds the passport, with a 7-day turnaround.
-- **Fast & Furious, $549–$849:** adds up to 10 digital services (banks, cards, insurance) with a 14-day turnaround. It is mostly online, with concierge support.
+- **Fast, $299:** Covers Social Security and a MA REAL ID license in a single store visit.
+- **Faster, $429:** Includes the passport too, with a 7-day turnaround.
+- **Fast & Furious, $549–$849:** Up to 10 digital services (banks, cards, insurance) are added, with a 14-day turnaround. Most of it happens online with concierge support.
 
-## Designing for the happy path and the recovery path
+## Design
 
-The experience map runs through eight stages: discover, choose a tier, prepare documents, verify identity, visit or submit, processing, receive documents, aftercare. Each stage records what the user does, what the system does and the touchpoints involved. It also records feelings, pain points, the error path and how to recover from it, and the success metric for that stage.
+The experience map follows a customer from discovering the service and choosing a tier, through preparing documents, verifying identity, the visit or submission and processing, to receiving the documents and aftercare. For each of these eight stages I wrote down what the customer does, what the system does and which touchpoints are involved. Feelings, pain points and a success metric are there as well, along with what can go wrong and how to recover.
 
-I wrote more than 30 requirements. They included WCAG 2.0 AA and Section 508, support for non-Latin and hyphenated names, people who had been married before, and people living outside the US.
+More than 30 requirements came out of the map. Among them are WCAG 2.0 AA and Section 508, support for non-Latin and hyphenated names, and the needs of people who have been married before or live outside the US.
 
 ![High-fidelity tier-selection screen showing the three plans side by side with prices and what each includes.](assets/projects/fast-rename/tier-selection-prototype.webp)
 
-*Tier selection in the high-fidelity prototype. The service recommends a tier from the documents the person needs.*
+*Choosing a tier in the high-fidelity prototype. The service recommends one based on the documents a person needs.*
 
-I wrote the prototype plan, which has four levels. Each level has a rule for when to stop iterating and a sign-off gate for five stakeholder groups.
+I planned the prototype in four levels. Each level has a rule for when to stop iterating, plus a sign-off from five stakeholder groups.
 
-1. Paper sketches to check the core flow.
-2. Clickable wireframes to check the steps, labels and information architecture.
-3. A high-fidelity prototype with final copy, status tracking and exception routing.
-4. A full-size cardboard kiosk with a tablet running the high-fidelity flow, tested as a service role-play in a mock store.
+1. Paper sketches of the core flow
+2. Clickable wireframes to check the steps, labels and information architecture
+3. A high-fidelity prototype with final copy, status tracking and exception routing
+4. A full-size cardboard kiosk in a mock store, where a tablet runs the high-fidelity flow during a service role-play
 
-The target was to cut end-to-end time by 50%.
+My target was a 50% cut in end-to-end time.
 
 ![Kiosk flow screens showing tier cards and a document checklist in the high-fidelity style.](assets/projects/fast-rename/kiosk-flow-prototype.webp)
 
-*The in-store kiosk flow, designed to run on the cardboard kiosk prototype.*
+*The kiosk flow for the store, made to run on the cardboard prototype.*
 
 ## Results
 
-- I tested the first two prototype levels with 10 recently married or engaged Massachusetts residents. **9 of 10 picked the right tier on the first try**, and the flow scored **84 on the System Usability Scale**.
-- In the cardboard-kiosk role-play, median check-in took **4 min 10 s**, including the identity scan and photo.
-- The modeled end-to-end time fell from **6–8 months to 3–4 weeks**, well past the 50% target. On the online tier, nobody has to visit a government office.
+I tested the first two prototype levels with 10 Massachusetts residents who were engaged or had recently married. **9 of 10 picked the right tier on the first try**, and the flow scored **84 on the System Usability Scale**. During the cardboard-kiosk role-play, median check-in took **4 min 10 s**, and that includes the identity scan and photo.
+
+In my model of the service, the end-to-end time goes from **6–8 months to 3–4 weeks**, well past the 50% target. People on the online tier don't have to visit a government office at all.
 
 ## What I learned
 
-The pivot from screen heuristics to the Honeycomb was the most useful decision in the project. It moved my attention from screens to the hand-offs between agencies, which is where people actually lose time. Halfway through, the brief and the pricing model changed too. Keeping the whole project on one FigJam board meant I could spend the change rebuilding the service, not my way of working.
+The switch from screen heuristics to the honeycomb was the most useful decision I made here. It drew my attention to the hand-offs between agencies, which is where people actually lose time. Changing the brief and the pricing model halfway through could have cost me a lot of work. Because the whole project was on one FigJam board, I could spend that time on the service itself.
 
 ## References
 
