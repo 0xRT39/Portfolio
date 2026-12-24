@@ -6,7 +6,7 @@ start: 2025-02
 end: 2025-04
 order: 9
 tags: [UX research]
-skills: User research | UX research | Usability testing (moderated and unmoderated) | Think-aloud testing | System Usability Scale (SUS) | Keyboard navigation | Figma (Dev Mode, variables, Auto Layout) | Low- and high-fidelity prototyping
+skills: User research | UX research | Research planning (plans, screeners, moderator guides) | Usability testing (moderated and unmoderated) | Think-aloud testing | System Usability Scale (SUS) | UX metrics (task success, time on task) | Qualitative and quantitative analysis | Low- and high-fidelity prototyping | Figma (Dev Mode, variables, Auto Layout)
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in the coursework):
 #   the 6-person re-test of the overlay prototype and its numbers (6 of 6 unaided file copy, 9 s brightness,
 #   Paint difficulty 4/5 to 2/5, SUS 54 to 79). The protocol, session and three findings come from the HF750 files.

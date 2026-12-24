@@ -5,8 +5,8 @@ summary: Co-designed an app for finding accessible places and tracking trips wit
 start: 2023-01
 end: 2023-03
 order: 11
-tags: [Accessibility, Product design]
-skills: User research | UX research | Research planning (plans, screeners, moderator guides) | Surveys | User interviews | Affinity mapping | Personas | Qualitative and quantitative analysis | Usability testing (moderated and unmoderated) | User-centered design (UCD) | Inclusive design | Interaction design (IxD) | Low- and high-fidelity prototyping | Web Content Accessibility Guidelines (WCAG) 2.2 AA | Color contrast | Keyboard navigation | Figma (Dev Mode, variables, Auto Layout) | Framer
+tags: [Accessibility, Product design, UX research]
+skills: User research | UX research | Research planning (plans, screeners, moderator guides) | Usability testing (moderated and unmoderated) | User interviews | Surveys | Co-design (participatory design) | UX metrics (task success, time on task) | Affinity mapping | Personas | Qualitative and quantitative analysis | User Experience (UX) design | User-centered design (UCD) | Interaction design (IxD) | Mobile-first design (iOS, Android, web) | Low- and high-fidelity prototyping | User story mapping | Roadmap and backlog prioritization | Web Content Accessibility Guidelines (WCAG) 2.2 AA | Color contrast | Screen readers (VoiceOver, NVDA, JAWS) | Keyboard navigation | Assistive technology (switch, voice control) | Inclusive design | Figma (Dev Mode, variables, Auto Layout) | Framer | Google Forms
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in the coursework):
 #   the survey (n = 46) and its 19 volunteers; the 12 co-designers, their chairs and input methods; every
 #   finding count; the personas Arjun Mehta and Farida Khan, and how many participants each persona stands

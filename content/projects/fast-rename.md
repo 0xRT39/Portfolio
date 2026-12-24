@@ -6,7 +6,7 @@ start: 2025-09
 end: 2025-12
 order: 10
 tags: [Service design]
-skills: Heuristic evaluation | Expert review | Personas | Journey mapping | User Experience (UX) design | Low- and high-fidelity prototyping | Stakeholder management | Web Content Accessibility Guidelines (WCAG) 2.2 AA | Section 508 | Inclusive design | Design thinking | ADA | Miro | Agile/Scrum | Usability testing (moderated and unmoderated) | System Usability Scale (SUS)
+skills: Usability testing (moderated and unmoderated) | Heuristic evaluation | UX audits | Expert review | System Usability Scale (SUS) | UX metrics (task success, time on task) | Personas | Journey mapping | User Experience (UX) design | Design thinking | Service design | User flows | Information Architecture (IA) | Wireframes | Low- and high-fidelity prototyping | Agile/Scrum | Stakeholder management | Web Content Accessibility Guidelines (WCAG) 2.2 AA | Section 508 | ADA | Inclusive design | Figma (Dev Mode, variables, Auto Layout) | FigJam | Trello
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in the coursework):
 #   the 10-person prototype test, 9 of 10 right tier first time, SUS 84, 4 min 10 s kiosk check-in,
 #   and the modeled 3-4 week turnaround. Everything else comes from the HF710 files.

@@ -6,7 +6,7 @@ start: 2025-01
 end: 2025-04
 order: 8
 tags: [UX research]
-skills: User research | UX research | Usability testing (moderated and unmoderated) | Think-aloud testing | Affinity mapping | Qualitative and quantitative analysis | Mobile-first design (iOS, Android, web) | UserTesting | FigJam | Severity ratings
+skills: User research | UX research | Research planning (plans, screeners, moderator guides) | Usability testing (moderated and unmoderated) | Think-aloud testing | Severity ratings | UX metrics (task success, time on task) | Affinity mapping | Qualitative and quantitative analysis | Onboarding flows | Mobile-first design (iOS, Android, web) | Low- and high-fidelity prototyping | Figma (Dev Mode, variables, Auto Layout) | FigJam | UserTesting
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in the coursework):
 #   the 8-person follow-up test of the revised prototype and its numbers (0 of 8 confused, 8 of 8 unaided
 #   sign-up, 3 min 40 s to 1 min 10 s). The 5-session study and its counts come from the HF750 files.

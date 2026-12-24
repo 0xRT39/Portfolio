@@ -6,7 +6,7 @@ start: 2026-06
 end: 2026-08
 order: 5.5
 tags: [UX engineering]
-skills: Data visualization | Rapid prototyping in code | Information Architecture (IA) | Qualitative and quantitative analysis | Usability testing (moderated and unmoderated) | System Usability Scale (SUS) | Color contrast | Inclusive design
+skills: Usability testing (moderated and unmoderated) | System Usability Scale (SUS) | Qualitative and quantitative analysis | Information Architecture (IA) | Interaction design (IxD) | Visual design | UX writing | Data visualization | Python (pandas, Streamlit) | Rapid prototyping in code | Inclusive design
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in the coursework):
 #   the 6-person test (30 of 30 tasks, 21 s median, SUS 88) and the caching speed-up (3.8 s to 0.4 s).
 #   The app, the data and every figure in the screenshots come from the CS602 files. The screenshots were

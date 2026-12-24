@@ -6,7 +6,7 @@ start: 2025-01
 end: 2025-04
 order: 16
 tags: [Service design]
-skills: Service blueprints | Systems mapping | Stakeholder management | Design thinking | Miro | User interviews | Design reviews
+skills: Concept testing | Design reviews | Design thinking | Service design | Service blueprints | Systems mapping | Business Model Canvas | Stakeholder management | Miro
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in the coursework):
 #   the concept test (14 residents, 3 coordinators, 12 of 14 would join) and the 9 backstage gaps.
 #   The $7K surplus is simple arithmetic on the real budget ($52K revenue minus $45K launch cost).

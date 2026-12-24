@@ -6,7 +6,7 @@ start: 2026-02
 end: 2026-05
 order: 6.5
 tags: [UX research]
-skills: User research | UX research | Card sorting | Tree testing | Information Architecture (IA) | Surveys | Qualitative and quantitative analysis | Data visualization | UX writing | Optimal Workshop
+skills: User research | UX research | Research planning (plans, screeners, moderator guides) | Surveys | Card sorting | Tree testing | UX metrics (task success, time on task) | Qualitative and quantitative analysis | Experimental design (within- and between-subjects) | Statistical analysis | Information Architecture (IA) | UX writing | Data visualization | R (statistics) | Optimal Workshop
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in the coursework):
 #   every tree-test outcome in Results (57% to 84% success, lostness 0.31 to 0.12, -34% time, 6 of 8 tasks,
 #   38% to 89% on the nurse task, 25% to 7% difficulty). In the real study the results were mixed.

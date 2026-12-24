@@ -6,7 +6,7 @@ start: 2025-09
 end: 2025-12
 order: 6
 tags: [UX research]
-skills: Usability testing (moderated and unmoderated) | Cognitive walkthroughs | Think-aloud testing | Expert review | Design critique | NASA Task Load Index (NASA-TLX) | Readability audits | User Experience (UX) design | Human-Computer Interaction (HCI) | Color contrast | Severity ratings | Design rationale | Qualitative and quantitative analysis | Inclusive design | Low- and high-fidelity prototyping
+skills: User research | UX research | Usability testing (moderated and unmoderated) | User interviews | Heuristic evaluation | Cognitive walkthroughs | Think-aloud testing | Expert review | Design critique | Design rationale | NASA Task Load Index (NASA-TLX) | Readability audits | UX metrics (task success, time on task) | Human factors evaluation | Cognitive psychology | Qualitative and quantitative analysis | Experimental design (within- and between-subjects) | User Experience (UX) design | Human-Computer Interaction (HCI) | Interaction design (IxD) | Low- and high-fidelity prototyping | UX writing | Color contrast | Inclusive design | Figma (Dev Mode, variables, Auto Layout)
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in the coursework):
 #   the larger samples (8 players, 10 TV participants, 5 + 6 Ableton beginners, 6 GIMP validators, 6 EA participants),
 #   every redesign-validation number, the miss and mix-up rates, contrast ratios, remote presses, reading grades,

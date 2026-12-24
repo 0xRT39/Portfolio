@@ -6,7 +6,7 @@ start: 2025-09
 end: 2025-12
 order: 15
 tags: [Product design, UX engineering]
-skills: Competitive analysis | Personas | Low- and high-fidelity prototyping | Rapid prototyping in code | Inclusive design | Arduino | Interaction design (IxD) | Microinteractions | Usability testing (moderated and unmoderated)
+skills: Usability testing (moderated and unmoderated) | Literature reviews | Competitive analysis | Qualitative and quantitative analysis | End-to-end product design | Interaction design (IxD) | Low- and high-fidelity prototyping | Microinteractions | Wearables and haptics | C++ | Rapid prototyping in code | Inclusive design | Arduino | 3D modeling and printing (Bambu Studio)
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in the coursework):
 #   the bench-test numbers (11 to 1 false switches per hour) and the 5-day wear test (6 adults, 5 of 6,
 #   comfort 2.8 to 4.6). The research, the states, the logic, the hardware and the build come from the HF766 files.

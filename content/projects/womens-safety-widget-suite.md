@@ -6,7 +6,7 @@ start: 2022-07
 end: 2022-12
 order: 13
 tags: [Product design, UX research]
-skills: User research | UX research | Research planning (plans, screeners, moderator guides) | User interviews | Contextual inquiry | Ethnographic fieldwork | Affinity mapping | Personas | Qualitative and quantitative analysis | Usability testing (moderated and unmoderated) | Design rationale | User-centered design (UCD) | User flows | Interaction design (IxD) | Low- and high-fidelity prototyping | Microinteractions | Color contrast | Figma (Dev Mode, variables, Auto Layout) | FigJam | Miro
+skills: User research | UX research | Research planning (plans, screeners, moderator guides) | Usability testing (moderated and unmoderated) | User interviews | Contextual inquiry | Design rationale | UX metrics (task success, time on task) | Simulated-use testing | Ethnographic fieldwork | Affinity mapping | Thematic analysis | Personas | Qualitative and quantitative analysis | Experimental design (within- and between-subjects) | User Experience (UX) design | User-centered design (UCD) | User flows | Interaction design (IxD) | Mobile-first design (iOS, Android, web) | Low- and high-fidelity prototyping | Microinteractions | Design principles and guidelines | Web Content Accessibility Guidelines (WCAG) 2.2 AA | Color contrast | Figma (Dev Mode, variables, Auto Layout) | FigJam | Miro | Google Forms
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in the coursework):
 #   Round 2 (11 sessions in context and their 72 notes), and so the 20 inquiries, the 216 notes and every
 #   theme count; how many participants each persona stands for (6, 5, 5 and 4); the SOS stress test (n = 12,

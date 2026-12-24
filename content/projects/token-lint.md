@@ -6,7 +6,7 @@ start: 2026-01
 end: 2026-02
 order: 5
 tags: [UX engineering, Accessibility]
-skills: Design QA | Design tokens | Designer-developer handoff | JavaScript (ES6+) | TypeScript | Figma Plugin API | Web Content Accessibility Guidelines (WCAG) 2.2 AA | Color contrast | Figma (Dev Mode, variables, Auto Layout) | npm | Stark | VS Code
+skills: Design QA | Design systems | Design tokens | Designer-developer handoff | JavaScript (ES6+) | TypeScript | npm | Figma Plugin API | Web Content Accessibility Guidelines (WCAG) 2.2 AA | Color contrast | Figma (Dev Mode, variables, Auto Layout)
 ---
 
 ## Why contrast fails

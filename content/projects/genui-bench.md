@@ -5,8 +5,8 @@ summary: Human-evaluation framework scoring AI-generated UI on usability, visual
 start: 2026-06
 end: 2026-09
 order: 2
-tags: [AI, UX research]
-skills: Expert review | Evaluation rubrics | Severity ratings | Design rationale | Affinity mapping | Qualitative and quantitative analysis | User flows | Visual design | Visual hierarchy | Typography | Layout and grid systems | Web Content Accessibility Guidelines (WCAG) 2.2 AA | Color contrast | Keyboard navigation | Generative AI (GenAI) UX | Large Language Model (LLM) output evaluation | Prompt engineering | AI-assisted design workflows | React | FigJam
+tags: [AI, UX research, Accessibility]
+skills: UX research | Expert review | Design rationale | Severity ratings | Affinity mapping | Qualitative and quantitative analysis | Statistical analysis | User flows | Visual design | Visual hierarchy | Typography | Layout and grid systems | Responsive design | Python (pandas, Streamlit) | React | Unit and end-to-end testing (Jest, Playwright) | Web Content Accessibility Guidelines (WCAG) 2.2 AA | Color contrast | Keyboard navigation | Automated accessibility testing (axe-core) | Generative AI (GenAI) UX | Large Language Model (LLM) output evaluation | Evaluation rubrics | Inter-rater reliability (IRR) | Prompt engineering | AI-assisted design workflows | FigJam
 # Illustrative results (written to show an ideal candidate's outcomes): GenUI Bench is a concept capstone with no
 #   coursework files, so every number on this page is made up apart from the resume's own (500 interfaces, 4 LLMs,
 #   6 dimensions, 5 raters, kappa 0.82, 22 categories, 64%). Made up: the 125 prompts and their split (25, 22, 20,

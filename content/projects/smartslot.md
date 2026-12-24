@@ -6,7 +6,7 @@ start: 2025-02
 end: 2025-05
 order: 7
 tags: [AI, UX research]
-skills: Usability testing (moderated and unmoderated) | Think-aloud testing | Severity ratings | Human-AI interaction | Human-in-the-loop (HITL) | Explainable AI (XAI) | Interaction design (IxD) | Mobile-first design (iOS, Android, web) | System Usability Scale (SUS)
+skills: User research | UX research | Research planning (plans, screeners, moderator guides) | Usability testing (moderated and unmoderated) | Literature reviews | Think-aloud testing | Severity ratings | System Usability Scale (SUS) | UX metrics (task success, time on task) | Qualitative and quantitative analysis | User Experience (UX) design | Interaction design (IxD) | Mobile-first design (iOS, Android, web) | Dashboard design | Human-AI interaction | Explainable AI (XAI) | Human-in-the-loop (HITL) | Responsible AI (bias audits) | Figma (Dev Mode, variables, Auto Layout)
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in the coursework):
 #   the 8-person re-test and its numbers (33% to 4% failure, 24-58 s, SUS 58 to 85, 87% of AI suggestions accepted).
 #   The literature, the design, the 3-person test, the 14 issues and the 12 fixes come from the HF760 files.

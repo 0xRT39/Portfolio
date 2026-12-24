@@ -6,7 +6,7 @@ start: 2026-08
 end: 2026-11
 order: 1
 tags: [UX engineering, Accessibility]
-skills: Design systems | Design tokens | Component libraries | CSS3 | JavaScript (ES6+) | TypeScript | React | Tailwind CSS | Storybook | Component-driven development | Design tokens (Style Dictionary) | WAI-ARIA | Git/GitHub | Unit and end-to-end testing (Jest, Playwright) | CI/CD (GitHub Actions) | Web Content Accessibility Guidelines (WCAG) 2.2 AA | Color contrast | Screen readers (VoiceOver, NVDA, JAWS) | Keyboard navigation | Inclusive design | Figma (Dev Mode, variables, Auto Layout) | axe DevTools | GitHub | npm | Lighthouse | VS Code
+skills: User Interface (UI) design | Interaction design (IxD) | Design systems | Design tokens | Component libraries | Design principles and guidelines | HTML5 | CSS3 | JavaScript (ES6+) | TypeScript | React | Tailwind CSS | Storybook | Component-driven development | Design tokens (Style Dictionary) | Responsive web development | WAI-ARIA | Git/GitHub | npm | Unit and end-to-end testing (Jest, Playwright) | CI/CD (GitHub Actions) | Figma Plugin API | Web Content Accessibility Guidelines (WCAG) 2.2 AA | Color contrast | Screen readers (VoiceOver, NVDA, JAWS) | Keyboard navigation | Automated accessibility testing (axe-core) | Inclusive design | Figma (Dev Mode, variables, Auto Layout) | axe DevTools | GitHub
 # Figures: all from the library's own checks, run on commit c09c9f2 (51 components, 58 stories, 116 color pairings,
 #   45 unit tests, 116 axe scans, 8 keyboard tests, 25 KB of JavaScript and 7 KB of CSS after gzip). The pictures are
 #   rendered from the real components. The people and email addresses in them are made up.

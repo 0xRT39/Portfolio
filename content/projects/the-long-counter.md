@@ -6,7 +6,7 @@ start: 2026-02
 end: 2026-04
 order: 14
 tags: [UX research]
-skills: User research | UX research | User interviews | Ethnographic fieldwork | Notion | Contextual inquiry | Affinity mapping | Qualitative and quantitative analysis | Design rationale
+skills: User research | UX research | User interviews | Contextual inquiry | Literature reviews | Design rationale | UX metrics (task success, time on task) | Ethnographic fieldwork | Thematic analysis | Qualitative and quantitative analysis | Data visualization | Inter-rater reliability (IRR) | Notion
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in the coursework):
 #   the double-coding agreement (kappa 0.81).
 #   The 205 excerpts come from the HF785 notes and the 132 posts from 14 public threads. All of them are listed with their

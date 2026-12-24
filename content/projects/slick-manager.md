@@ -3,10 +3,10 @@ title: Slick Manager
 subtitle: B2B Restaurant Operations Platform
 summary: End-to-end B2B web app for restaurant managers spanning customer relationship management (CRM), kitchen order ticket (KOT), point of sale (POS), and an AI-driven waste-forecasting module.
 start: 2022-07
-end: 2023-04
+end: 2023-09
 order: 12
-tags: [Product design, AI]
-skills: Card sorting | Tree testing | System Usability Scale (SUS) | End-to-end product design | Information Architecture (IA) | Data visualization | Explainable AI (XAI) | Human-in-the-loop (HITL) | Optimal Workshop | Contextual inquiry | User interviews | Usability testing (moderated and unmoderated) | Qualitative and quantitative analysis | Human-AI interaction | Interaction design (IxD) | User flows | UX writing | Designer-developer handoff | Figma (Dev Mode, variables, Auto Layout) | FigJam
+tags: [Product design, AI, UX research]
+skills: User research | UX research | Usability testing (moderated and unmoderated) | User interviews | Contextual inquiry | Card sorting | Tree testing | System Usability Scale (SUS) | UX metrics (task success, time on task) | Qualitative and quantitative analysis | Experimental design (within- and between-subjects) | User Experience (UX) design | User Interface (UI) design | End-to-end product design | User flows | Information Architecture (IA) | Interaction design (IxD) | Visual design | Low- and high-fidelity prototyping | UX writing | Data visualization | Dashboard design | Designer-developer handoff | Human-AI interaction | Explainable AI (XAI) | Human-in-the-loop (HITL) | Figma (Dev Mode, variables, Auto Layout) | FigJam | Optimal Workshop
 # Illustrative results (written to show an ideal candidate's outcomes; not measured in a real project): every
 #   figure, finding and quote on this page apart from the resume's (60+ screens, 4 modules, 15 managers, SUS 86,
 #   acceptance 55% to 83%).
@@ -19,11 +19,11 @@ skills: Card sorting | Tree testing | System Usability Scale (SUS) | End-to-end 
 
 Running an independent restaurant usually involves a billing machine at the counter, handwritten kitchen order tickets (KOTs), a notebook of regulars, and the manager's gut feel for how much dal to make tomorrow. Slick Manager brings all of it into one B2B web app. It has a point of sale (POS) for captains and cashiers, a kitchen display for KOTs, and a customer relationship manager (CRM) for regulars. An AI forecast suggests how much to prep, which means less food is thrown away.
 
-I worked on it for ten months, from discovery to launch, with three pilot restaurants in Mumbai. Card sorting and tree testing gave me the information architecture (IA) for 60+ screens. I designed and built the four modules, then redesigned the forecast so managers could see why it suggested a number and change it.
+I worked on it for 15 months, from discovery to launch, with three pilot restaurants in Mumbai. Card sorting and tree testing gave me the information architecture (IA) for 60+ screens. I designed and built the four modules, then redesigned the forecast so managers could see why it suggested a number and change it.
 
 | When | Tools |
 | --- | --- |
-| Jul 2022–Apr 2023 | Optimal Workshop (OptimalSort, Treejack), Figma, FigJam |
+| Jul 2022–Sep 2023 | Optimal Workshop (OptimalSort, Treejack), Figma, FigJam |
 
 ![The Slick Manager home screen for a restaurant manager in a browser window, in warm orange and cream. A dark sidebar lists Home, Orders, Kitchen, Guests, Prep and waste, Menu, Stock and Reports. The page greets Meera and shows today's sales of 1,84,320 rupees, 214 covers with a ring for the 236 expected, a 14-minute average ticket time on a small clock and 3.1 kg of leftovers logged; live orders by table; kitchen load by station with one late ticket; tomorrow's prep plan with 290 covers expected and three dishes that need a look; stock running low; and regulars booked tonight.](assets/projects/slick-manager/manager-home.webp)
 
