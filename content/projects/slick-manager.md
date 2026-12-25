@@ -93,7 +93,7 @@ I tested both trees in Treejack before drawing any screens. The same 15 managers
 
 ## The modules
 
-After mapping each role's main flows in FigJam, I designed the modules in Figma with one set of components and variables. I specified every state in Dev Mode before building it, from empty tables to a failed print.
+After mapping each role's main flows in FigJam, I designed the modules in Figma with one set of components and specified every state before building it, from empty tables to a failed print. When Figma released variables and Dev Mode in June 2023, I moved the file over to both.
 
 The look came from the restaurants themselves. It uses turmeric and saffron oranges on a cream background, with a soft serif for headings and numbers. Each dish has a small drawing so that captains can spot it at a glance. Kitchen tickets are shaped like the paper slips cooks already knew, and they come in a dark theme with the same colors.
 
