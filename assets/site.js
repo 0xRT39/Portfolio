@@ -1934,6 +1934,7 @@
         document.addEventListener('click', event => {
             const link = event.target.closest && event.target.closest('a[href^="#"]');
             if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (link.hash === '#education') measureEducation();   // the browser goes there right after this
             arrive(link.hash, 400);
             schedule();
         });
