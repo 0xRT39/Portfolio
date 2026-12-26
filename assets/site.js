@@ -74,10 +74,18 @@
         }
     }
 
+    // Links to Education show it in the middle of the window; the stylesheet
+    // works out where from its height.
+    function measureEducation() {
+        const section = byId('education');
+        if (section && section.offsetHeight) section.style.setProperty('--own-h', `${section.offsetHeight}px`);
+    }
+
     // A role or card inside a sideways row is lined up at the start of its
     // row: that is one of the row's snap points, so the browser does not
     // snap it partly out of view again.
     function scrollToSection(section) {
+        if (section.id === 'education') measureEducation();
         const inRow = Boolean(section.closest && section.closest('.hscroll-view'));
         try {
             section.scrollIntoView({ behavior: 'instant', block: 'start', inline: inRow ? 'start' : 'nearest' });
@@ -1855,29 +1863,65 @@
     // ---------- Header links follow the reading position ----------
 
     // On the main page, the header link for the section being read is marked
-    // current (aria-current="location"), which the stylesheet makes glow. The
-    // section being read is the one crossing a line a quarter of the way down
-    // the window, below the header; at the very bottom of the page it is the
-    // last section. A project or post page marks its own section instead.
+    // current (aria-current="location"), which the stylesheet makes glow. A
+    // project or post page marks its own section instead.
+    //
+    // The section being read is the one crossing a line in the window. Every
+    // section has a place: where the page stands once its link has been
+    // followed, as near as the end of the page allows. There the line runs a
+    // quarter of the way down the window, or through the top of a section that
+    // starts lower than that (Education in the middle, Contact at the end of a
+    // short page). From one place to the next the line moves along evenly, so
+    // every section gets its turn, however short it is.
     function setupSectionNav() {
-        const header = document.querySelector('.site-header');
         const entries = [...document.querySelectorAll('#nav-list a[href^="#"]')]
             .map(link => ({ link, section: byId(link.getAttribute('href').slice(1)) }))
             .filter(entry => entry.section);
         if (!homeView || !entries.length) return;
 
+        function reading() {
+            const y = window.scrollY;
+            const header = headerEnd();
+            const quarter = header + (window.innerHeight - header) / 4;
+            const last = document.documentElement.scrollHeight - window.innerHeight;
+            const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+            const spots = entries.filter(({ section }) => !section.hidden).map(entry => {
+                const box = entry.section.getBoundingClientRect();
+                const top = box.top + y;
+                const margin = parseFloat(getComputedStyle(entry.section).scrollMarginTop) || 0;
+                const place = Math.max(0, Math.min(last, top - padding - margin));
+                const line = top - place > quarter ? top - place + box.height / 4 : quarter;
+                return { entry, place, line, top, bottom: top + box.height };
+            });
+            if (!spots.length) return null;
+            if (y > 0 && y >= last - 2) return spots[spots.length - 1].entry;   // the very end of the page
+
+            let line = spots[0].line;
+            spots.forEach((spot, i) => {
+                if (spot.place > y) return;
+                const next = spots[i + 1];
+                const way = next && next.place > spot.place ? Math.min(1, (y - spot.place) / (next.place - spot.place)) : 0;
+                line = spot.line + (next ? (next.line - spot.line) * way : 0);
+            });
+            const at = spots.find(({ top, bottom }) => top <= y + line && bottom > y + line);
+            return at ? at.entry : null;
+        }
+
+        // A section reached by its own link is lit until the page moves on,
+        // also where two sections share the end of the page.
+        let arrived = null;
+        const arrive = (hash, time) => {
+            const entry = entries.find(({ section }) => hash === `#${section.id}`);
+            if (entry) arrived = { entry, top: window.scrollY, until: performance.now() + time };
+        };
+
         let frame = 0;
         function update() {
             frame = 0;
             if (homeView.hidden) return;
-            const line = (header ? header.getBoundingClientRect().bottom : 0) + window.innerHeight * 0.25;
-            const shown = entries.filter(({ section }) => !section.hidden);
-            let current = shown.find(({ section }) => {
-                const box = section.getBoundingClientRect();
-                return box.top <= line && box.bottom > line;
-            });
-            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-            if (atBottom && shown.length && window.scrollY > 0) current = shown[shown.length - 1];
+            if (arrived && performance.now() < arrived.until) arrived.top = window.scrollY;   // still on its way there
+            else if (arrived && Math.abs(window.scrollY - arrived.top) > 2) arrived = null;
+            const current = arrived ? arrived.entry : reading();
             for (const { link } of entries) {
                 if (current && link === current.link) link.setAttribute('aria-current', 'location');
                 else if (link.getAttribute('aria-current') === 'location') link.removeAttribute('aria-current');
@@ -1887,6 +1931,21 @@
         window.addEventListener('scroll', schedule, { passive: true });
         window.addEventListener('resize', schedule);
         window.addEventListener('hashchange', schedule);   // runs after the page has switched views
+        document.addEventListener('click', event => {
+            const link = event.target.closest && event.target.closest('a[href^="#"]');
+            if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            arrive(link.hash, 400);
+            schedule();
+        });
+        arrive(location.hash, 1000);   // the page opened at a section
+
+        // The observer also runs once the page is first laid out.
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(measureEducation).observe(byId('education') || homeView);
+        } else {
+            window.addEventListener('resize', measureEducation);
+            measureEducation();
+        }
         schedule();
     }
 

@@ -95,6 +95,9 @@
     --glow: rgba(0, 0, 0, 0.28);          /* halo around the header link of the section being read */
     --count-on-ink: #cfcfcf;
     --arrow: #000000;                     /* the rows' chevrons, where there is more to see: stronger than ink */
+    --edge-1: 0.06;                       /* their soft edge: see .chevron */
+    --edge-2: 0.265;
+    --edge-3: 0.61;
 
     /* Type. Fixed sizes in rem, so they follow the visitor's text size and
        grow with browser zoom at every window size (WCAG 1.4.4): sizes that
@@ -152,6 +155,9 @@
     --header-bg: rgba(0, 0, 0, 0.97);
     --count-on-ink: #4a4a4a;
     --arrow: #ffffff;
+    --edge-1: 0.39;
+    --edge-2: 0.735;
+    --edge-3: 0.94;
     --glow: rgba(255, 255, 255, 0.55);
 }
 
@@ -870,6 +876,14 @@ main:focus {
     scroll-margin-top: calc(1rem - var(--section-pad));
 }
 
+/* Education is short, so its links show it in the middle of the window below
+   the header (site.js measures it: --own-h). At the top, a tall window would
+   mostly show what comes after it, or the page would end before it got there. */
+#education {
+    scroll-margin-top: max(1rem - var(--section-pad), (100vh - var(--header-h) - var(--own-h, 200vh)) / 2 - 1rem);
+    scroll-margin-top: max(1rem - var(--section-pad), (100svh - var(--header-h) - var(--own-h, 200vh)) / 2 - 1rem);
+}
+
 /* Widths below are measured against the window-wide section. */
 #home-view > .section {
     container-type: inline-size;
@@ -1215,22 +1229,87 @@ main:focus {
     transition: color 0.15s ease;
 }
 
-/* The chevron is six times as tall as it is wide, so it reads as a way
-   sideways along the whole strip. Its line is as heavy at any size. */
-.hscroll-step .icon {
-    width: 1.375rem;
-    height: 8.25rem;
-    stroke-width: 3;
+/* The chevron, tall and narrow, so it reads as a way sideways along the
+   whole strip. A steep line drawn the ordinary way shows its pixels on a
+   normal screen: the browser smooths its edge over one pixel only, in steps
+   that do not look even. So this one is a mask with an edge of its own: two
+   pixels of the screen wide (--soft on both sides), in steps that look even
+   to the eye. Those differ for a light line on dark and a dark line on light
+   (--edge-1 to --edge-3, with the colours).
+
+   The shape is what lies left of two slanted outer edges and right of at
+   least one of two inner ones (for the right chevron), so the two halves are
+   one piece and no seam can show at the tip. */
+@property --line {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 3.5px;
 }
 
-.hscroll-step .icon path {
-    vector-effect: non-scaling-stroke;
+.chevron {
+    --line: 3.5px;                     /* how heavy it is */
+    --tall: 8rem;
+    --way: 1;                          /* 1 points right, -1 left */
+    --soft: min(1px, var(--line) / 2);
+    --half: calc(var(--line) / 2);
+    /* Each half goes one pixel across for every five down (11.31 degrees).
+       --mid is the middle of its line, measured straight across it. */
+    --mid: calc(50% + var(--tall) * 0.04903);
+    --outer:
+        #000 calc(var(--mid) + var(--half) - var(--soft)),
+        rgb(0 0 0 / var(--edge-3)) calc(var(--mid) + var(--half) - var(--soft) / 2),
+        rgb(0 0 0 / var(--edge-2)) calc(var(--mid) + var(--half)),
+        rgb(0 0 0 / var(--edge-1)) calc(var(--mid) + var(--half) + var(--soft) / 2),
+        transparent calc(var(--mid) + var(--half) + var(--soft));
+    --inner:
+        transparent calc(var(--mid) - var(--half) - var(--soft)),
+        rgb(0 0 0 / var(--edge-1)) calc(var(--mid) - var(--half) - var(--soft) / 2),
+        rgb(0 0 0 / var(--edge-2)) calc(var(--mid) - var(--half)),
+        rgb(0 0 0 / var(--edge-3)) calc(var(--mid) - var(--half) + var(--soft) / 2),
+        #000 calc(var(--mid) - var(--half) + var(--soft));
+    --shape:
+        linear-gradient(calc(78.69deg * var(--way)), var(--outer)),
+        linear-gradient(calc(101.31deg * var(--way)), var(--outer)),
+        linear-gradient(calc(78.69deg * var(--way)), var(--inner)),
+        linear-gradient(calc(101.31deg * var(--way)), var(--inner));
+    flex: none;
+    width: 1.375rem;
+    height: var(--tall);
+    background: currentColor;
+    -webkit-mask: var(--shape);
+    -webkit-mask-composite: source-in, source-in, source-over, source-over;
+    mask: var(--shape);
+    mask-composite: intersect, intersect, add, add;
+}
+
+.hscroll-step[data-step='-1'] > .chevron {
+    --way: -1;
+}
+
+/* Finer screens need less of an edge: still two of their own pixels. */
+@media (min-resolution: 1.25dppx) {
+    .chevron {
+        --soft: min(0.75px, var(--line) / 2);
+    }
+}
+
+@media (min-resolution: 1.75dppx) {
+    .chevron {
+        --soft: 0.5px;
+    }
+}
+
+@media (min-resolution: 2.75dppx) {
+    .chevron {
+        --soft: 0.35px;
+    }
 }
 
 @media (max-width: 56rem) {
-    .hscroll-step .icon {
+    .chevron {
+        --line: 3px;
+        --tall: 6rem;
         width: 1rem;
-        height: 6rem;
     }
 }
 
@@ -1240,30 +1319,25 @@ main:focus {
 }
 
 /* Hover only where there is a pointer to hover with, so a tap leaves
-   nothing behind. The line also only thickens gradually there: on a phone
-   that would lay the page out several times in the middle of a swipe. */
+   nothing behind. */
 @media (hover: hover) {
-    .hscroll-step .icon {
-        transition: transform 0.15s ease, stroke-width 0.15s ease;
+    .chevron {
+        transition: transform 0.15s ease, --line 0.15s ease;
     }
 
-    .hscroll-step:hover:not([aria-disabled='true']) > .icon {
-        stroke-width: 4;
+    .hscroll-step:hover:not([aria-disabled='true']) > .chevron {
+        --line: 4.5px;
     }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .hscroll-step:hover:not([aria-disabled='true']) > .icon-chevron-left {
-        transform: translateX(-4px);
-    }
-
-    .hscroll-step:hover:not([aria-disabled='true']) > .icon-chevron-right {
-        transform: translateX(4px);
+    .hscroll-step:hover:not([aria-disabled='true']) > .chevron {
+        transform: translateX(calc(4px * var(--way)));
     }
 }
 
-.hscroll-step:active:not([aria-disabled='true']) > .icon {
-    stroke-width: 4;
+.hscroll-step:active:not([aria-disabled='true']) > .chevron {
+    --line: 4.5px;
 }
 
 /* At either end the chevron with nowhere to go stays where it is, thin and
@@ -1273,8 +1347,8 @@ main:focus {
     cursor: default;
 }
 
-.hscroll-step[aria-disabled='true'] > .icon {
-    stroke-width: 1.5;
+.hscroll-step[aria-disabled='true'] > .chevron {
+    --line: 1.5px;
 }
 
 /* The row itself scrolls sideways between the frame's edges. */
@@ -3292,7 +3366,7 @@ a.result-title {
     .track-toggle,
     .track-toggle-icon .icon,
     .hscroll-step,
-    .hscroll-step .icon,
+    .chevron,
     .chip-button,
     .skill-results::before,
     .skill-results-ghost::before {
@@ -3382,6 +3456,10 @@ a.result-title {
 
     /* The rows' side areas stay bare: the chevron alone, in the button
        colour, grey with nowhere to go, highlighted under the pointer. */
+    .chevron {
+        forced-color-adjust: none;
+    }
+
     .hscroll-step {
         color: ButtonText;
     }
