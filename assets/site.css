@@ -1472,6 +1472,18 @@ main:focus {
     }
 }
 
+/* On phones and tablets a row shows one role at a time, and is as tall as
+   that role rather than the longest one, so nothing is left blank under a
+   short one: site.js sets --role-h and moves it in step with a swipe. A
+   taller role on its way past is cut off at the row's foot. */
+@media screen and (max-width: 56rem) {
+    .hscroll .roles {
+        height: var(--role-h, auto);
+        overflow-x: visible;
+        overflow-y: clip;
+    }
+}
+
 /* Internships: a dropdown right below the work timeline, collapsed by
    default (assets/site.js). Open, the internships drop down beneath it on
    their own, lighter timeline (a dotted line, icons and dates in the
@@ -1961,6 +1973,74 @@ main:focus {
 @media (pointer: coarse) {
     .chip-button {
         min-height: 2.75rem;
+    }
+}
+
+/* On phones each group is a dropdown (site.js), closed to begin with: the
+   Internships button again, as wide as the page, one under the other. The
+   group's name can take two lines. Paper shows plain headings and every
+   skill (see Print). */
+@media screen {
+    .skill-group.is-menu {
+        display: block;
+    }
+
+    .skill-group.is-menu + .skill-group.is-menu {
+        margin-top: 0.875rem;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .skill-group.is-menu.is-open:not(:last-of-type) {
+        margin-bottom: 2rem;
+    }
+
+    .skill-group.is-menu > .chips {
+        margin-top: 1.25rem;
+    }
+
+    .track-toggle.skill-toggle {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+        text-align: left;
+    }
+
+    .skill-toggle > .track-toggle-count,
+    .skill-toggle > .track-toggle-icon {
+        flex: none;
+    }
+
+    .skill-toggle > .track-toggle-label {
+        display: block;
+        flex: 1 1 0;
+        align-self: center;
+        min-width: 0;
+        padding-block: 0.4rem;
+        white-space: normal;
+    }
+
+    .chips.is-dropping {
+        animation: drop-open 0.25s ease-out;
+    }
+}
+
+/* A long group runs on for several screens, so while its skills go by its
+   title stays under the header, to close it from anywhere. Not on a phone on
+   its side, which has no height to spare. Skills reached with Tab stop below
+   the title, not under it. */
+@media screen and (min-height: 30.0625rem) {
+    .skill-group.is-open > .skill-title {
+        position: sticky;
+        top: var(--header-h);
+        z-index: 3;
+        margin-block: -0.5rem;
+        padding-block: 0.5rem;
+        background: var(--paper);
+    }
+
+    .skill-group.is-open .chip-button {
+        scroll-margin-top: 4.5rem;
     }
 }
 
@@ -3177,7 +3257,8 @@ a.result-title {
         transform: rotate(180deg);
     }
 
-    #internships-row:not([hidden]) {
+    #internships-row:not([hidden]),
+    .chips.is-dropping {
         animation: none;
     }
 }
@@ -3594,14 +3675,35 @@ a.result-title {
         display: none;
     }
 
+    /* Printed from a phone, a group's dropdown is its plain heading again.
+       (contents: the button's box goes, its text stays.) */
+    .track-toggle.skill-toggle,
+    .skill-toggle > .track-toggle-label {
+        display: contents;
+        font: inherit;
+        letter-spacing: inherit;
+        white-space: normal;
+    }
+
+    .skill-toggle > .track-toggle-count,
+    .skill-toggle > .track-toggle-icon,
+    .skill-toggle .visually-hidden {
+        display: none;
+    }
+
     .skill-group {
         display: block;
     }
 
-    /* On paper the skills read as plain comma-separated lists. */
+    /* On paper the skills read as plain comma-separated lists... */
     .chips {
         display: block;
         margin-top: 0.3rem;
+    }
+
+    /* ...all of them, whichever groups are open on a phone. */
+    .chips[hidden] {
+        display: block !important;
     }
 
     .chips > li {

@@ -86,6 +86,21 @@
         }
     }
 
+    // A media query to check now and to follow (onChange). Never matches in a
+    // browser without matchMedia.
+    function watchMedia(query, onChange) {
+        const media = window.matchMedia ? window.matchMedia(query) : { matches: false };
+        if (onChange && media.addEventListener) media.addEventListener('change', onChange);
+        else if (onChange && media.addListener) media.addListener(onChange);
+        return media;
+    }
+
+    // Where the page's sticky header ends, from the top of the window.
+    function headerEnd() {
+        const header = document.querySelector('.site-header');
+        return header ? header.getBoundingClientRect().bottom : 0;
+    }
+
     function focusQuietly(node) {
         if (!node || !node.isConnected) return;
         try {
@@ -383,6 +398,7 @@
     let homeHash = '';        // the address the visitor left the main page from
     let homeScrollY = 0;      // ...and how far down they were
     let homeRows = [];        // ...and how far along each sideways row
+    const rowFits = [];       // sets each sideways row's height (setupRows)
     let lastTrigger = null;   // ...and the link they used, if they clicked one
     let homeSaved = false;    // whether the four above describe the latest visit to a page
     let routedHash = '';      // the address the page was showing before the latest change
@@ -570,8 +586,56 @@
         lastTrigger = trigger;
         homeHash = hash;
         homeScrollY = window.scrollY;
-        homeRows = [...document.querySelectorAll('.hscroll-view')].map(row => [row, row.scrollLeft]);
+        homeRows = rowsNow();
         homeSaved = true;
+    }
+
+    // How far along each sideways row is, to put it back later.
+    function rowsNow() {
+        return [...document.querySelectorAll('.hscroll-view')].map(row => [row, row.scrollLeft]);
+    }
+
+    // Puts the rows back, then the page: on phones a row's height depends on
+    // the role it shows (setupRows), and with it where everything below is.
+    function restorePlace(rows, top) {
+        for (const [row, left] of rows) row.scrollLeft = left;
+        for (const fit of rowFits) fit();
+        jumpTo(top);
+    }
+
+    // A link to another place on the main page (a role in the skill results,
+    // say) can change the page above it: it moves a row, or opens the
+    // internships. The browser's Back only remembers how far down the page
+    // was. So the rows' places, and where the link was in the window, are
+    // kept with the history entry being left, and put back on Back.
+    const places = new Map();
+    function keepPlace(link) {
+        const id = Date.now();   // never the same twice, not even after a reload
+        places.set(id, {
+            rows: rowsNow(),
+            top: window.scrollY,
+            link: homeView.contains(link) ? link : null,   // a link in the header is always in the same place
+            at: link.getBoundingClientRect().top
+        });
+        try {
+            history.replaceState({ place: id }, '');
+        } catch (error) {
+            // Back still works; it may only be a little off.
+        }
+    }
+
+    function returnToPlace() {
+        const place = history.state && places.get(history.state.place);
+        if (!place) return;
+        try {
+            history.replaceState(null, '');   // used once: from here on the visitor may move
+        } catch (error) {
+            return;
+        }
+        restorePlace(place.rows, place.top);
+        if (!place.link || !place.link.isConnected || !place.link.getClientRects().length) return;
+        const drift = place.link.getBoundingClientRect().top - place.at;
+        if (Math.abs(drift) >= 1) jumpTo(window.scrollY + drift);
     }
 
     function openDetail(target, isFirstLoad) {
@@ -616,22 +680,22 @@
             const cameFromHere = Boolean(lastTrigger) && lastTrigger.isConnected &&
                 (hash === homeHash || (reachable && section.contains(lastTrigger)));
             if (cameFromHere) {
-                for (const [row, left] of homeRows) row.scrollLeft = left;
-                jumpTo(homeScrollY);
+                restorePlace(homeRows, homeScrollY);
                 focusQuietly(lastTrigger);
             } else if (reachable) {
                 scrollToSection(section);
             } else if (homeSaved && hash === homeHash) {
                 // Back to where they left the page, even if they did not get
                 // there through a link on it.
-                for (const [row, left] of homeRows) row.scrollLeft = left;
-                jumpTo(homeScrollY);
+                restorePlace(homeRows, homeScrollY);
             } else {
                 jumpTo(0);
             }
             homeSaved = false;
         } else if (isFirstLoad && reachable) {
             settleAnchor(section, hash);
+        } else if (!isFirstLoad) {
+            returnToPlace();
         }
     }
 
@@ -663,8 +727,10 @@
         // because by the time the address changes on Back or Forward the browser
         // may already have moved the page.
         document.addEventListener('click', event => {
-            const link = event.target.closest && event.target.closest('a[href^="#project-"], a[href^="#post-"]');
-            if (link && view === 'home') saveHome(link, location.hash);
+            const link = event.target.closest && event.target.closest('a[href^="#"]');
+            if (!link || view !== 'home') return;
+            if (link.matches('[href^="#project-"], [href^="#post-"]')) saveHome(link, location.hash);
+            else if (link.hash !== location.hash && !event.defaultPrevented && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) keepPlace(link);
         });
         window.addEventListener('hashchange', () => route(false));
         route(true);
@@ -875,6 +941,7 @@
     // project (the "skills" line in its .md file) lists the skills it involved,
     // spelled exactly as in the Skills section. A skill used somewhere becomes a
     // button; pressing it lists that work in a panel that opens right under it.
+    // On phones the groups of skills are dropdowns (see the end of this function).
     function setupSkills() {
         const chips = [...document.querySelectorAll('#skills .chips > li')];
         if (!chips.length) return;
@@ -1074,12 +1141,13 @@
         }
 
         // Brings a skill back into view after its panel closes, if it is out
-        // of sight (under the header, or below the window).
+        // of sight (under the header or its group's pinned title, or below the
+        // window).
         function showSkill(button) {
             if (!button || !button.isConnected) return;
             const box = button.getBoundingClientRect();
-            const header = document.querySelector('.site-header');
-            const top = header ? header.getBoundingClientRect().bottom : 0;
+            const menu = phone.matches && menus.find(entry => entry.list.contains(button));
+            const top = Math.max(headerEnd(), menu ? menu.title.getBoundingClientRect().bottom : 0);
             if (box.top >= top && box.bottom <= window.innerHeight) return;
             try {
                 button.scrollIntoView({ block: 'nearest', behavior: moving() ? 'smooth' : 'instant' });
@@ -1257,6 +1325,61 @@
         }
         const body = document.querySelector('#skills .section-body');
         if (body) body.append(status);
+
+        // ----- Phones: a dropdown for each group -----
+
+        // There are so many skills that on a phone they ran to ten screens of
+        // buttons. There each group's title is a dropdown like the Internships
+        // one, closed to begin with, with the number of skills it holds. On
+        // wider screens, on paper and without JavaScript the titles are plain
+        // headings and every skill shows. A phone on its side counts too.
+        const phone = watchMedia('screen and (max-width: 40rem), screen and (max-width: 60rem) and (max-height: 30rem)', drawMenus);
+        const menus = [...document.querySelectorAll('#skills .skill-group')].map((group, i) => {
+            const title = group.querySelector('.skill-title');
+            const list = group.querySelector('.chips');
+            const name = text(title);
+            const held = list.querySelectorAll(':scope > li:not(.skill-slot)').length;
+            if (!list.id) list.id = `skills-group-${i + 1}`;
+            const button = el('button', { type: 'button', class: 'track-toggle skill-toggle', 'aria-expanded': 'false', 'aria-controls': list.id },
+                el('span', { class: 'track-toggle-count' }, String(held)),
+                el('span', { class: 'track-toggle-label' }, ' ', name, hiddenText(' skills')),
+                el('span', { class: 'track-toggle-icon' }, icon('down')));
+            const menu = { group, title, list, name, button, open: false };
+            button.addEventListener('click', () => toggleMenu(menu));
+            list.addEventListener('animationend', () => list.classList.remove('is-dropping'));
+            return menu;
+        });
+
+        function drawMenu(menu) {
+            menu.group.classList.toggle('is-open', phone.matches && menu.open);
+            menu.button.setAttribute('aria-expanded', menu.open ? 'true' : 'false');
+            menu.list.hidden = phone.matches && !menu.open;
+        }
+
+        // The skills drop into place under their title. Closing a group closes
+        // the results open in it too. The title stays where it is on the
+        // screen, also when it was pinned to the top of a long group.
+        function toggleMenu(menu) {
+            const top = menu.button.getBoundingClientRect().top;
+            if (menu.open && active && menu.list.contains(active.button)) close();
+            menu.open = !menu.open;
+            menu.list.classList.toggle('is-dropping', menu.open && moving());
+            drawMenu(menu);
+            keepStill(menu.button, top);
+        }
+
+        // Dropdowns on phones, plain headings elsewhere. A group whose results
+        // are open when the window becomes that narrow stays open.
+        function drawMenus() {
+            for (const menu of menus) {
+                if (phone.matches && active && menu.list.contains(active.button)) menu.open = true;
+                menu.group.classList.toggle('is-menu', phone.matches);
+                if (!phone.matches) fill(menu.title, menu.name);
+                else if (!menu.title.contains(menu.button)) fill(menu.title, menu.button);
+                drawMenu(menu);
+            }
+        }
+        drawMenus();
     }
 
     // ---------- Name and section links in the header ----------
@@ -1349,9 +1472,11 @@
     // buttons float at its sides and move it by as many whole cards as fit.
     // They only show when the row is wider than the space; at either end the
     // arrow with nowhere to go is marked disabled, and the stylesheet fades
-    // it away.
+    // it away. On phones and tablets a row is only as tall as the role on
+    // show, so what follows it comes right after.
     function setupRows() {
         const lessMotion = Boolean(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const narrow = watchMedia('(max-width: 56rem)');   // matches the stylesheet: .hscroll .roles
 
         // Each pair of arrow buttons names the row it moves (aria-controls).
         document.querySelectorAll('.hscroll-steps').forEach(steps => {
@@ -1388,9 +1513,92 @@
                 }
             }
 
+            // ----- Phones and tablets: the row's height -----
+
+            // The roles are not equally long. As tall as the longest one, the
+            // row left a screen or more of nothing under the shorter ones. So
+            // here it is as tall as the role it has come to rest on (or the
+            // tallest, where the next one shows beside it), and between two of
+            // these places its height goes from the one to the other in step
+            // with the swipe. The stylesheet applies --role-h, and only on
+            // narrow screens: wide ones and paper keep the row's own height.
+            const track = view.firstElementChild;
+            const cards = track ? [...track.children] : [];
+            function fitHeight() {
+                if (!narrow.matches || cards.length < 2 || !view.clientWidth) return;
+                const room = view.clientWidth;
+                const max = Math.max(0, view.scrollWidth - room);
+                const boxes = cards.map(card => card.getBoundingClientRect());
+                const first = boxes[0].left;
+                const inset = first - view.getBoundingClientRect().left + view.scrollLeft;   // the first card's place at rest
+                const stops = boxes.map(box => Math.min(max, box.left - first));             // where each card comes to rest
+                // How tall the row is at each stop: the tallest card on show there.
+                const heights = stops.map((stop, i) => Math.max(boxes[i].height, ...boxes
+                    .filter(box => {
+                        const left = box.left - first + inset - stop;
+                        return Math.min(room, left + box.width) - Math.max(0, left) > 24;
+                    })
+                    .map(box => box.height)));
+                const at = Math.min(max, Math.max(0, view.scrollLeft));
+                let i = 0;
+                while (i < stops.length - 1 && stops[i + 1] <= at) i++;
+                const next = Math.min(i + 1, stops.length - 1);
+                const way = stops[next] > stops[i] ? (at - stops[i]) / (stops[next] - stops[i]) : 0;
+                const above = parseFloat(getComputedStyle(track).paddingTop) || 0;
+                const height = `${Math.ceil(above + heights[i] + (heights[next] - heights[i]) * way)}px`;
+                if (track.style.getPropertyValue('--role-h') !== height) track.style.setProperty('--role-h', height);
+            }
+
+            // Moving on from far down a long role can leave a shorter one
+            // above the window, out of sight. Once the row has come to rest on
+            // another role, the page then goes to where that role starts. Only
+            // after the visitor's own swipe or press: never when the page
+            // itself moved the row, and never when they have gone on to
+            // something else (scrolled up or down, touched another place).
+            let hold = null;          // where the row and the finger were when the visitor took hold
+            let touching = false;     // a finger is on the row
+            let settling = 0;
+            const takeHold = (x = 0, y = 0) => { hold = { left: view.scrollLeft, x, y }; };
+            function settle() {
+                if (!hold) return;
+                clearTimeout(settling);
+                settling = setTimeout(() => {
+                    if (touching || !hold) return;
+                    const moved = Math.abs(view.scrollLeft - hold.left) > 24;
+                    hold = null;
+                    if (!moved || !narrow.matches || !view.clientWidth) return;
+                    const box = view.getBoundingClientRect();
+                    const top = headerEnd();
+                    if (box.top >= top || box.bottom > top + (window.innerHeight - top) * 0.35) return;
+                    view.scrollIntoView({ behavior: lessMotion ? 'auto' : 'smooth', block: 'start' });
+                }, 160);
+            }
+            document.addEventListener('touchstart', event => {
+                hold = null;
+                if (!view.contains(event.target)) return;
+                touching = true;
+                takeHold(event.touches[0].clientX, event.touches[0].clientY);
+            }, { passive: true });
+            for (const type of ['touchend', 'touchcancel']) {
+                view.addEventListener(type, event => {
+                    touching = event.touches.length > 0;
+                    const finger = event.changedTouches[0];
+                    if (hold && Math.abs(finger.clientY - hold.y) > Math.abs(finger.clientX - hold.x)) hold = null;
+                    settle();
+                }, { passive: true });
+            }
+            view.addEventListener('keydown', event => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                takeHold();
+                settle();
+            });
+
+            rowFits.push(fitHeight);
+
             for (const button of buttons) {
                 button.addEventListener('click', () => {
                     if (button.getAttribute('aria-disabled') === 'true') return;
+                    takeHold();
                     const left = Number(button.dataset.step) * cardStep();
                     try {
                         view.scrollBy({ left, behavior: lessMotion ? 'auto' : 'smooth' });
@@ -1421,18 +1629,28 @@
             });
 
             let frame = 0;
-            view.addEventListener('scroll', () => {
+            const refresh = () => {
                 cancelAnimationFrame(frame);
-                frame = requestAnimationFrame(update);
+                frame = requestAnimationFrame(() => {
+                    update();
+                    fitHeight();
+                });
+            };
+            view.addEventListener('scroll', () => {
+                refresh();
+                settle();
             }, { passive: true });
             // The observer also runs once the row is first laid out, so the
             // arrows are set before the first paint without forcing a layout
-            // while the page is still being built.
+            // while the page is still being built. The cards are watched too:
+            // the row's height follows theirs (a font arriving, larger text).
             if ('ResizeObserver' in window) {
                 new ResizeObserver(update).observe(view);
+                const sizes = new ResizeObserver(refresh);
+                for (const card of cards) sizes.observe(card);
             } else {
-                window.addEventListener('resize', update);
-                update();
+                window.addEventListener('resize', refresh);
+                refresh();
             }
         });
     }
