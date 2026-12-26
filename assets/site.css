@@ -94,6 +94,7 @@
     --header-bg: rgba(255, 255, 255, 0.97);   /* nearly solid: no blur needed behind it, which keeps scrolling smooth */
     --glow: rgba(0, 0, 0, 0.28);          /* halo around the header link of the section being read */
     --count-on-ink: #cfcfcf;
+    --arrow: #000000;                     /* the rows' chevrons, where there is more to see: stronger than ink */
 
     /* Type. Fixed sizes in rem, so they follow the visitor's text size and
        grow with browser zoom at every window size (WCAG 1.4.4): sizes that
@@ -150,6 +151,7 @@
     --field: #8a8a8a;
     --header-bg: rgba(0, 0, 0, 0.97);
     --count-on-ink: #4a4a4a;
+    --arrow: #ffffff;
     --glow: rgba(255, 255, 255, 0.55);
 }
 
@@ -1173,12 +1175,14 @@ main:focus {
 }
 
 /* Each side of a row is a click area: the strip of side padding beside it,
-   from the top of its cards to their end, with a tall, thin chevron in the
-   middle. The strip itself never shows, not even under the pointer: only
-   the chevron answers. Hovered or pressed it turns ink and its line grows
-   heavier, as the square controls' edges do, and it leans the way the row
-   will move. While a long row is being read each strip stays in view
-   (sticky), never taller than the window below the header. */
+   from the top of its cards to their end, with a tall chevron in the middle.
+   The strip itself never shows, not even under the pointer: only the
+   chevron does. Where there is more to see it is bold and the strongest
+   colour the theme has (pure white on dark, pure black on light); where
+   there is nothing more it is a thin, faint line. Hovered or pressed, its
+   line grows heavier still and it leans the way the row will move. While a
+   long row is being read each strip stays in view (sticky), never taller
+   than the window below the header. */
 .hscroll-steps {
     position: absolute;
     inset: var(--steps-top) 0 var(--steps-bottom);
@@ -1204,20 +1208,19 @@ main:focus {
     border: 0;
     border-radius: 0;
     background: transparent;
-    color: var(--graphite);
+    color: var(--arrow);
     font: inherit;
     cursor: pointer;
     pointer-events: auto;
     transition: color 0.15s ease;
 }
 
-/* The chevron is four times as tall as it is wide, so it reads as a way
-   sideways along the whole strip. Its line keeps the icons' 1.5px at any
-   size. */
+/* The chevron is six times as tall as it is wide, so it reads as a way
+   sideways along the whole strip. Its line is as heavy at any size. */
 .hscroll-step .icon {
-    width: 1.125rem;
-    height: 4.5rem;
-    transition: transform 0.15s ease, stroke-width 0.15s ease;
+    width: 1.375rem;
+    height: 8.25rem;
+    stroke-width: 3;
 }
 
 .hscroll-step .icon path {
@@ -1226,8 +1229,8 @@ main:focus {
 
 @media (max-width: 56rem) {
     .hscroll-step .icon {
-        width: 0.875rem;
-        height: 3.5rem;
+        width: 1rem;
+        height: 6rem;
     }
 }
 
@@ -1237,40 +1240,41 @@ main:focus {
 }
 
 /* Hover only where there is a pointer to hover with, so a tap leaves
-   nothing behind. */
+   nothing behind. The line also only thickens gradually there: on a phone
+   that would lay the page out several times in the middle of a swipe. */
 @media (hover: hover) {
-    .hscroll-step:hover:not([aria-disabled='true']) {
-        color: var(--ink);
+    .hscroll-step .icon {
+        transition: transform 0.15s ease, stroke-width 0.15s ease;
     }
 
     .hscroll-step:hover:not([aria-disabled='true']) > .icon {
-        stroke-width: 2;
+        stroke-width: 4;
     }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .hscroll-step:hover:not([aria-disabled='true']) > .icon-chevron-left {
-        transform: translateX(-3px);
+        transform: translateX(-4px);
     }
 
     .hscroll-step:hover:not([aria-disabled='true']) > .icon-chevron-right {
-        transform: translateX(3px);
+        transform: translateX(4px);
     }
 }
 
-.hscroll-step:active:not([aria-disabled='true']) {
-    color: var(--ink);
-}
-
 .hscroll-step:active:not([aria-disabled='true']) > .icon {
-    stroke-width: 2;
+    stroke-width: 4;
 }
 
-/* At either end the chevron with nowhere to go stays where it is, faint,
-   and its strip stops answering the pointer. */
+/* At either end the chevron with nowhere to go stays where it is, thin and
+   faint, and its strip stops answering the pointer. */
 .hscroll-step[aria-disabled='true'] {
-    color: color-mix(in srgb, var(--field) 45%, var(--paper));
+    color: color-mix(in srgb, var(--field) 40%, var(--paper));
     cursor: default;
+}
+
+.hscroll-step[aria-disabled='true'] > .icon {
+    stroke-width: 1.5;
 }
 
 /* The row itself scrolls sideways between the frame's edges. */
@@ -1299,6 +1303,17 @@ main:focus {
     scroll-snap-type: x mandatory;     /* a swipe, drag or arrow press always comes to rest on a card */
     scrollbar-width: thin;
     scrollbar-color: var(--field) transparent;
+}
+
+/* At either end, a swipe that would go further has nowhere to go. Some
+   browsers would take it for "back" and leave the site, so a finger can only
+   start the other way there. (Up and down always works.) */
+.hscroll-view[data-more-after]:not([data-more-before]) {
+    touch-action: pan-y pan-right pinch-zoom;
+}
+
+.hscroll-view[data-more-before]:not([data-more-after]) {
+    touch-action: pan-y pan-left pinch-zoom;
 }
 
 /* The left fade stays within the margin before the cards, so it never dims
@@ -1472,15 +1487,52 @@ main:focus {
     }
 }
 
-/* On phones and tablets a row shows one role at a time, and is as tall as
-   that role rather than the longest one, so nothing is left blank under a
-   short one: site.js sets --role-h and moves it in step with a swipe. A
-   taller role on its way past is cut off at the row's foot. */
-@media screen and (max-width: 56rem) {
-    .hscroll .roles {
-        height: var(--role-h, auto);
-        overflow-x: visible;
-        overflow-y: clip;
+/* On phones and tablets a row shows one role at a time. The row itself stays
+   as tall as its longest role, so nothing in it changes size during a swipe;
+   its frame is cut off under the role on show, so nothing is left blank under
+   a short one (site.js sets --row-end). The scrollbar would only turn up
+   under the longest role, so it goes; the chevrons, a swipe and the arrow
+   keys move the row. */
+@supports (overflow-y: clip) and selector(:has(*)) {
+    @media screen and (max-width: 56rem) {
+        .hscroll-frame {
+            max-height: var(--row-end, none);
+            overflow-x: visible;
+            overflow-y: clip;
+        }
+
+        /* The fade at the right is a strip of the page's colour laid over
+           the row. As a mask it made every frame of a swipe take three times
+           as long to draw. */
+        .hscroll-frame > .hscroll-view {
+            isolation: isolate;
+            mask-image: none;
+            scrollbar-width: none;
+        }
+
+        .hscroll-frame:has(> [data-more-after]:not(:focus-visible))::after {
+            content: '';
+            position: absolute;
+            inset: 0 var(--row-edge) 0 auto;
+            width: 2rem;
+            background: linear-gradient(to right, transparent, var(--paper));
+            pointer-events: none;
+        }
+
+        /* The focus ring runs around the part that shows. */
+        .hscroll-frame > .hscroll-view:focus-visible {
+            outline: none;
+        }
+
+        .hscroll-frame:has(> .hscroll-view:focus-visible)::before {
+            content: '';
+            position: absolute;
+            z-index: 3;
+            inset: 0 var(--row-edge);
+            border: 2px solid var(--ink);
+            border-radius: var(--tile-r, 0);
+            pointer-events: none;
+        }
     }
 }
 
@@ -3321,6 +3373,11 @@ a.result-title {
         background: none;
         border-bottom: 1px dotted GrayText;
         border-left: 1px dotted GrayText;
+    }
+
+    /* The fade over a row would be a strip in the wrong colour. */
+    .hscroll-frame::after {
+        display: none !important;
     }
 
     /* The rows' side areas stay bare: the chevron alone, in the button

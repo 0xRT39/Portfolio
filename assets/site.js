@@ -101,6 +101,75 @@
         return header ? header.getBoundingClientRect().bottom : 0;
     }
 
+    // When the page last scrolled, and whether a finger is on the glass: the
+    // page only rearranges itself when neither is going on.
+    let scrolledAt = 0;
+    let fingers = 0;
+    window.addEventListener('scroll', () => { scrolledAt = performance.now(); }, { passive: true });
+    for (const type of ['touchstart', 'touchend', 'touchcancel']) {
+        document.addEventListener(type, event => { fingers = event.touches.length; }, { passive: true });
+    }
+
+    // Runs `then` once the page is still: at once, if it already is.
+    function whenStill(then) {
+        if (!fingers && performance.now() - scrolledAt > 150) then();
+        else requestAnimationFrame(() => whenStill(then));
+    }
+
+    // Takes the page smoothly to the start of `node`. The visitor's own
+    // scrolling comes first: the moment they scroll up or down, it stops.
+    function bringIntoView(node, smooth) {
+        const types = ['touchstart', 'touchmove', 'wheel'];
+        const stop = () => types.forEach(type => document.removeEventListener(type, notice));
+        let start = null;
+        function notice(event) {
+            const finger = event.touches && event.touches[0];
+            const at = finger ? { x: finger.clientX, y: finger.clientY } : { x: event.deltaX, y: event.deltaY };
+            if (finger && (!start || event.type === 'touchstart')) {
+                start = at;
+                return;
+            }
+            const across = Math.abs(finger ? at.x - start.x : at.x);
+            const down = Math.abs(finger ? at.y - start.y : at.y);
+            if (down <= across || down < 6) return;
+            stop();
+            jumpTo(window.scrollY);
+        }
+        types.forEach(type => document.addEventListener(type, notice, { passive: true }));
+        node.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+        scrolledAt = performance.now();
+        whenStill(stop);
+    }
+
+    // Makes a change that moves everything after `node` up or down the page,
+    // and lets it glide to its new place (and `also`, if that moves with it).
+    // The page is laid out once; the gliding is a transform, which the
+    // graphics chip does on its own, so it stays smooth on a slow phone and in
+    // the middle of a swipe. A new glide goes on from where the last one was.
+    let glides = [];
+    function glide(node, change, also) {
+        const parts = [...also];
+        for (let at = node; at && at !== document.body; at = at.parentElement) {
+            for (let next = at.nextElementSibling; next; next = next.nextElementSibling) {
+                if (next.getClientRects().length) parts.push(next);
+            }
+        }
+        const were = parts.map(part => part.getBoundingClientRect().top);
+        for (const run of glides) run.cancel();
+        change();
+        const boxes = parts.map(part => part.getBoundingClientRect());
+        glides = [];
+        parts.forEach((part, i) => {
+            const by = were[i] - boxes[i].top;
+            const seen = Math.min(were[i], boxes[i].top) < window.innerHeight && Math.max(boxes[i].bottom, boxes[i].bottom + by) > 0;
+            if (Math.abs(by) < 1 || !seen || !part.animate) return;
+            glides.push(part.animate(
+                [{ transform: `translateY(${by}px)` }, { transform: 'none' }],
+                { duration: 280, easing: 'cubic-bezier(0, 0, 0.2, 1)' }
+            ));
+        });
+    }
+
     function focusQuietly(node) {
         if (!node || !node.isConnected) return;
         try {
@@ -398,7 +467,7 @@
     let homeHash = '';        // the address the visitor left the main page from
     let homeScrollY = 0;      // ...and how far down they were
     let homeRows = [];        // ...and how far along each sideways row
-    const rowFits = [];       // sets each sideways row's height (setupRows)
+    const rowFits = [];       // ends each sideways row under the role it shows (setupRows)
     let lastTrigger = null;   // ...and the link they used, if they clicked one
     let homeSaved = false;    // whether the four above describe the latest visit to a page
     let routedHash = '';      // the address the page was showing before the latest change
@@ -595,8 +664,8 @@
         return [...document.querySelectorAll('.hscroll-view')].map(row => [row, row.scrollLeft]);
     }
 
-    // Puts the rows back, then the page: on phones a row's height depends on
-    // the role it shows (setupRows), and with it where everything below is.
+    // Puts the rows back, then the page: on phones a row ends under the role
+    // it shows (setupRows), and with that everything below it moves.
     function restorePlace(rows, top) {
         for (const [row, left] of rows) row.scrollLeft = left;
         for (const fit of rowFits) fit();
@@ -1472,11 +1541,11 @@
     // buttons float at its sides and move it by as many whole cards as fit.
     // They only show when the row is wider than the space; at either end the
     // arrow with nowhere to go is marked disabled, and the stylesheet fades
-    // it away. On phones and tablets a row is only as tall as the role on
-    // show, so what follows it comes right after.
+    // it away. On phones and tablets a row ends under the role it shows, so
+    // what follows comes right after.
     function setupRows() {
         const lessMotion = Boolean(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const narrow = watchMedia('(max-width: 56rem)');   // matches the stylesheet: .hscroll .roles
+        const narrow = watchMedia('(max-width: 56rem)');   // matches the stylesheet: --row-end
 
         // Each pair of arrow buttons names the row it moves (aria-controls).
         document.querySelectorAll('.hscroll-steps').forEach(steps => {
@@ -1508,92 +1577,155 @@
                 view.toggleAttribute('data-more-before', view.scrollLeft > 1);
                 view.toggleAttribute('data-more-after', view.scrollLeft < max - 1);
                 for (const button of buttons) {
-                    const atEnd = Number(button.dataset.step) < 0 ? view.scrollLeft <= 1 : view.scrollLeft >= max - 1;
-                    button.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
+                    const atEnd = String(Number(button.dataset.step) < 0 ? view.scrollLeft <= 1 : view.scrollLeft >= max - 1);
+                    if (button.getAttribute('aria-disabled') !== atEnd) button.setAttribute('aria-disabled', atEnd);
                 }
             }
 
-            // ----- Phones and tablets: the row's height -----
+            // ----- Phones and tablets: the row ends under the role on show -----
 
-            // The roles are not equally long. As tall as the longest one, the
-            // row left a screen or more of nothing under the shorter ones. So
-            // here it is as tall as the role it has come to rest on (or the
-            // tallest, where the next one shows beside it), and between two of
-            // these places its height goes from the one to the other in step
-            // with the swipe. The stylesheet applies --role-h, and only on
-            // narrow screens: wide ones and paper keep the row's own height.
-            const track = view.firstElementChild;
-            const cards = track ? [...track.children] : [];
-            function fitHeight() {
-                if (!narrow.matches || cards.length < 2 || !view.clientWidth) return;
-                const room = view.clientWidth;
-                const max = Math.max(0, view.scrollWidth - room);
-                const boxes = cards.map(card => card.getBoundingClientRect());
-                const first = boxes[0].left;
-                const inset = first - view.getBoundingClientRect().left + view.scrollLeft;   // the first card's place at rest
-                const stops = boxes.map(box => Math.min(max, box.left - first));             // where each card comes to rest
-                // How tall the row is at each stop: the tallest card on show there.
-                const heights = stops.map((stop, i) => Math.max(boxes[i].height, ...boxes
-                    .filter(box => {
-                        const left = box.left - first + inset - stop;
-                        return Math.min(room, left + box.width) - Math.max(0, left) > 24;
-                    })
-                    .map(box => box.height)));
-                const at = Math.min(max, Math.max(0, view.scrollLeft));
-                let i = 0;
-                while (i < stops.length - 1 && stops[i + 1] <= at) i++;
-                const next = Math.min(i + 1, stops.length - 1);
-                const way = stops[next] > stops[i] ? (at - stops[i]) / (stops[next] - stops[i]) : 0;
-                const above = parseFloat(getComputedStyle(track).paddingTop) || 0;
-                const height = `${Math.ceil(above + heights[i] + (heights[next] - heights[i]) * way)}px`;
-                if (track.style.getPropertyValue('--role-h') !== height) track.style.setProperty('--role-h', height);
+            // The roles are not equally long and a row is as tall as its
+            // longest, which left a screen or more of nothing under the
+            // others. So on narrow screens the row's frame is cut off where
+            // the role on show ends (--row-end, in the stylesheet).
+            //
+            // Nothing changes size while the row is moving: the phone would
+            // have to lay the page out again for every frame, and the swipe
+            // stutters. A longer role gets its room in one go as soon as it
+            // starts to come in, so it is never cut off, and the room that a
+            // shorter one leaves over closes once the row is at rest.
+            const frame = view.parentElement;
+            const cards = view.firstElementChild ? [...view.firstElementChild.children] : [];
+            const slivers = new Map();   // how much of each role shows at rest
+            let end = 0;              // where the frame is cut off now, in px from its top
+            let moving = false;       // the row is on its way
+            let bringing = false;     // the page is on its way to the start of a role
+            let hold = null;          // where the row and the finger were when the visitor took hold
+            let resting = 0;
+
+            // Under the longest role on show, now or `by` px further along the
+            // row. The sliver of a next one that shows at rest does not count,
+            // until it starts to grow.
+            function endOfRoles(by = 0) {
+                const port = view.getBoundingClientRect();
+                let longest = 0;
+                let shown = 0;
+                for (const card of cards) {
+                    const box = card.getBoundingClientRect();
+                    const wide = Math.max(0, Math.min(port.right, box.right - by) - Math.max(port.left, box.left - by));
+                    if (!moving) slivers.set(card, wide);
+                    longest = Math.max(longest, box.height);
+                    if (wide > 24 || (!by && wide > slivers.get(card) + 2)) shown = Math.max(shown, box.height);
+                }
+                return Math.ceil(port.height - longest + (shown || longest));
             }
+
+            function setEnd(to, gliding) {
+                if (to === end) return;
+                const box = frame.getBoundingClientRect();
+                const cut = box.top + Math.min(end || box.height, to);   // the first line that changes
+                const change = () => {
+                    end = to;
+                    frame.style.setProperty('--row-end', `${to}px`);
+                };
+                if (cut < headerEnd()) {
+                    // They have scrolled on past it: what they see stays put.
+                    change();
+                    const by = frame.getBoundingClientRect().bottom - box.bottom;
+                    if (Math.abs(by) >= 1) jumpTo(window.scrollY + by);
+                } else if (gliding && cut < window.innerHeight && !lessMotion) {
+                    glide(frame, change, buttons);
+                } else {
+                    change();
+                }
+            }
+
+            // Closes the room that is left over under the roles on show.
+            function close() {
+                if (!moving && !bringing && view.clientWidth) setEnd(endOfRoles(), true);
+            }
+
+            function fitRow() {
+                if (!narrow.matches || cards.length < 2 || !view.clientWidth) return;
+                const to = endOfRoles();
+                if (!moving) setEnd(to, false);
+                else if (to > end) setEnd(to, true);
+                if (moving && !fingers && !lessMotion) bringAlong();
+            }
+            rowFits.push(() => {
+                moving = false;
+                hold = null;
+                fitRow();
+            });
 
             // Moving on from far down a long role can leave a shorter one
-            // above the window, out of sight. Once the row has come to rest on
-            // another role, the page then goes to where that role starts. Only
-            // after the visitor's own swipe or press: never when the page
-            // itself moved the row, and never when they have gone on to
-            // something else (scrolled up or down, touched another place).
-            let hold = null;          // where the row and the finger were when the visitor took hold
-            let touching = false;     // a finger is on the row
-            let settling = 0;
-            const takeHold = (x = 0, y = 0) => { hold = { left: view.scrollLeft, x, y }; };
-            function settle() {
-                if (!hold) return;
-                clearTimeout(settling);
-                settling = setTimeout(() => {
-                    if (touching || !hold) return;
-                    const moved = Math.abs(view.scrollLeft - hold.left) > 24;
-                    hold = null;
-                    if (!moved || !narrow.matches || !view.clientWidth) return;
-                    const box = view.getBoundingClientRect();
-                    const top = headerEnd();
-                    if (box.top >= top || box.bottom > top + (window.innerHeight - top) * 0.35) return;
-                    view.scrollIntoView({ behavior: lessMotion ? 'auto' : 'smooth', block: 'start' });
-                }, 160);
+            // above the window, out of sight. The page then goes to where that
+            // role starts, as soon as the role is halfway in. Only after the
+            // visitor's own swipe or press: never when the page itself moved
+            // the row, and never when they have gone on to something else
+            // (scrolled up or down, touched another place).
+            function bringAlong() {
+                const way = hold ? view.scrollLeft - hold.left : 0;
+                if (Math.abs(way) < 24) return;
+                const max = view.scrollWidth - view.clientWidth;
+                const first = cards[0].getBoundingClientRect().left;
+                const stops = cards.map(card => Math.min(max, card.getBoundingClientRect().left - first));
+                const to = way > 0 ? stops.find(stop => stop >= view.scrollLeft - 1) : [...stops].reverse().find(stop => stop <= view.scrollLeft + 1);
+                if (to === undefined || Math.abs(to - view.scrollLeft) > Math.abs(to - hold.left) / 2) return;
+                bring(to - view.scrollLeft);
             }
+
+            function bring(by) {
+                const start = view.getBoundingClientRect().top;
+                const top = headerEnd();
+                if (start >= top || start + endOfRoles(by) >= top + (window.innerHeight - top) * 0.35) return;
+                hold = null;
+                bringing = true;
+                bringIntoView(view, !lessMotion);
+                whenStill(() => {
+                    bringing = false;
+                    close();
+                });
+            }
+
+            // The row has come to rest: the browser says so (scrollend), or
+            // nothing has moved for a moment and no finger holds it.
+            function rest() {
+                clearTimeout(resting);
+                if (fingers) {
+                    restSoon();
+                    return;
+                }
+                const swiped = moving && hold && Math.abs(view.scrollLeft - hold.left) > 24;
+                moving = false;
+                if (narrow.matches && cards.length > 1 && view.clientWidth) {
+                    if (swiped) bring(0);
+                    whenStill(close);
+                }
+                hold = null;   // a tap, or a key that moved nothing, is over too
+            }
+
+            function restSoon() {
+                clearTimeout(resting);
+                resting = setTimeout(rest, 140);
+            }
+            view.addEventListener('scrollend', rest);
+
+            const takeHold = (x = 0, y = 0) => { hold = { left: view.scrollLeft, x, y }; };
             document.addEventListener('touchstart', event => {
                 hold = null;
-                if (!view.contains(event.target)) return;
-                touching = true;
-                takeHold(event.touches[0].clientX, event.touches[0].clientY);
+                if (view.contains(event.target)) takeHold(event.touches[0].clientX, event.touches[0].clientY);
             }, { passive: true });
-            for (const type of ['touchend', 'touchcancel']) {
-                view.addEventListener(type, event => {
-                    touching = event.touches.length > 0;
-                    const finger = event.changedTouches[0];
-                    if (hold && Math.abs(finger.clientY - hold.y) > Math.abs(finger.clientX - hold.x)) hold = null;
-                    settle();
-                }, { passive: true });
-            }
+            view.addEventListener('touchend', event => {
+                const finger = event.changedTouches[0];
+                if (hold && Math.abs(finger.clientY - hold.y) > Math.abs(finger.clientX - hold.x)) hold = null;
+                restSoon();
+            }, { passive: true });
             view.addEventListener('keydown', event => {
                 if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
                 takeHold();
-                settle();
+                restSoon();
             });
-
-            rowFits.push(fitHeight);
 
             for (const button of buttons) {
                 button.addEventListener('click', () => {
@@ -1628,22 +1760,23 @@
                 }
             });
 
-            let frame = 0;
+            let next = 0;
             const refresh = () => {
-                cancelAnimationFrame(frame);
-                frame = requestAnimationFrame(() => {
+                cancelAnimationFrame(next);
+                next = requestAnimationFrame(() => {
                     update();
-                    fitHeight();
+                    fitRow();
                 });
             };
             view.addEventListener('scroll', () => {
+                moving = true;
                 refresh();
-                settle();
+                restSoon();
             }, { passive: true });
             // The observer also runs once the row is first laid out, so the
             // arrows are set before the first paint without forcing a layout
             // while the page is still being built. The cards are watched too:
-            // the row's height follows theirs (a font arriving, larger text).
+            // the row ends where they do (a font arriving, larger text).
             if ('ResizeObserver' in window) {
                 new ResizeObserver(update).observe(view);
                 const sizes = new ResizeObserver(refresh);
