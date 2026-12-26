@@ -421,8 +421,8 @@ window.SITE_CONTENT = {
     },
     {
       "slug": "asus-rog-ally-x",
-      "title": "ASUS ROG Ally X",
-      "subtitle": "Handheld Gaming PC Usability Study",
+      "title": "ROG Ally X Handheld Usability Study",
+      "subtitle": "Windows 11 Without a Mouse or Keyboard",
       "summary": "In-person study testing whether a Windows 11 handheld can replace a laptop without a mouse, keyboard, or monitor.",
       "dates": {
         "start": "2025-02",
